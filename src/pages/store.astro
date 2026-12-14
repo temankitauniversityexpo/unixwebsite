@@ -4,175 +4,12 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Slide from '../components/SlideHero.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 
 import qrisImg from '../assets/qrisunix.png';
 import qrisDanusanImg from '../assets/qrisdanusan.png';
 import qrisDanusan2Img from '../assets/qrisdanusan2.png';
 import owixMascot from '../assets/owix4.png';
-
-const initialProducts = [
-  {
-    id: 't-eb-vip',
-    name: 'Tiket Early Bird - VIP',
-    category: 'Tiket UNIX',
-    desc: 'Akses VIP barisan depan, Goodie Bag eksklusif, & Sertifikat',
-    price: 55000,
-    ticketType: 'early-bird',
-    ticketTier: 'VIP',
-    stock: 50,
-  },
-  {
-    id: 't-eb-prem',
-    name: 'Tiket Early Bird - Premium',
-    category: 'Tiket UNIX',
-    desc: 'Akses reguler seluruh rangkaian expo & e-sertifikat',
-    price: 45000,
-    ticketType: 'early-bird',
-    ticketTier: 'Premium',
-    stock: 100,
-  },
-  {
-    id: 't-ds-vip',
-    name: 'Tiket Daily Sale - VIP',
-    category: 'Tiket UNIX',
-    desc: 'Akses VIP barisan depan, Goodie Bag eksklusif, & Sertifikat',
-    price: 70000,
-    ticketType: 'daily-sale',
-    ticketTier: 'VIP',
-    stock: 50,
-  },
-  {
-    id: 't-ds-prem',
-    name: 'Tiket Daily Sale - Premium',
-    category: 'Tiket UNIX',
-    desc: 'Akses reguler seluruh rangkaian expo & e-sertifikat',
-    price: 60000,
-    ticketType: 'daily-sale',
-    ticketTier: 'Premium',
-    stock: 100,
-  },
-  {
-    id: 'm-gabin',
-    name: 'Gabin Es Krim',
-    category: 'Makanan & Snack',
-    desc: 'Kombinasi biskuit gabin gurih & renyah dengan isian es krim manis',
-    price: 12000,
-    stock: 30,
-  },
-  {
-    id: 'm-sand-daging',
-    name: 'Sandwich Daging',
-    category: 'Makanan & Snack',
-    desc: 'Roti lapis tebal dengan isian daging sapi olahan premium & selada',
-    price: 12000,
-    stock: 25,
-  },
-  {
-    id: 'm-sand-sosis',
-    name: 'Sandwich Sosis',
-    category: 'Makanan & Snack',
-    desc: 'Roti lapis empuk dipadu sosis bakar lezat dan saus spesial',
-    price: 10000,
-    stock: 25,
-  },
-  {
-    id: 'm-kebab-daging',
-    name: 'Kebab Daging',
-    category: 'Makanan & Snack',
-    desc: 'Kulit tortilla lembut dengan gulungan daging sapi gurih dan saus mayo',
-    price: 12000,
-    stock: 30,
-  },
-  {
-    id: 'm-kebab-beef',
-    name: 'Kebab Slice Beef',
-    category: 'Makanan & Snack',
-    desc: 'Kebab istimewa dengan irisan slice beef berlimpah dan bumbu rempah',
-    price: 10000,
-    stock: 20,
-  },
-  {
-    id: 'd-milk-ori',
-    name: 'Susu Murni by Milkbro - Original',
-    category: 'Minuman',
-    desc: '100% Susu sapi murni segar tanpa pemanis buatan rasa original',
-    price: 10000,
-    stock: 40,
-  },
-  {
-    id: 'd-milk-straw',
-    name: 'Susu Murni by Milkbro - Strawberry',
-    category: 'Minuman',
-    desc: 'Susu murni segar berpadu sari buah strawberry manis menyegarkan',
-    price: 10000,
-    stock: 30,
-  },
-  {
-    id: 'd-milk-melon',
-    name: 'Susu Murni by Milkbro - Melon',
-    category: 'Minuman',
-    desc: 'Susu murni segar aroma buah melon harum dan creamy',
-    price: 10000,
-    stock: 30,
-  },
-  {
-    id: 'd-milk-choc',
-    name: 'Susu Murni by Milkbro - Coklat',
-    category: 'Minuman',
-    desc: 'Susu murni rasa coklat pekat yang legit dan nikmat',
-    price: 10000,
-    stock: 40,
-  },
-  {
-    id: 'd-milk-vanilla',
-    name: 'Susu Murni by Milkbro - Vanilla',
-    category: 'Minuman',
-    desc: 'Susu murni rasa vanilla klasik yang lembut dan lezat',
-    price: 10000,
-    stock: 30,
-  },
-  {
-    id: 'd-milk-mangga',
-    name: 'Susu Murni by Milkbro - Mangga',
-    category: 'Minuman',
-    desc: 'Susu murni sari mangga tropis segar cocok diminum dingin',
-    price: 10000,
-    stock: 30,
-  },
-  {
-    id: 'pa-canva-life',
-    name: 'Canva Pro Lifetime (Education)',
-    category: 'Premium Akun',
-    desc: 'Akses penuh fitur Canva Pro Lifetime via undangan team/education',
-    price: 20000,
-    stock: 50,
-  },
-  {
-    id: 'pa-canva-1m',
-    name: 'Canva Pro 1 Bulan',
-    category: 'Premium Akun',
-    desc: 'Langganan Canva Pro aktif 30 hari penuh bergaransi',
-    price: 8000,
-    stock: 50,
-  },
-  {
-    id: 'pa-capcut-pvt',
-    name: 'CapCut Pro 1 Bulan - Private',
-    category: 'Premium Akun',
-    desc: 'Akun private CapCut Pro 30 hari tanpa batasan login bersama',
-    price: 38000,
-    stock: 30,
-  },
-  {
-    id: 'pa-capcut-shr',
-    name: 'CapCut Pro 1 Bulan - Sharing',
-    category: 'Premium Akun',
-    desc: 'Akun sharing CapCut Pro 30 hari hemat dan fungsional',
-    price: 25000,
-    stock: 30,
-  },
-];
 
 const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 'Premium Akun'];
 ---
@@ -193,26 +30,26 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       <section class="squad-pass-section">
         <div class="site-container">
           <div class="squad-pass-header text-center">
-            <span class="badge-pill-yellow">PENAWARAN SPESIAL TIKET</span>
+            <p class="section-eyebrow">Penawaran Spesial Tiket</p>
             <h2 class="squad-title">Promo Diskon Squad Pass</h2>
-            <p class="squad-sub">Hemat pembelian tiket bareng teman-teman sekolahmu! (Promo dihitung otomatis saat checkout)</p>
+            <p class="squad-sub">Hemat pembelian tiket bareng teman-teman sekolahmu (potongan dihitung otomatis saat checkout).</p>
           </div>
 
           <div class="squad-cards-grid">
             <div class="squad-card card-navy">
-              <span class="squad-badge badge-on-navy">Duo Ambisius</span>
+              <span class="squad-tier-label text-gold">Duo Ambisius</span>
               <h3 class="squad-deal text-white">Diskon 5%</h3>
               <p class="squad-desc text-white">Beli minimal <strong>2 Tiket VIP</strong> langsung dapat potongan harga 5% (1x per transaksi).</p>
             </div>
 
             <div class="squad-card card-yellow">
-              <span class="squad-badge badge-on-yellow">Trio Party</span>
-              <h3 class="squad-deal text-black">Diskon 10%</h3>
-              <p class="squad-desc text-black">Beli minimal <strong>3 Tiket Premium</strong> otomatis dapat potongan 10% (1x per transaksi).</p>
+              <span class="squad-tier-label text-navy">Trio Party</span>
+              <h3 class="squad-deal text-navy">Diskon 10%</h3>
+              <p class="squad-desc text-navy">Beli minimal <strong>3 Tiket Premium</strong> otomatis dapat potongan 10% (1x per transaksi).</p>
             </div>
 
             <div class="squad-card card-navy">
-              <span class="squad-badge badge-on-navy">Full Team</span>
+              <span class="squad-tier-label text-gold">Full Team</span>
               <h3 class="squad-deal text-white">5 Gratis 1</h3>
               <p class="squad-desc text-white">Beli minimal <strong>5 Tiket Premium</strong> gratis <strong>1 Tiket Premium</strong> ekstra.</p>
             </div>
@@ -253,59 +90,57 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
       <section class="store-catalog-section">
         <div class="site-container">
-          <div class="catalog-grid" id="catalog-grid">
-            {initialProducts.map((p) => (
-              <div 
-                class="product-card" 
-                id={`card-${p.id}`}
-                data-id={p.id}
-                data-name={p.name.toLowerCase()}
-                data-category={p.category}
-                data-price={p.price}
-                data-ticket-type={p.ticketType || ''}
-                data-ticket-tier={p.ticketTier || ''}
-              >
-                <div class="product-thumb-container">
-                  <div class="product-placeholder-box">
-                    <span class="placeholder-icon">📦</span>
-                    <span class="placeholder-label">Gambar Menyusul</span>
-                  </div>
-                  <div class="sold-out-overlay hidden" id={`sold-overlay-${p.id}`}>
-                    <span class="sold-out-badge">Barang Habis</span>
-                  </div>
-                </div>
+          <div id="catalog-container"></div>
 
-                <div class="product-info-box">
-                  <span class="product-category-tag">{p.category}</span>
-                  <h3 class="product-title-text">{p.name}</h3>
-                  <p class="product-desc-text">{p.desc}</p>
-
-                  <div class="product-price-wrapper" id={`price-wrap-${p.id}`}>
-                    <span class="product-price-val">Rp {p.price.toLocaleString('id-ID')}</span>
-                  </div>
-
-                  <div class="product-btn-area">
-                    <button 
-                      type="button" 
-                      class="btn-add-item initial-add-btn" 
-                      id={`btn-add-${p.id}`}
-                      data-id={p.id}
-                    >
-                      + Tambah
-                    </button>
-
-                    <div class="counter-stepper-box hidden" id={`counter-${p.id}`}>
-                      <button type="button" class="stepper-btn minus-btn" data-id={p.id}>−</button>
-                      <span class="stepper-value" id={`qty-${p.id}`}>1</span>
-                      <button type="button" class="stepper-btn plus-btn" data-id={p.id}>+</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div class="empty-catalog-state hidden" id="empty-catalog-state">
+            <p class="empty-catalog-title">Produk tidak ditemukan</p>
+            <p class="empty-catalog-desc">Coba gunakan kata kunci lain atau pilih kategori "Semua Produk".</p>
           </div>
         </div>
       </section>
+
+      <!-- Tombol Admin Dana Usaha (Membuka Modal PIN di halaman store.astro) -->
+      <section class="admin-danus-footer-cta">
+        <div class="site-container text-center">
+          <button type="button" class="btn-admin-danus" id="btn-open-danus-pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="admin-btn-icon">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Admin Dana Usaha
+          </button>
+        </div>
+      </section>
+
+      <!-- Modal Autentikasi PIN Panitia (A1B2C3) sebelum masuk ke /admindanus -->
+      <div class="auth-gate-backdrop hidden" id="danus-pin-modal">
+        <div class="auth-gate-card">
+          <div class="auth-lock-icon" aria-hidden="true">🔒</div>
+          <h2 class="auth-gate-title">Autentikasi Panitia</h2>
+          <p class="auth-gate-subtitle">
+            Masukkan PIN Keamanan untuk membuka portal pengelolaan produk &amp; stok Dana Usaha.
+          </p>
+
+          <form id="danus-pin-form" class="auth-pin-form" autocomplete="off">
+            <input
+              type="password"
+              id="danus-pin-input"
+              class="pin-input-field"
+              placeholder="Ketik PIN..."
+              maxlength="6"
+              autocomplete="off"
+              required
+            />
+            <p class="pin-error-msg hidden" id="danus-pin-error">
+              PIN Keamanan salah. Silakan coba lagi.
+            </p>
+
+            <div class="auth-gate-actions">
+              <button type="button" class="btn-gate-cancel" id="btn-cancel-danus-pin">Batal</button>
+              <button type="submit" class="btn-gate-submit">Buka Portal</button>
+            </div>
+          </form>
+        </div>
+      </div>
 
       <div class="cart-floating-bar hidden" id="cart-floating-bar">
         <div class="cart-floating-container">
@@ -332,11 +167,11 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         </div>
       </div>
 
-      <!-- Pop Up Alert Konflik Kategori/Tiket -->
+      <!-- Pop Up Alert Konflik Kategori/Tiket & Stok -->
       <div class="modal-backdrop-clean hidden" id="conflict-modal">
         <div class="modal-dialog-card modal-sm">
           <div class="modal-head">
-            <h3 class="modal-head-title">Perhatian Pemesanan</h3>
+            <h3 class="modal-head-title" id="conflict-modal-title">Perhatian Pemesanan</h3>
             <button type="button" class="modal-close-icon" id="btn-close-conflict">&times;</button>
           </div>
           <div class="modal-body-content">
@@ -380,7 +215,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
               <div class="form-grid">
                 <div class="form-group">
                   <label for="cust-name">Nama Lengkap *</label>
-                  <input type="text" id="cust-name" class="form-input" placeholder="Contoh: Fazl Islami Pasha" required />
+                  <input type="text" id="cust-name" class="form-input" placeholder="Masukkan nama lengkap" required />
                 </div>
                 <div class="form-group">
                   <label for="cust-email">Gmail / Email *</label>
@@ -402,6 +237,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
                   </select>
                 </div>
               </div>
+              <p class="form-inline-error hidden" id="checkout-form-error">Harap lengkapi semua Data Diri Pemesan (Nama, Gmail, No. WhatsApp, dan Alamat) sebelum melanjutkan.</p>
             </div>
 
             <!-- Bagian QRIS Dinamis -->
@@ -459,105 +295,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         </div>
       </div>
 
-      <!-- Dasbor Manajemen Admin UNIX 27 -->
-      <section class="admin-access-section fullwidth-section bg-navy hidden" id="admin-access-section">
-        <div class="site-container">
-          <div class="admin-header text-center">
-            <span class="admin-role-badge">Akun: Admin UNIX 27</span>
-            <h2 class="admin-main-title">Dasbor Manajemen UNIX 2027</h2>
-            <p class="admin-sub-title">Kelola stok tiket, sponsorship, dan penambahan produk baru secara real-time.</p>
-          </div>
-
-          <div class="admin-dashboard-panel">
-            <div class="admin-tabs-row">
-              <button type="button" class="admin-tab-btn active" id="tab-btn-ticketing">Manajemen Tiket</button>
-              <button type="button" class="admin-tab-btn" id="tab-btn-sponsorship">Makanan, Minuman & Akun</button>
-              <button type="button" class="admin-tab-btn" id="tab-btn-addproduct">+ Tambah Produk Baru</button>
-            </div>
-
-            <!-- Tab 1: Tiket -->
-            <div class="admin-tab-content" id="panel-ticketing">
-              <h4 class="admin-content-heading">Ketersediaan Stok Tiket UNIX</h4>
-              <div class="admin-stock-table-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Nama Tiket</th>
-                      <th>Harga</th>
-                      <th>Jumlah Stok</th>
-                      <th>Status</th>
-                      <th>Tindakan Stok</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-ticketing"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 2: Sponsorship & Akun -->
-            <div class="admin-tab-content hidden" id="panel-sponsorship">
-              <h4 class="admin-content-heading">Ketersediaan Stok Makanan, Minuman & Premium Akun</h4>
-              <div class="admin-stock-table-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Nama Produk</th>
-                      <th>Kategori</th>
-                      <th>Harga</th>
-                      <th>Jumlah Stok</th>
-                      <th>Status</th>
-                      <th>Tindakan Stok</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-sponsorship"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tab 3: Tambah Produk Baru -->
-            <div class="admin-tab-content hidden" id="panel-addproduct">
-              <h4 class="admin-content-heading">Tambah Produk Baru ke Katalog</h4>
-              <form id="admin-add-product-form" class="admin-form-box">
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Jenis / Kategori Produk *</label>
-                    <select id="new-prod-cat" class="form-input" required>
-                      <option value="Makanan & Snack">Makanan & Snack</option>
-                      <option value="Minuman">Minuman</option>
-                      <option value="Premium Akun">Premium Akun</option>
-                      <option value="Tiket UNIX">Tiket UNIX</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Nama Produk *</label>
-                    <input type="text" id="new-prod-name" class="form-input" placeholder="Contoh: Kebab Jumbo Special" required />
-                  </div>
-                  <div class="form-group">
-                    <label>Harga (Rp) *</label>
-                    <input type="number" id="new-prod-price" min="0" class="form-input" placeholder="15000" required />
-                  </div>
-                  <div class="form-group">
-                    <label>Jumlah Stok Awal *</label>
-                    <input type="number" id="new-prod-stock" min="0" class="form-input" placeholder="25" required />
-                  </div>
-                  <div class="form-group full-col">
-                    <label>Deskripsi Singkat *</label>
-                    <textarea id="new-prod-desc" class="form-input" rows="2" placeholder="Deskripsi ringkas produk..." required></textarea>
-                  </div>
-                  <div class="form-group full-col">
-                    <label>Unggah Foto Produk (Disimpan di Storage Lokal Website) *</label>
-                    <input type="file" id="new-prod-img" class="form-input" accept="image/*" />
-                    <small class="help-text">Foto akan dikonversi dan disimpan ke dalam penyimpanan data browser.</small>
-                  </div>
-                </div>
-                <button type="submit" class="btn-submit-product">Simpan Produk ke Katalog</button>
-              </form>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
+      <!-- Widget Maskot Owix (Hanya Muncul 15 Detik Awal) -->
       <div class="mascot-interactive-widget" id="mascot-widget">
         <div class="mascot-bubble-talk" id="mascot-bubble">
           <span class="mascot-bubble-title">Hai SobatKita! 👋</span>
@@ -585,7 +323,64 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     stock: number;
     desc?: string;
     image?: string;
+    isCustom?: boolean;
   }
+
+  const STORAGE_KEY = 'unix_store_products_v4';
+  const ORDERS_STORAGE_KEY = 'unix_store_orders_v1';
+
+  const saveOrderToAdminDanus = (
+    buyerData: { name: string; whatsapp?: string; email?: string; notes?: string },
+    cartItems: Array<{ id?: string; name: string; qty: number; price: number }>,
+    totalAmount: number
+  ) => {
+    const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+    const now = new Date();
+    const formattedTime =
+      now.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      }) +
+      ', ' +
+      now.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }) +
+      ' WIB';
+
+    const newOrder = {
+      id: `ORD-${Date.now()}`,
+      timestamp: formattedTime,
+      buyer: {
+        name: buyerData.name || '-',
+        whatsapp: buyerData.whatsapp || '-',
+        email: buyerData.email || '-',
+        notes: buyerData.notes || '-',
+      },
+      items: cartItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        qty: Number(item.qty) || 1,
+        price: Number(item.price) || 0,
+      })),
+      total: Number(totalAmount) || 0,
+    };
+
+    existingOrders.unshift(newOrder);
+    const serialized = JSON.stringify(existingOrders);
+    localStorage.setItem(ORDERS_STORAGE_KEY, serialized);
+    window.dispatchEvent(
+      new StorageEvent('storage', {
+        key: ORDERS_STORAGE_KEY,
+        newValue: serialized,
+      })
+    );
+  };
+
+  const DANUS_AUTH_KEY = 'unix_danus_pin_verified';
+  const DANUS_PIN = 'A1B2C3';
+  const CATEGORY_ORDER = ['Tiket UNIX', 'Makanan & Snack', 'Minuman', 'Premium Akun'];
 
   const defaultProducts: Product[] = [
     { id: 't-eb-vip', name: 'Tiket Early Bird - VIP', category: 'Tiket UNIX', price: 55000, ticketType: 'early-bird', ticketTier: 'VIP', stock: 50, desc: 'Akses VIP barisan depan, Goodie Bag eksklusif, & Sertifikat' },
@@ -610,17 +405,32 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   ];
 
   let productsState: Record<string, Product> = {};
+  let activeCategory = 'Semua Produk';
+  let activeSearchQuery = '';
 
-  const savedProducts = localStorage.getItem('unix_store_products_v3');
-  if (savedProducts) {
-    try {
-      productsState = JSON.parse(savedProducts);
-    } catch {
-      defaultProducts.forEach((p) => (productsState[p.id] = p));
+  const loadProductsFromStorage = () => {
+    const savedRaw = localStorage.getItem(STORAGE_KEY);
+    if (savedRaw !== null) {
+      try {
+        const parsed = JSON.parse(savedRaw);
+        if (parsed && typeof parsed === 'object') {
+          productsState = parsed;
+          return;
+        }
+      } catch {
+        // lanjutkan inisialisasi default jika rusak
+      }
     }
-  } else {
-    defaultProducts.forEach((p) => (productsState[p.id] = p));
-  }
+    productsState = {};
+    defaultProducts.forEach((p) => {
+      productsState[p.id] = { ...p };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(productsState));
+  };
+
+  const saveProductsToStorage = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(productsState));
+  };
 
   interface CartEntry {
     product: Product;
@@ -628,14 +438,57 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   }
   let currentCart: Record<string, CartEntry> = {};
 
-  const getLoggedInUser = () => {
-    return localStorage.getItem('unix_logged_in_user') || sessionStorage.getItem('unix_logged_in_user');
-  };
+  // --- Gerbang PIN Admin Dana Usaha di Halaman store.astro ---
+  const btnOpenDanusPin = document.getElementById('btn-open-danus-pin');
+  const danusPinModal = document.getElementById('danus-pin-modal');
+  const danusPinForm = document.getElementById('danus-pin-form');
+  const danusPinInput = document.getElementById('danus-pin-input') as HTMLInputElement;
+  const danusPinError = document.getElementById('danus-pin-error');
+  const btnCancelDanusPin = document.getElementById('btn-cancel-danus-pin');
 
-  const showConflictModal = (msg: string) => {
+  btnOpenDanusPin?.addEventListener('click', () => {
+    // Pastikan data terbaru tersimpan di localStorage sebelum membuka portal admin
+    saveProductsToStorage();
+
+    if (sessionStorage.getItem(DANUS_AUTH_KEY) === 'granted') {
+      window.location.href = '/admindanus';
+      return;
+    }
+
+    danusPinError?.classList.add('hidden');
+    if (danusPinInput) danusPinInput.value = '';
+    danusPinModal?.classList.remove('hidden');
+    setTimeout(() => danusPinInput?.focus(), 80);
+  });
+
+  btnCancelDanusPin?.addEventListener('click', () => {
+    danusPinModal?.classList.add('hidden');
+  });
+
+  danusPinInput?.addEventListener('input', () => {
+    danusPinInput.value = danusPinInput.value.toUpperCase();
+    danusPinError?.classList.add('hidden');
+  });
+
+  danusPinForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const enteredPin = danusPinInput?.value.trim().toUpperCase();
+    if (enteredPin === DANUS_PIN) {
+      sessionStorage.setItem(DANUS_AUTH_KEY, 'granted');
+      saveProductsToStorage();
+      window.location.href = '/admindanus';
+    } else {
+      danusPinError?.classList.remove('hidden');
+      danusPinInput?.select();
+    }
+  });
+
+  const showNoticeModal = (title: string, msg: string) => {
     const modal = document.getElementById('conflict-modal');
+    const titleEl = document.getElementById('conflict-modal-title');
     const msgEl = document.getElementById('conflict-modal-message');
-    if (msgEl) msgEl.innerText = msg;
+    if (titleEl) titleEl.textContent = title;
+    if (msgEl) msgEl.textContent = msg;
     modal?.classList.remove('hidden');
   };
 
@@ -646,28 +499,28 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   document.getElementById('btn-close-conflict')?.addEventListener('click', hideConflictModal);
   document.getElementById('btn-ok-conflict')?.addEventListener('click', hideConflictModal);
 
-  const getProductGroup = (p: Product) => {
-    if (p.category === 'Tiket UNIX') {
-      return p.ticketType === 'early-bird' ? 'ticket-early' : 'ticket-daily';
+  const isFoodOrDrink = (cat: string) => cat === 'Makanan & Snack' || cat === 'Minuman';
+
+  const canCombineProducts = (existing: Product, incoming: Product): boolean => {
+    if (isFoodOrDrink(existing.category) && isFoodOrDrink(incoming.category)) {
+      return true;
     }
-    if (p.category === 'Premium Akun') return 'akun';
-    return 'danusan'; // Makanan & Minuman
+    return existing.id === incoming.id;
   };
 
-  const getGroupLabel = (group: string) => {
-    switch (group) {
-      case 'ticket-early': return 'Tiket Early Bird';
-      case 'ticket-daily': return 'Tiket Daily Sale';
-      case 'akun': return 'Premium Akun';
-      default: return 'Makanan & Minuman';
+  const getCartSummaryLabel = (items: CartEntry[]) => {
+    if (items.length === 0) return '';
+    if (isFoodOrDrink(items[0].product.category)) {
+      return 'Makanan & Minuman';
     }
+    return items[0].product.name;
   };
 
-  const renderCatalogGrid = () => {
-    const grid = document.getElementById('catalog-grid');
-    if (!grid) return;
+  const createProductCardHTML = (p: Product) => {
+    const isOut = p.stock <= 0;
+    const inCart = currentCart[p.id];
 
-    grid.innerHTML = Object.values(productsState).map((p) => `
+    return `
       <div 
         class="product-card" 
         id="card-${p.id}"
@@ -685,8 +538,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
               <span class="placeholder-label">Gambar Menyusul</span>
             </div>
           `}
-          <div class="sold-out-overlay ${p.stock <= 0 ? '' : 'hidden'}" id="sold-overlay-${p.id}">
-            <span class="sold-out-badge">Barang Habis</span>
+          <div class="sold-out-overlay ${isOut ? '' : 'hidden'}" id="sold-overlay-${p.id}">
+            <span class="sold-out-text">Barang Habis</span>
           </div>
         </div>
 
@@ -695,30 +548,97 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
           <h3 class="product-title-text">${p.name}</h3>
           <p class="product-desc-text">${p.desc || ''}</p>
 
-          <div class="product-price-wrapper ${p.stock <= 0 ? 'hidden' : ''}" id="price-wrap-${p.id}">
+          <div class="product-price-wrapper" id="price-wrap-${p.id}">
             <span class="product-price-val">Rp ${p.price.toLocaleString('id-ID')}</span>
+            <span class="product-stock-hint">${isOut ? 'Stok habis' : `Stok: ${p.stock}`}</span>
           </div>
 
           <div class="product-btn-area">
             <button 
               type="button" 
-              class="btn-add-item initial-add-btn ${currentCart[p.id] ? 'hidden' : ''} ${p.stock <= 0 ? 'disabled-btn' : ''}" 
+              class="btn-add-item initial-add-btn ${inCart ? 'hidden' : ''} ${isOut ? 'disabled-btn' : ''}" 
               id="btn-add-${p.id}"
               data-id="${p.id}"
-              ${p.stock <= 0 ? 'disabled' : ''}
+              ${isOut ? 'disabled' : ''}
             >
-              ${p.stock <= 0 ? 'Habis' : '+ Tambah'}
+              ${isOut ? 'Habis' : '+ Tambah'}
             </button>
 
-            <div class="counter-stepper-box ${currentCart[p.id] ? '' : 'hidden'}" id="counter-${p.id}">
+            <div class="counter-stepper-box ${inCart ? '' : 'hidden'}" id="counter-${p.id}">
               <button type="button" class="stepper-btn minus-btn" data-id="${p.id}">−</button>
-              <span class="stepper-value" id="qty-${p.id}">${currentCart[p.id]?.qty || 1}</span>
+              <span class="stepper-value" id="qty-${p.id}">${inCart?.qty || 1}</span>
               <button type="button" class="stepper-btn plus-btn" data-id="${p.id}">+</button>
             </div>
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+  };
+
+  const renderCatalogGrid = () => {
+    const container = document.getElementById('catalog-container');
+    const emptyState = document.getElementById('empty-catalog-state');
+    if (!container) return;
+
+    // Bersihkan item keranjang jika sudah dihapus atau stok menjadi 0 oleh admin
+    Object.keys(currentCart).forEach((cartId) => {
+      const latestProd = productsState[cartId];
+      if (!latestProd || latestProd.stock <= 0) {
+        delete currentCart[cartId];
+      } else {
+        currentCart[cartId].product = latestProd;
+        if (currentCart[cartId].qty > latestProd.stock) {
+          currentCart[cartId].qty = latestProd.stock;
+        }
+      }
+    });
+    updateCartBar();
+
+    const allItems = Object.values(productsState);
+    const filteredItems = allItems.filter((p) => {
+      const matchesCat = activeCategory === 'Semua Produk' || p.category === activeCategory;
+      const matchesSearch = activeSearchQuery === '' || p.name.toLowerCase().includes(activeSearchQuery);
+      return matchesCat && matchesSearch;
+    });
+
+    if (filteredItems.length === 0) {
+      container.innerHTML = '';
+      emptyState?.classList.remove('hidden');
+      return;
+    }
+
+    emptyState?.classList.add('hidden');
+
+    if (activeCategory === 'Semua Produk' && activeSearchQuery === '') {
+      const presentCategories = Array.from(new Set(filteredItems.map((p) => p.category)));
+      const orderedCategories = [
+        ...CATEGORY_ORDER.filter((c) => presentCategories.includes(c)),
+        ...presentCategories.filter((c) => !CATEGORY_ORDER.includes(c)),
+      ];
+
+      container.innerHTML = orderedCategories
+        .map((cat) => {
+          const groupItems = filteredItems.filter((p) => p.category === cat);
+          return `
+            <div class="catalog-category-group">
+              <div class="category-group-divider">
+                <h3 class="category-group-heading">${cat}</h3>
+                <span class="category-group-line"></span>
+              </div>
+              <div class="catalog-grid">
+                ${groupItems.map((p) => createProductCardHTML(p)).join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    } else {
+      container.innerHTML = `
+        <div class="catalog-grid">
+          ${filteredItems.map((p) => createProductCardHTML(p)).join('')}
+        </div>
+      `;
+    }
 
     attachCardEventListeners();
   };
@@ -750,7 +670,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         }
       });
 
-      // Squad Pass: Premium
       if (premCount >= 5) {
         discount = premUnitPrice * 1;
         promoLabel = 'Promo Full Team (Gratis 1 Tiket Premium)';
@@ -759,7 +678,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         promoLabel = 'Promo Trio Party (Diskon 10% untuk 3 Tiket Premium)';
       }
 
-      // Squad Pass: VIP
       if (vipCount >= 2) {
         let vipUnitPrice = 0;
         const vipItem = items.find((it) => it.product.ticketTier === 'VIP');
@@ -771,28 +689,28 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     }
 
     const grandTotal = Math.max(0, subtotal - discount);
-
     return { subtotal, discount, grandTotal, totalQty, promoLabel, isTicket };
   };
 
   const updateCartBar = () => {
     const cartBar = document.getElementById('cart-floating-bar');
+    const mascotWidget = document.getElementById('mascot-widget');
     const badge = document.getElementById('cart-badge');
     const typeText = document.getElementById('cart-type-text');
     const totalText = document.getElementById('cart-total-text');
 
-    const { totalQty, subtotal, isTicket } = calculateCartDetails();
+    const { totalQty, subtotal } = calculateCartDetails();
 
     if (totalQty === 0) {
       cartBar?.classList.add('hidden');
+      mascotWidget?.classList.remove('lift-for-cart');
     } else {
       cartBar?.classList.remove('hidden');
+      mascotWidget?.classList.add('lift-for-cart');
       if (badge) badge.textContent = totalQty.toString();
 
       const items = Object.values(currentCart);
-      const activeGroup = items.length > 0 ? getGroupLabel(getProductGroup(items[0].product)) : '';
-      if (typeText) typeText.textContent = `Pesanan: ${activeGroup}`;
-      // Di keranjang floating: HANYA tampil subtotal murni tanpa potongan
+      if (typeText) typeText.textContent = `Pesanan: ${getCartSummaryLabel(items)}`;
       if (totalText) totalText.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
     }
   };
@@ -803,20 +721,12 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
     const currentItems = Object.values(currentCart);
     if (currentItems.length > 0) {
-      const activeGroup = getProductGroup(currentItems[0].product);
-      const incomingGroup = getProductGroup(p);
-
-      if (activeGroup !== incomingGroup) {
-        let msg = 'Maaf, produk tidak dapat dicampur dalam satu transaksi!\n\n';
-        if (activeGroup.startsWith('ticket') && incomingGroup.startsWith('ticket')) {
-          msg += '• Tiket Early Bird dan Daily Sale memiliki formulir registrasi yang berbeda sehingga tidak bisa digabungkan.\n';
-        } else if (activeGroup.startsWith('ticket') || incomingGroup.startsWith('ticket')) {
-          msg += '• Tiket Expo tidak dapat digabung dengan pemesanan Makanan/Minuman ataupun Akun Premium.\n';
-        } else {
-          msg += `• Pesanan saat ini adalah kategori "${getGroupLabel(activeGroup)}". Anda memilih produk "${getGroupLabel(incomingGroup)}".\n`;
-        }
-        msg += '\nSilakan selesaikan atau kosongkan keranjang terlebih dahulu.';
-        showConflictModal(msg);
+      const existingProduct = currentItems[0].product;
+      if (!canCombineProducts(existingProduct, p)) {
+        const msg =
+          'Pembelian hanya bisa untuk 1 jenis produk saja dalam satu transaksi (kecuali kategori Makanan & Snack dan Minuman yang dapat digabungkan).\n\n' +
+          `Keranjang Anda saat ini berisi "${getCartSummaryLabel(currentItems)}". Silakan selesaikan pesanan tersebut atau kosongkan keranjang terlebih dahulu.`;
+        showNoticeModal('Perhatian Pemesanan', msg);
         return;
       }
     }
@@ -847,7 +757,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         const id = btn.getAttribute('data-id');
         if (id && currentCart[id]) {
           if (currentCart[id].qty >= currentCart[id].product.stock) {
-            alert('Batas kuota stok barang telah tercapai.');
+            showNoticeModal('Batas Stok Tercapai', `Maksimal pembelian untuk ${currentCart[id].product.name} adalah ${currentCart[id].product.stock} unit sesuai stok tersedia.`);
             return;
           }
           currentCart[id].qty += 1;
@@ -905,24 +815,13 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   const modalQrisDanusan2 = document.getElementById('modal-qris-danusan2');
   const paymentMethodGroup = document.getElementById('payment-method-group');
   const modalRoutingInfo = document.getElementById('modal-routing-info');
+  const checkoutFormError = document.getElementById('checkout-form-error');
 
   btnTriggerOrder?.addEventListener('click', () => {
-    const { totalQty, subtotal, discount, grandTotal, promoLabel, isTicket } = calculateCartDetails();
+    const { totalQty, subtotal, discount, grandTotal, promoLabel } = calculateCartDetails();
     if (totalQty === 0) return;
 
-    if (isTicket) {
-      const loggedUser = getLoggedInUser();
-      if (!loggedUser) {
-        const confirmLogin = confirm(
-          'Pemberitahuan: Pembelian Tiket UNIX mewajibkan akun terverifikasi.\n\n' +
-          'Anda belum masuk ke akun. Tekan OK untuk menuju halaman Login.'
-        );
-        if (confirmLogin) {
-          window.location.href = '/login';
-        }
-        return;
-      }
-    }
+    checkoutFormError?.classList.add('hidden');
 
     if (modalItemsList) {
       modalItemsList.innerHTML = Object.values(currentCart)
@@ -939,7 +838,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
     if (modalSubtotalVal) modalSubtotalVal.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
 
-    // Diskon dan total akhir baru muncul di pop up checkout
     if (discount > 0) {
       modalDiscountBox?.classList.remove('hidden');
       if (discountTitle) discountTitle.textContent = promoLabel;
@@ -950,7 +848,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
     if (modalGrandTotal) modalGrandTotal.textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
 
-    // Penentuan QRIS berdasarkan kategori
     modalQrisUnix?.classList.add('hidden');
     modalQrisDanusan?.classList.add('hidden');
     modalQrisDanusan2?.classList.add('hidden');
@@ -971,7 +868,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         modalRoutingInfo.textContent = 'Pemesanan akan diteruskan langsung ke WhatsApp Admin (0895-7049-06969) beserta data diri dan format konfirmasi.';
       }
     } else {
-      // Makanan & Minuman
       modalQrisDanusan?.classList.remove('hidden');
       paymentMethodGroup?.classList.remove('hidden');
       if (modalRoutingInfo) {
@@ -1001,13 +897,52 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     const address = (document.getElementById('cust-address') as HTMLInputElement).value.trim();
 
     if (!name || !email || !wa || !address) {
-      alert('Harap lengkapi semua Data Diri Pemesan (Nama, Gmail, No. WhatsApp, dan Alamat) sebelum melanjutkan!');
+      checkoutFormError?.classList.remove('hidden');
       return;
     }
+
+    checkoutFormError?.classList.add('hidden');
 
     const { grandTotal, subtotal, discount, promoLabel, isTicket } = calculateCartDetails();
     const items = Object.values(currentCart);
     if (items.length === 0) return;
+
+    items.forEach((entry) => {
+      if (productsState[entry.product.id]) {
+        productsState[entry.product.id].stock = Math.max(0, productsState[entry.product.id].stock - entry.qty);
+      }
+    });
+    saveProductsToStorage();
+    const custNameVal = (document.getElementById('cust-name') as HTMLInputElement)?.value.trim() || '-';
+    const custWaVal = (document.getElementById('cust-wa') as HTMLInputElement)?.value.trim() || '-';
+    const custEmailVal = (document.getElementById('cust-email') as HTMLInputElement)?.value.trim() || '-';
+    const custNotesVal = (document.getElementById('cust-notes') as HTMLInputElement | HTMLTextAreaElement)?.value.trim() || '-';
+    const payMethodVal = (document.getElementById('cust-payment-method') as HTMLSelectElement)?.value || '';
+
+    const formattedItems = items.map((entry: any) => ({
+      id: entry.product.id,
+      name: entry.product.name,
+      qty: Number(entry.qty) || 1,
+      price: Number(entry.product.price) || 0,
+    }));
+
+    const grandTotalVal = formattedItems.reduce(
+      (sum: number, it: { qty: number; price: number }) => sum + it.qty * it.price,
+      0
+    );
+
+    saveOrderToAdminDanus(
+      {
+        name: custNameVal,
+        whatsapp: custWaVal,
+        email: custEmailVal,
+        notes: payMethodVal
+          ? `${custNotesVal !== '-' ? custNotesVal + ' • ' : ''}Metode: ${payMethodVal.toUpperCase()}`
+          : custNotesVal,
+      },
+      formattedItems,
+      grandTotalVal
+    );
 
     hideModal();
 
@@ -1026,32 +961,30 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       const greetingTime = getTimeGreeting();
       let text = `Selamat ${greetingTime} min, saya ingin konfirmasi pembelian.%0A%0A`;
       text += `*Data Diri Pembeli:*%0A`;
-      text += `• Nama: ${name}%0A`;
-      text += `• Gmail: ${email}%0A`;
-      text += `• WhatsApp: ${wa}%0A`;
-      text += `• Alamat: ${address}%0A%0A`;
+      text += `• Nama: ${encodeURIComponent(name)}%0A`;
+      text += `• Gmail: ${encodeURIComponent(email)}%0A`;
+      text += `• WhatsApp: ${encodeURIComponent(wa)}%0A`;
+      text += `• Alamat: ${encodeURIComponent(address)}%0A%0A`;
       text += `*Rincian Pesanan (Bill):*%0A`;
 
       items.forEach((it, idx) => {
-        text += `${idx + 1}. ${it.product.name} (${it.qty}x) = Rp ${(it.product.price * it.qty).toLocaleString('id-ID')}%0A`;
+        text += `${idx + 1}. ${encodeURIComponent(it.product.name)} (${it.qty}x) = Rp ${(it.product.price * it.qty).toLocaleString('id-ID')}%0A`;
       });
 
       if (discount > 0) {
         text += `• Subtotal: Rp ${subtotal.toLocaleString('id-ID')}%0A`;
-        text += `• Diskon: - Rp ${discount.toLocaleString('id-ID')} (${promoLabel})%0A`;
+        text += `• Diskon: - Rp ${discount.toLocaleString('id-ID')} (${encodeURIComponent(promoLabel)})%0A`;
       }
       text += `*Total Pembayaran: Rp ${grandTotal.toLocaleString('id-ID')}*%0A%0A`;
-      text += `${paymentStatement}%0AMohon konfirmasi pesanannya. Terima kasih!`;
+      text += `${encodeURIComponent(paymentStatement)}%0AMohon konfirmasi pesanannya. Terima kasih!`;
 
       window.open(`https://wa.me/62895704906969?text=${text}`, '_blank');
     }
 
-    // Reset keranjang setelah proses
     currentCart = {};
     updateCartBar();
     renderCatalogGrid();
 
-    // Tampilkan notifikasi ditunggu 1x24 jam dengan tombol silang
     successModal?.classList.remove('hidden');
   });
 
@@ -1062,232 +995,20 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       catButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const selectedCat = btn.getAttribute('data-category');
-      document.querySelectorAll('.product-card').forEach((card) => {
-        const c = card.getAttribute('data-category');
-        if (selectedCat === 'Semua Produk' || c === selectedCat) {
-          (card as HTMLElement).style.display = 'flex';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
-      });
+      activeCategory = btn.getAttribute('data-category') || 'Semua Produk';
+      renderCatalogGrid();
     });
   });
 
   // Fitur Pencarian
   const searchInput = document.getElementById('store-search') as HTMLInputElement;
   searchInput?.addEventListener('input', (e) => {
-    const val = (e.target as HTMLInputElement).value.toLowerCase();
-    document.querySelectorAll('.product-card').forEach((card) => {
-      const name = card.getAttribute('data-name') || '';
-      if (name.includes(val)) {
-        (card as HTMLElement).style.display = 'flex';
-      } else {
-        (card as HTMLElement).style.display = 'none';
-      }
-    });
+    activeSearchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+    renderCatalogGrid();
   });
 
-  // Hak Akses Admin UNIX 27
-  const adminSection = document.getElementById('admin-access-section');
-  const tabTicketing = document.getElementById('tab-btn-ticketing');
-  const tabSponsorship = document.getElementById('tab-btn-sponsorship');
-  const tabAddProduct = document.getElementById('tab-btn-addproduct');
-  const panelTicketing = document.getElementById('panel-ticketing');
-  const panelSponsorship = document.getElementById('panel-sponsorship');
-  const panelAddProduct = document.getElementById('panel-addproduct');
-  const tbodyTicketing = document.getElementById('tbody-ticketing');
-  const tbodySponsorship = document.getElementById('tbody-sponsorship');
-
-  const checkAdminAuthorization = () => {
-    const user = getLoggedInUser();
-
-    // Admin UNIX 27 memegang kontrol penuh atas seluruh dasbor
-    if (user === 'admin_UNIX_27' || user === 'admin_Ticketing' || user === 'admin_Sponsorship') {
-      adminSection?.classList.remove('hidden');
-      renderAdminTables();
-    } else {
-      adminSection?.classList.add('hidden');
-    }
-  };
-
-  tabTicketing?.addEventListener('click', () => {
-    tabTicketing.classList.add('active');
-    tabSponsorship?.classList.remove('active');
-    tabAddProduct?.classList.remove('active');
-    panelTicketing?.classList.remove('hidden');
-    panelSponsorship?.classList.add('hidden');
-    panelAddProduct?.classList.add('hidden');
-  });
-
-  tabSponsorship?.addEventListener('click', () => {
-    tabSponsorship.classList.add('active');
-    tabTicketing?.classList.remove('active');
-    tabAddProduct?.classList.remove('active');
-    panelSponsorship?.classList.remove('hidden');
-    panelTicketing?.classList.add('hidden');
-    panelAddProduct?.classList.add('hidden');
-  });
-
-  tabAddProduct?.addEventListener('click', () => {
-    tabAddProduct.classList.add('active');
-    tabTicketing?.classList.remove('active');
-    tabSponsorship?.classList.remove('active');
-    panelAddProduct?.classList.remove('hidden');
-    panelTicketing?.classList.add('hidden');
-    panelSponsorship?.classList.add('hidden');
-  });
-
-  const renderAdminTables = () => {
-    const items = Object.values(productsState);
-
-    if (tbodyTicketing) {
-      tbodyTicketing.innerHTML = items
-        .filter((p) => p.category === 'Tiket UNIX')
-        .map(
-          (p) => `
-          <tr>
-            <td><strong>${p.name}</strong></td>
-            <td>Rp ${p.price.toLocaleString('id-ID')}</td>
-            <td>
-              <input 
-                type="number" 
-                min="0" 
-                value="${p.stock}" 
-                class="admin-stock-input" 
-                id="stock-input-${p.id}"
-                onchange="window.saveCustomStock('${p.id}')"
-              />
-            </td>
-            <td>
-              <span class="stock-status-tag ${p.stock > 0 ? 'in-stock' : 'out-of-stock'}">
-                ${p.stock > 0 ? 'Tersedia' : 'Habis'}
-              </span>
-            </td>
-            <td>
-              <div class="admin-stock-actions">
-                <button type="button" class="btn-stock-toggle" onclick="window.toggleProductStock('${p.id}')">
-                  ${p.stock > 0 ? 'Set Jadi Habis (0)' : 'Set Tersedia (50)'}
-                </button>
-              </div>
-            </td>
-          </tr>
-        `
-        )
-        .join('');
-    }
-
-    if (tbodySponsorship) {
-      tbodySponsorship.innerHTML = items
-        .filter((p) => p.category !== 'Tiket UNIX')
-        .map(
-          (p) => `
-          <tr>
-            <td><strong>${p.name}</strong></td>
-            <td>${p.category}</td>
-            <td>Rp ${p.price.toLocaleString('id-ID')}</td>
-            <td>
-              <input 
-                type="number" 
-                min="0" 
-                value="${p.stock}" 
-                class="admin-stock-input" 
-                id="stock-input-${p.id}"
-                onchange="window.saveCustomStock('${p.id}')"
-              />
-            </td>
-            <td>
-              <span class="stock-status-tag ${p.stock > 0 ? 'in-stock' : 'out-of-stock'}">
-                ${p.stock > 0 ? 'Tersedia' : 'Habis'}
-              </span>
-            </td>
-            <td>
-              <div class="admin-stock-actions">
-                <button type="button" class="btn-stock-toggle" onclick="window.toggleProductStock('${p.id}')">
-                  ${p.stock > 0 ? 'Set Jadi Habis (0)' : 'Set Tersedia (30)'}
-                </button>
-              </div>
-            </td>
-          </tr>
-        `
-        )
-        .join('');
-    }
-  };
-
-  (window as any).saveCustomStock = (id: string) => {
-    const input = document.getElementById(`stock-input-${id}`) as HTMLInputElement;
-    if (input && productsState[id]) {
-      const val = Math.max(0, parseInt(input.value) || 0);
-      productsState[id].stock = val;
-      localStorage.setItem('unix_store_products_v3', JSON.stringify(productsState));
-      renderCatalogGrid();
-      renderAdminTables();
-    }
-  };
-
-  (window as any).toggleProductStock = (id: string) => {
-    if (productsState[id]) {
-      productsState[id].stock = productsState[id].stock > 0 ? 0 : 50;
-      localStorage.setItem('unix_store_products_v3', JSON.stringify(productsState));
-      renderCatalogGrid();
-      renderAdminTables();
-    }
-  };
-
-  // Handler Tambah Produk Baru oleh Admin UNIX 27
-  const addProductForm = document.getElementById('admin-add-product-form');
-  addProductForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const cat = (document.getElementById('new-prod-cat') as HTMLSelectElement).value;
-    const name = (document.getElementById('new-prod-name') as HTMLInputElement).value.trim();
-    const price = parseInt((document.getElementById('new-prod-price') as HTMLInputElement).value) || 0;
-    const stock = parseInt((document.getElementById('new-prod-stock') as HTMLInputElement).value) || 0;
-    const desc = (document.getElementById('new-prod-desc') as HTMLTextAreaElement).value.trim();
-    const fileInput = document.getElementById('new-prod-img') as HTMLInputElement;
-
-    const id = `custom-${Date.now()}`;
-
-    const saveProduct = (imgData?: string) => {
-      const newProduct: Product = {
-        id,
-        name,
-        category: cat,
-        price,
-        stock,
-        desc,
-        image: imgData,
-        ...(cat === 'Tiket UNIX' ? { ticketType: 'daily-sale', ticketTier: 'Premium' } : {}),
-      };
-
-      productsState[id] = newProduct;
-      localStorage.setItem('unix_store_products_v3', JSON.stringify(productsState));
-
-      alert('Produk baru berhasil ditambahkan ke katalog!');
-      (addProductForm as HTMLFormElement).reset();
-      renderCatalogGrid();
-      renderAdminTables();
-
-      // Alihkan ke tab sesuai produk yang baru dibuat
-      if (cat === 'Tiket UNIX') {
-        tabTicketing?.click();
-      } else {
-        tabSponsorship?.click();
-      }
-    };
-
-    if (fileInput.files && fileInput.files[0]) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        saveProduct(event.target?.result as string);
-      };
-      reader.readAsDataURL(fileInput.files[0]);
-    } else {
-      saveProduct();
-    }
-  });
-
-  // Mascot interaction
+  // Widget Maskot Owix: Muncul hanya 15 detik awal sejak halaman dibuka
+  const mascotWidget = document.getElementById('mascot-widget');
   const btnToggleMascot = document.getElementById('btn-toggle-mascot');
   const mascotBubble = document.getElementById('mascot-bubble');
   const btnCloseBubble = document.getElementById('btn-close-bubble');
@@ -1298,16 +1019,29 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
   btnCloseBubble?.addEventListener('click', (e) => {
     e.stopPropagation();
-    mascotBubble?.classList.add('hidden');
+    mascotWidget?.classList.add('hidden');
   });
 
   setTimeout(() => {
-    mascotBubble?.classList.remove('hidden');
-  }, 2500);
+    mascotWidget?.classList.add('hidden');
+  }, 15000);
+
+  // Sinkronisasi otomatis jika data berubah dari halaman admindanus.astro (tab lain / back navigation)
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORAGE_KEY) {
+      loadProductsFromStorage();
+      renderCatalogGrid();
+    }
+  });
+
+  window.addEventListener('pageshow', () => {
+    loadProductsFromStorage();
+    renderCatalogGrid();
+  });
 
   // Inisialisasi awal
+  loadProductsFromStorage();
   renderCatalogGrid();
-  checkAdminAuthorization();
 </script>
 
 <style is:global>
@@ -1334,17 +1068,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     width: 100%;
     overflow-x: hidden;
     flex: 1;
-    padding-bottom: 7rem;
-  }
-
-  .fullwidth-section {
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-  }
-
-  .bg-navy {
-    background-color: #12055f;
-    color: #ffffff;
+    padding-bottom: 4rem;
   }
 
   .text-center {
@@ -1359,16 +1083,13 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     padding: clamp(2.5rem, 4vw, 3.5rem) 0 1.5rem 0;
   }
 
-  .badge-pill-yellow {
-    display: inline-block;
-    padding: 0.3rem 0.95rem;
-    background: #facc15;
-    color: #12055f;
-    font-size: 0.75rem;
+  .section-eyebrow {
+    font-size: 0.85rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    border-radius: 999px;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b45309;
+    margin: 0 0 0.45rem 0;
   }
 
   .squad-title {
@@ -1405,16 +1126,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
   .card-navy {
     background-color: #12055f;
-    border: 2px solid rgba(250, 204, 21, 0.4);
-  }
-
-  .text-white {
-    color: #ffffff !important;
-  }
-
-  .badge-on-navy {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
+    border: 2px solid rgba(250, 204, 21, 0.45);
   }
 
   .card-yellow {
@@ -1422,29 +1134,28 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     border: 2px solid #eab308;
   }
 
-  .text-black {
-    color: #000000 !important;
+  .text-white {
+    color: #ffffff !important;
   }
 
-  .badge-on-yellow {
-    background: rgba(0, 0, 0, 0.12);
-    color: #000000;
+  .text-gold {
+    color: #facc15 !important;
   }
 
-  .squad-badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 800;
+  .text-navy {
+    color: #12055f !important;
+  }
+
+  .squad-tier-label {
+    font-size: 0.82rem;
+    font-weight: 850;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.25rem 0.7rem;
-    border-radius: 6px;
-    width: fit-content;
-    margin-bottom: 0.6rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.45rem;
   }
 
   .squad-deal {
-    font-size: 1.8rem;
+    font-size: 1.85rem;
     font-weight: 950;
     margin: 0 0 0.5rem 0;
   }
@@ -1455,19 +1166,24 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     margin: 0;
   }
 
+  /* Bar Pencarian & Kategori di Tengah */
   .store-nav-section {
-    padding: 1.5rem 0;
+    padding: 1.75rem 0 1.25rem 0;
   }
 
   .search-category-wrap {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 1.25rem;
   }
 
   .search-input-box {
     position: relative;
+    width: 100%;
     max-width: 650px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
   }
@@ -1499,14 +1215,12 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
   .category-pills-row {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
     gap: 0.75rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-  }
-
-  .category-pills-row::-webkit-scrollbar {
-    display: none;
+    width: 100%;
+    padding-bottom: 0.25rem;
   }
 
   .cat-pill-btn {
@@ -1534,14 +1248,70 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     box-shadow: 0 4px 12px rgba(18, 5, 95, 0.2);
   }
 
+  /* Katalog & Pembatas Kategori */
   .store-catalog-section {
-    padding: 1rem 0 3.5rem 0;
+    padding: 1rem 0 2.5rem 0;
+  }
+
+  .catalog-category-group {
+    margin-bottom: 2.75rem;
+    padding-bottom: 2.75rem;
+    border-bottom: 2px dashed #cbd5e1;
+  }
+
+  .catalog-category-group:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .category-group-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .category-group-heading {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #12055f;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .category-group-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #facc15 0%, #e2e8f0 100%);
+    border-radius: 999px;
   }
 
   .catalog-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
+  }
+
+  .empty-catalog-state {
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 18px;
+  }
+
+  .empty-catalog-title {
+    font-size: 1.15rem;
+    font-weight: 850;
+    color: #12055f;
+    margin: 0 0 0.35rem 0;
+  }
+
+  .empty-catalog-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
   }
 
   .product-card {
@@ -1599,22 +1369,23 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   .sold-out-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(15, 23, 42, 0.78);
     display: flex;
     align-items: center;
     justify-content: center;
     backdrop-filter: blur(2px);
   }
 
-  .sold-out-badge {
-    background: #ef4444;
-    color: #ffffff;
-    font-size: 0.85rem;
+  .sold-out-text {
+    color: #fca5a5;
+    font-size: 0.95rem;
     font-weight: 900;
     text-transform: uppercase;
-    padding: 0.45rem 1rem;
+    letter-spacing: 0.1em;
+    border: 2px solid #ef4444;
+    padding: 0.4rem 0.95rem;
     border-radius: 8px;
-    letter-spacing: 0.05em;
+    background: rgba(127, 29, 29, 0.65);
   }
 
   .product-info-box {
@@ -1628,7 +1399,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
-    color: #d97706;
+    color: #b45309;
     margin-bottom: 0.25rem;
   }
 
@@ -1650,12 +1421,22 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   .product-price-wrapper {
     margin-top: auto;
     margin-bottom: 0.85rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 
   .product-price-val {
     font-size: 1.25rem;
     font-weight: 950;
     color: #12055f;
+  }
+
+  .product-stock-hint {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
   }
 
   .product-btn-area {
@@ -1677,7 +1458,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     transition: all 0.2s ease;
   }
 
-  .btn-add-item:hover {
+  .btn-add-item:hover:not(:disabled) {
     background: #1c0a85;
   }
 
@@ -1723,6 +1504,169 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     font-size: 1rem;
     font-weight: 900;
     color: #12055f;
+  }
+
+  /* Tombol Admin Dana Usaha di Bagian Paling Bawah */
+  .admin-danus-footer-cta {
+    padding: 1.5rem 0 2.5rem 0;
+  }
+
+  .btn-admin-danus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.85rem;
+    background-color: #12055f;
+    color: #facc15;
+    border: 2px solid #facc15;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 850;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(18, 5, 95, 0.18);
+    transition: all 0.25s ease;
+  }
+
+  .btn-admin-danus:hover {
+    background-color: #1c0a85;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(18, 5, 95, 0.28);
+  }
+
+  .admin-btn-icon {
+    width: 18px;
+    height: 18px;
+    color: #facc15;
+  }
+
+  /* Modal PIN Panitia di Store */
+  .auth-gate-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 36, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .auth-gate-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 470px;
+    border-radius: 24px;
+    padding: 2.5rem 2.25rem 2.25rem 2.25rem;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+  }
+
+  .auth-lock-icon {
+    font-size: 2.75rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .auth-gate-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #12055f;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .auth-gate-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #64748b;
+    margin: 0 auto 1.75rem auto;
+    max-width: 340px;
+  }
+
+  .auth-pin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .pin-input-field {
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    border: 2px solid #12055f;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-align: center;
+    color: #12055f;
+    outline: none;
+    box-sizing: border-box;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .pin-input-field::placeholder {
+    color: #94a3b8;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+  }
+
+  .pin-input-field:focus {
+    box-shadow: 0 0 0 4px rgba(18, 5, 95, 0.12);
+  }
+
+  .pin-error-msg {
+    margin: -0.35rem 0 0 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #dc2626;
+  }
+
+  .auth-gate-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin-top: 0.25rem;
+  }
+
+  .btn-gate-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.25rem;
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-gate-cancel:hover {
+    background: #e2e8f0;
+  }
+
+  .btn-gate-submit {
+    padding: 0.85rem 1.25rem;
+    background: #12055f;
+    color: #facc15;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 850;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-gate-submit:hover {
+    background: #1c0a85;
   }
 
   .cart-floating-bar {
@@ -1808,7 +1752,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   .cart-type-label {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #cbd5e1;
   }
 
   .cart-prices-stack {
@@ -1942,6 +1886,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
     font-size: 0.85rem;
     font-weight: 700;
     color: #854d0e;
@@ -2014,9 +1959,11 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     border-color: #12055f;
   }
 
-  .help-text {
-    font-size: 0.72rem;
-    color: #64748b;
+  .form-inline-error {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #dc2626;
   }
 
   .ticket-qris-container {
@@ -2122,178 +2069,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     margin: 0;
   }
 
-  .admin-access-section {
-    padding: 4rem 0;
-    margin-top: 4rem;
-  }
-
-  .admin-header {
-    max-width: 720px;
-    margin: 0 auto 2.5rem auto;
-  }
-
-  .admin-role-badge {
-    display: inline-block;
-    padding: 0.35rem 1rem;
-    background: #facc15;
-    color: #12055f;
-    font-size: 0.8rem;
-    font-weight: 800;
-    border-radius: 999px;
-    margin-bottom: 0.6rem;
-  }
-
-  .admin-main-title {
-    font-size: clamp(2rem, 3vw, 2.6rem);
-    font-weight: 950;
-    color: #ffffff;
-    margin: 0 0 0.5rem 0;
-  }
-
-  .admin-sub-title {
-    font-size: 0.95rem;
-    color: #e2e8f0;
-    margin: 0;
-  }
-
-  .admin-dashboard-panel {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 2rem;
-    color: #0f172a;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  }
-
-  .admin-tabs-row {
-    display: flex;
-    gap: 1rem;
-    border-bottom: 2px solid #e2e8f0;
-    margin-bottom: 1.5rem;
-    overflow-x: auto;
-  }
-
-  .admin-tab-btn {
-    padding: 0.75rem 1.5rem;
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    font-size: 1rem;
-    font-weight: 800;
-    color: #64748b;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .admin-tab-btn.active {
-    color: #12055f;
-    border-bottom-color: #12055f;
-  }
-
-  .admin-content-heading {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #12055f;
-    margin: 0 0 1rem 0;
-  }
-
-  .admin-stock-table-wrap {
-    overflow-x: auto;
-  }
-
-  .admin-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  .admin-table th,
-  .admin-table td {
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid #e2e8f0;
-    text-align: left;
-  }
-
-  .admin-table th {
-    background: #f8fafc;
-    color: #475569;
-    font-weight: 800;
-  }
-
-  :global(.admin-stock-input) {
-    width: 70px;
-    padding: 0.35rem 0.5rem;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 6px;
-    font-weight: 800;
-    text-align: center;
-  }
-
-  :global(.stock-status-tag) {
-    display: inline-block;
-    padding: 0.25rem 0.65rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  :global(.in-stock) {
-    background: #dcfce7;
-    color: #166534;
-  }
-
-  :global(.out-of-stock) {
-    background: #fee2e2;
-    color: #991b1b;
-  }
-
-  :global(.btn-stock-toggle) {
-    padding: 0.4rem 0.85rem;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  :global(.btn-stock-toggle:hover) {
-    background: #12055f;
-    color: #facc15;
-    border-color: #12055f;
-  }
-
-  .admin-form-box {
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 1.5rem;
-  }
-
-  .admin-form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .btn-submit-product {
-    padding: 0.85rem 2rem;
-    background: #12055f;
-    color: #facc15;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    font-weight: 900;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  .btn-submit-product:hover {
-    background: #1c0a85;
-  }
-
   .mascot-interactive-widget {
     position: fixed;
     bottom: 2rem;
@@ -2302,6 +2077,11 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     display: flex;
     align-items: flex-end;
     gap: 0.75rem;
+    transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mascot-interactive-widget.lift-for-cart {
+    bottom: 6.2rem;
   }
 
   .mascot-owix-btn {
@@ -2397,7 +2177,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .admin-form-grid,
     .form-grid {
       grid-template-columns: 1fr;
     }
@@ -2423,9 +2202,14 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       font-size: 0.85rem;
     }
 
-    .mascot-interactive-widget {
+    .mascot-interactive-widget,
+    .mascot-interactive-widget.lift-for-cart {
       bottom: 5.5rem;
       left: 1rem;
+    }
+
+    .auth-gate-card {
+      padding: 2rem 1.5rem;
     }
   }
 </style>

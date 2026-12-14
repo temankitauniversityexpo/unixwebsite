@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Slide from '../components/SlideHero.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 
 // Import Audio Lagu TemanKita
 import anthemTemanKita from '../assets/TemanKita.mp3';
@@ -30,11 +30,15 @@ const dareSlides = [
   doc15, doc14, doc13, doc12,
 ];
 
-const navPrograms = [
+// Baris Atas (4 Program) & Baris Bawah (3 Program)
+const topRowPrograms = [
   { id: 'dare-series', num: '01', label: 'Dare Series' },
   { id: 'tryout', num: '02', label: 'Try Out & Minat Bakat' },
   { id: 'talkshow', num: '03', label: 'Talk Show' },
   { id: 'campus-fair', num: '04', label: 'Campus Fair' },
+];
+
+const bottomRowPrograms = [
   { id: 'scholarship', num: '05', label: 'Scholarship Fair' },
   { id: 'fgd', num: '06', label: 'FGD' },
   { id: 'mentoring', num: '07', label: 'Dream Circle' },
@@ -55,14 +59,10 @@ const navPrograms = [
 
     <main class="programs-page">
       <!-- ========================================================
-           HERO SECTION & QUICK NAVIGATION
+           HERO SECTION & QUICK NAVIGATION (4 ATAS, 3 BAWAH)
            ======================================================== -->
       <section class="programs-hero fullwidth-wrap">
-        <div class="content-bound-wide">
-          <div class="hero-top-meta">
-            <span class="badge-navy-pill">ROADMAP KEGIATAN UNIX 2027</span>
-            <span class="badge-theme-pill">"Silence the Fear, Start Your Future Here"</span>
-          </div>
+        <div class="content-bound-wide hero-centered-box">
           <h1 class="hero-title">
             Rangkaian Program <span class="underline-gold">TemanKita University Expo</span>
           </h1>
@@ -70,16 +70,37 @@ const navPrograms = [
             Struktur alur program terencana yang dirancang sistematis guna mempersiapkan langkah SobatKita menuju universitas impian.
           </p>
 
-          <nav class="quick-jump-nav" aria-label="Navigasi Cepat Program">
-            {navPrograms.map((item) => (
-              <a href={`#${item.id}`} class="jump-pill">
-                <span class="jump-num">{item.num}</span>
-                <span>{item.label}</span>
-              </a>
-            ))}
+          <nav class="quick-jump-wrapper" aria-label="Navigasi Cepat Program">
+            <div class="quick-jump-row">
+              {topRowPrograms.map((item) => (
+                <a href={`#${item.id}`} class="jump-pill">
+                  <span class="jump-num">{item.num}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </div>
+            <div class="quick-jump-row">
+              {bottomRowPrograms.map((item) => (
+                <a href={`#${item.id}`} class="jump-pill">
+                  <span class="jump-num">{item.num}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </div>
           </nav>
         </div>
       </section>
+
+      <!-- ========================================================
+           PEMBATAS FASE: PRA EVENT
+           ======================================================== -->
+      <div class="phase-divider fullwidth-wrap">
+        <div class="content-bound-wide">
+          <div class="phase-divider-line">
+            <span class="phase-divider-label">PRA EVENT</span>
+          </div>
+        </div>
+      </div>
 
       <!-- ========================================================
            01. DARE SERIES
@@ -88,9 +109,6 @@ const navPrograms = [
         <div class="content-bound-wide">
           <div class="split-dare-layout">
             <div class="dare-info-col" id="dare-text-box">
-              <div class="program-meta-header">
-                <span class="program-step-badge">PROGRAM 01 • PRE-EVENT</span>
-              </div>
               <h2 class="section-heading">Dare Series</h2>
               <p class="body-copy">
                 Dare Series adalah ruang bagi siswa/i SMA/sederajat untuk merefleksikan dan membagikan perjalanan personal menuju kampus impian—mulai dari rasa ragu, proses berjuang, hingga keberanian mengambil langkah pertama. Rangkaian lomba kreatif ini sekaligus menjadi pemanasan awal membangun antusiasme dan <em>awareness</em> menuju puncak TemanKita University Expo (UNIX) 2027.
@@ -164,9 +182,6 @@ const navPrograms = [
       <section id="tryout" class="program-section fullwidth-wrap bg-tinted">
         <div class="content-bound-wide">
           <div class="wide-text">
-            <div class="program-meta-header">
-              <span class="program-step-badge">PROGRAM 02 • ROAD TO UNIX</span>
-            </div>
             <h2 class="section-heading">Try Out & Tes Minat Bakat</h2>
             <p class="body-copy">
               Integrasi simulasi ujian tulis berbasis komputer standar nasional (SNBT) dengan asesmen diagnostik psikologi minat bakat. Program ini mengukur kesiapan akademis secara presisi, memetakan potensi kognitif, serta memberikan rekomendasi jurusan yang selaras dengan kepribadian dan tujuan karir siswa. Hasil evaluasi komprehensif ini menjadi rujukan objektif bagi pelajar dalam menetapkan pilihan universitas tanpa rasa ragu.
@@ -176,15 +191,23 @@ const navPrograms = [
       </section>
 
       <!-- ========================================================
+           PEMBATAS FASE: EVENT
+           ======================================================== -->
+      <div class="phase-divider fullwidth-wrap">
+        <div class="content-bound-wide">
+          <div class="phase-divider-line">
+            <span class="phase-divider-label">EVENT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
            03. TALK SHOW INSPIRATIF
            ======================================================== -->
       <section id="talkshow" class="program-section fullwidth-wrap">
         <div class="content-bound-wide">
           <div class="two-col-media reverse">
             <div class="media-text-col">
-              <div class="program-meta-header">
-                <span class="program-step-badge">PROGRAM 03 • MAIN EVENT</span>
-              </div>
               <h2 class="section-heading">Talk Show Inspiratif</h2>
               <p class="body-copy">
                 Sesi dialog interaktif yang menghadirkan mahasiswa berprestasi, alumni berprestasi nasional, serta peraih beasiswa unggulan. Program ini berfokus membuka wawasan strategis seputar kiat menembus program studi favorit, membagikan metode belajar efektif, membedah realitas perkuliahan di berbagai kota, serta membangun mentalitas tangguh menghadapi ketatnya seleksi perguruan tinggi.
@@ -205,9 +228,6 @@ const navPrograms = [
       <section id="campus-fair" class="program-section fullwidth-wrap bg-tinted">
         <div class="content-bound-wide">
           <div class="section-lead-head">
-            <div class="program-meta-header">
-              <span class="program-step-badge">PROGRAM 04 • MAIN EVENT</span>
-            </div>
             <h2 class="section-heading">Campus Fair</h2>
           </div>
 
@@ -250,9 +270,6 @@ const navPrograms = [
         <div class="content-bound-wide">
           <div class="two-col-media">
             <div class="media-text-col">
-              <div class="program-meta-header">
-                <span class="program-step-badge">PROGRAM 05 • AKSES PENDIDIKAN</span>
-              </div>
               <h2 class="section-heading">Scholarship Fair</h2>
               <p class="body-copy">
                 Scholarship Fair hadir sebagai jawaban nyata atas kekhawatiran biaya pendidikan tinggi. Sesi ini membuka wawasan peserta mengenai berbagai jalur dan pilihan beasiswa—baik pemerintah maupun swasta—sekaligus menjadi bukti nyata bahwa keterbatasan finansial bukan penghalang untuk <em>silence the fear</em> dan tetap meraih kampus impian.
@@ -274,9 +291,6 @@ const navPrograms = [
         <div class="content-bound-wide">
           <div class="two-col-media reverse">
             <div class="media-text-col">
-              <div class="program-meta-header">
-                <span class="program-step-badge">PROGRAM 06 • KONSULTASI JURUSAN</span>
-              </div>
               <h2 class="section-heading">Focus Group Discussion (FGD)</h2>
               <p class="body-copy">
                 Focus Group Discussion (FGD) dirancang interaktif dalam kelompok kecil antara peserta dan fasilitator mahasiswa untuk membedah pemilihan jurusan, mata kuliah inti, serta prospek lulusan. Melalui ruang diskusi intim ini, peserta dapat mengikis keraguan, bertanya leluasa mengenai realitas akademik di bangku kuliah, dan menyusun rencana studi yang matang.
@@ -292,14 +306,22 @@ const navPrograms = [
       </section>
 
       <!-- ========================================================
+           PEMBATAS FASE: AFTER EVENT
+           ======================================================== -->
+      <div class="phase-divider fullwidth-wrap">
+        <div class="content-bound-wide">
+          <div class="phase-divider-line">
+            <span class="phase-divider-label">AFTER EVENT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
            07. PROGRAM MENTORING INTENSIF (DREAM CIRCLE)
            ======================================================== -->
       <section id="mentoring" class="program-section fullwidth-wrap last-section">
         <div class="content-bound-wide">
           <div class="mentoring-highlight-box">
-            <div class="program-meta-header">
-              <span class="program-step-badge badge-gold">PROGRAM 07 • POST-EVENT</span>
-            </div>
             <h2 class="section-heading">Program Mentoring Intensif (Dream Circle)</h2>
             <p class="body-copy">
               Menyadari bahwa keraguan dan kebingungan peserta tidak selalu selesai dalam satu hari acara, TemanKita University Expo (UNIX) 2027 menghadirkan <strong>Dream Circle</strong>—program pendampingan berkelanjutan pasca hari-H bagi peserta yang masih membutuhkan arahan dalam memantapkan pilihan kampus dan jurusan.
@@ -482,40 +504,18 @@ const navPrograms = [
   }
 
   /* ===================================================
-     HERO & QUICK JUMP NAVIGATION
+     HERO & QUICK JUMP NAVIGATION (2 BARIS TERPUSAT)
      =================================================== */
   .programs-hero {
     padding: clamp(3.5rem, 6vw, 5.5rem) 0 3.2rem 0;
     background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-    border-bottom: 1px solid #e2e8f0;
   }
 
-  .hero-top-meta {
+  .hero-centered-box {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 1.2rem;
-  }
-
-  .badge-navy-pill {
-    padding: 0.38rem 0.95rem;
-    background-color: #12055f;
-    color: #facc15;
-    font-size: 0.76rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    border-radius: 6px;
-  }
-
-  .badge-theme-pill {
-    padding: 0.38rem 0.95rem;
-    background-color: #fef9c3;
-    color: #854d0e;
-    border: 1px solid #fde047;
-    font-size: 0.78rem;
-    font-weight: 750;
-    border-radius: 6px;
+    text-align: center;
   }
 
   .hero-title {
@@ -534,30 +534,41 @@ const navPrograms = [
   .hero-subtitle {
     font-size: clamp(1rem, 1.15vw, 1.12rem);
     color: #475569;
-    max-width: 860px;
+    max-width: 780px;
     line-height: 1.7;
-    margin: 0 0 2rem 0;
+    margin: 0 auto 2.25rem auto;
   }
 
-  .quick-jump-nav {
+  .quick-jump-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .quick-jump-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
   }
 
   .jump-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 1rem;
+    padding: 0.55rem 1.05rem;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-radius: 999px;
     color: #1e293b;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 750;
     text-decoration: none;
     transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }
 
   .jump-pill:hover {
@@ -572,41 +583,65 @@ const navPrograms = [
     font-weight: 900;
     color: #12055f;
     background: #facc15;
-    padding: 0.12rem 0.45rem;
+    padding: 0.14rem 0.48rem;
     border-radius: 999px;
+  }
+
+  /* ===================================================
+     PEMBATAS FASE (PRA EVENT, EVENT, AFTER EVENT)
+     =================================================== */
+  .phase-divider {
+    padding: 1.75rem 0 0.5rem 0;
+    background-color: #ffffff;
+  }
+
+  .phase-divider-line {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .phase-divider-line::before,
+  .phase-divider-line::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+  }
+
+  .phase-divider-line::before {
+    background: linear-gradient(90deg, transparent 0%, #12055f 100%);
+    opacity: 0.25;
+  }
+
+  .phase-divider-line::after {
+    background: linear-gradient(90deg, #12055f 0%, transparent 100%);
+    opacity: 0.25;
+  }
+
+  .phase-divider-label {
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    color: #12055f;
+    background: #facc15;
+    padding: 0.45rem 1.4rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.28);
+    white-space: nowrap;
   }
 
   /* ===================================================
      SECTION UMUM & TYPOGRAPHY
      =================================================== */
   .program-section {
-    padding: clamp(3.5rem, 5.5vw, 5rem) 0;
+    padding: clamp(3rem, 5vw, 4.5rem) 0;
     border-bottom: 1px solid #e2e8f0;
     scroll-margin-top: 72px;
   }
 
   .last-section {
     border-bottom: none;
-  }
-
-  .program-meta-header {
-    margin-bottom: 0.6rem;
-  }
-
-  .program-step-badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    color: #0284c7;
-    background: #e0f2fe;
-    padding: 0.3rem 0.75rem;
-    border-radius: 5px;
-  }
-
-  .badge-gold {
-    background: #12055f;
-    color: #facc15;
   }
 
   .section-heading {

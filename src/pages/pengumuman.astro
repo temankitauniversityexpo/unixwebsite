@@ -34,7 +34,7 @@ import docBg from '../assets/Doc1.jpg';
     <main class="portal-main-wrapper">
       <div class="portal-landscape-box">
         
-        <!-- 1. KONDISI LEBIH 12 JAM: COMING SOON -->
+        <!-- 1. KONDISI LEBIH 6 JAM: COMING SOON -->
         <div class="portal-glass-panel coming-soon-panel hidden" id="panel-coming-soon">
           <div class="portal-header-banner">
             <div class="header-logo-row">
@@ -43,7 +43,6 @@ import docBg from '../assets/Doc1.jpg';
             <h2 class="banner-headline">PENGUMUMAN HASIL SELEKSI VOLUNTEER UNIX 2027</h2>
           </div>
           <div class="coming-soon-body text-center">
-            <span class="badge-status-pill">STATUS PORTAL</span>
             <h1 class="coming-soon-title">COMING SOON</h1>
             <p class="coming-soon-desc">
               Portal pengumuman hasil seleksi Volunteer UNIX 2027 belum dibuka. Pantau terus jadwal resmi yang telah ditetapkan panitia.
@@ -61,7 +60,7 @@ import docBg from '../assets/Doc1.jpg';
             <h2 class="banner-headline">PENGUMUMAN HASIL SELEKSI VOLUNTEER UNIX 2027</h2>
           </div>
           <div class="countdown-body text-center">
-            <span class="badge-status-pill pill-countdown">HITUNG MUNDUR RILIS (H-6 JAM)</span>
+            <p class="countdown-eyebrow">Hitung Mundur Menuju Rilis Pengumuman</p>
             <div class="countdown-digits-row">
               <div class="digit-box"><span id="cd-hours">00</span><label>Jam</label></div>
               <div class="digit-sep">:</div>
@@ -89,7 +88,7 @@ import docBg from '../assets/Doc1.jpg';
 
             <form id="volunteer-check-form">
               <div class="form-field-group">
-                <label class="field-label">Gmail Pendaftar</label>
+                <label for="input-gmail" class="field-label">Gmail Pendaftar</label>
                 <input 
                   type="email" 
                   id="input-gmail" 
@@ -101,7 +100,7 @@ import docBg from '../assets/Doc1.jpg';
               </div>
 
               <div class="form-field-group">
-                <label class="field-label">Password Akun</label>
+                <label for="input-pass" class="field-label">Password Akun</label>
                 <div class="input-password-wrap">
                   <input 
                     type="password" 
@@ -128,7 +127,7 @@ import docBg from '../assets/Doc1.jpg';
               </div>
 
               <div class="form-action-row" id="initial-action-row">
-                <button type="submit" class="btn-snpmb-blue" id="btn-submit-check">
+                <button type="submit" class="btn-unix-gold" id="btn-submit-check">
                   Periksa Akun
                 </button>
               </div>
@@ -156,25 +155,21 @@ import docBg from '../assets/Doc1.jpg';
             </div>
           </div>
 
-          <!-- Bagian Detail Identitas Sesuai Ketentuan -->
+          <!-- Bagian Detail Identitas -->
           <div class="result-identity-body">
             <div class="metadata-custom-grid">
-              <div class="meta-side-col left-col">
+              <div class="meta-item-box">
                 <span class="label-tiny">Nama Lengkap</span>
                 <span class="value-prominent" id="result-candidate-name">-</span>
               </div>
 
-              <div class="meta-side-col right-col">
-                <span class="label-tiny">No.Registrasi</span>
+              <div class="meta-item-box">
+                <span class="label-tiny">No. Registrasi</span>
                 <span class="value-prominent text-code" id="result-candidate-noreg">-</span>
               </div>
 
-              <div class="meta-grid-divider"></div>
-
-              <div class="meta-side-col left-col empty-col"></div>
-
-              <div class="meta-side-col right-col">
-                <span class="label-tiny">Alamat gmail</span>
+              <div class="meta-item-box">
+                <span class="label-tiny">Alamat Gmail</span>
                 <span class="value-prominent text-email" id="result-candidate-email">-</span>
               </div>
             </div>
@@ -186,8 +181,7 @@ import docBg from '../assets/Doc1.jpg';
                   <img id="qr-whatsapp-img" src="" alt="Barcode Chat WhatsApp Admin UNIX" class="qr-code-img" />
                 </div>
                 <div class="qr-desc-col">
-                  <span class="qr-badge-pill">KONFIRMASI PENERIMAAN VOLUNTEER</span>
-                  <h4 class="qr-heading-title">Chat Admin UNIX untuk Bergabung ke Grup</h4>
+                  <h4 class="qr-heading-title">Konfirmasi Penerimaan & Gabung Grup WhatsApp</h4>
                   <p class="qr-instruction-text">
                     Scan barcode di samping atau klik tombol di bawah untuk konfirmasi langsung ke WhatsApp Admin UNIX (<strong>0895-7049-06969</strong>) dan bergabung ke grup resmi.
                   </p>
@@ -201,7 +195,7 @@ import docBg from '../assets/Doc1.jpg';
             <!-- Pesan Informasi Auto Refresh -->
             <div class="refresh-countdown-notice">
               <span class="refresh-dot"></span>
-              <span>Halaman akan memuat ulang otomatis dalam <strong id="refresh-timer-count">15</strong> detik.</span>
+              <span>Halaman akan memuat ulang otomatis dalam <strong id="refresh-timer-count">10</strong> detik.</span>
             </div>
           </div>
         </div>
@@ -209,7 +203,10 @@ import docBg from '../assets/Doc1.jpg';
         <!-- NAVIGASI BAWAH MENETAP (KIRI: ADMIN PENDAFTARAN | KANAN: KELUAR) -->
         <footer class="portal-bottom-nav">
           <button type="button" class="btn-bottom-nav btn-admin-gate" id="btn-open-admin-gate" title="Khusus Panitia Seleksi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-btn-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-btn-icon">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
             <span>Admin Pendaftaran</span>
           </button>
 
@@ -432,7 +429,7 @@ import docBg from '../assets/Doc1.jpg';
     }, 5000);
   }
 
-  // Buka Hasil Seleksi & Mulai Timer Auto-Refresh 5 Detik
+  // Buka Hasil Seleksi & Mulai Timer Auto-Refresh 10 Detik
   btnOpenResult?.addEventListener('click', () => {
     if (!verifiedCandidate) return;
 
@@ -460,8 +457,8 @@ import docBg from '../assets/Doc1.jpg';
 
         renderFinalResult();
 
-        // HITUNG MUNDUR AUTO-REFRESH 5 DETIK
-        let refreshSeconds = 5;
+        // HITUNG MUNDUR AUTO-REFRESH 10 DETIK
+        let refreshSeconds = 10;
         if (refreshTimerCount) refreshTimerCount.textContent = refreshSeconds.toString();
 
         const refreshInterval = setInterval(() => {
@@ -643,7 +640,7 @@ import docBg from '../assets/Doc1.jpg';
     min-height: 100vh;
     background-color: #0b1120;
     background-image: 
-      linear-gradient(135deg, rgba(18, 5, 95, 0.92) 0%, rgba(15, 23, 42, 0.94) 100%),
+      linear-gradient(135deg, rgba(18, 5, 95, 0.93) 0%, rgba(15, 23, 42, 0.95) 100%),
       var(--bg-url);
     background-size: cover;
     background-position: center;
@@ -671,7 +668,7 @@ import docBg from '../assets/Doc1.jpg';
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 3.5rem clamp(1rem, 3vw, 2.5rem) 7rem clamp(1rem, 3vw, 2.5rem);
+    padding: 3rem clamp(1rem, 3vw, 2.5rem) 4rem clamp(1rem, 3vw, 2.5rem);
     box-sizing: border-box;
     position: relative;
     z-index: 10;
@@ -680,37 +677,40 @@ import docBg from '../assets/Doc1.jpg';
 
   .portal-landscape-box {
     width: 100%;
-    max-width: 1380px;
+    max-width: 1200px;
     display: flex;
     flex-direction: column;
   }
 
   .portal-glass-panel {
-    background: rgba(30, 41, 59, 0.72);
-    border: 1.5px solid rgba(255, 255, 255, 0.18);
-    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(16px);
   }
 
+  /* Header Selaras dengan Navy #12055f & Aksen Gold #facc15 */
   .portal-header-banner {
-    background: #0284c7;
-    padding: 1.6rem 2.5rem;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    background: #12055f;
+    padding: 1.75rem 2.5rem;
+    border-bottom: 3px solid #facc15;
   }
 
-  .header-logo-row { margin-bottom: 0.75rem; }
+  .header-logo-row {
+    margin-bottom: 0.75rem;
+  }
 
   .header-logo-img {
-    height: 52px;
+    height: 50px;
     width: auto;
     object-fit: contain;
     display: block;
   }
 
   .banner-headline {
-    font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
     font-weight: 900;
     color: #ffffff;
     margin: 0;
@@ -718,21 +718,20 @@ import docBg from '../assets/Doc1.jpg';
     line-height: 1.3;
   }
 
-  .coming-soon-body, .countdown-body { padding: 3.5rem 2rem; }
-
-  .badge-status-pill {
-    display: inline-block;
-    padding: 0.35rem 1.1rem;
-    background: rgba(255, 255, 255, 0.15);
-    color: #facc15;
-    font-size: 0.78rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    border-radius: 6px;
-    margin-bottom: 1.25rem;
+  .coming-soon-body,
+  .countdown-body {
+    padding: 3.5rem 2rem;
+    text-align: center;
   }
 
-  .pill-countdown { background: #facc15; color: #12055f; }
+  .countdown-eyebrow {
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #facc15;
+    margin: 0 0 0.75rem 0;
+  }
 
   .coming-soon-title {
     font-size: clamp(2.8rem, 6vw, 4.2rem);
@@ -740,12 +739,13 @@ import docBg from '../assets/Doc1.jpg';
     color: #facc15;
     letter-spacing: 0.04em;
     margin: 0 0 1rem 0;
-    text-shadow: 0 0 30px rgba(250, 204, 21, 0.5);
+    text-shadow: 0 0 30px rgba(250, 204, 21, 0.45);
   }
 
-  .coming-soon-desc, .countdown-note-text {
-    font-size: 1.05rem;
-    line-height: 1.6;
+  .coming-soon-desc,
+  .countdown-note-text {
+    font-size: 1.02rem;
+    line-height: 1.65;
     color: #cbd5e1;
     max-width: 620px;
     margin: 0 auto;
@@ -753,13 +753,13 @@ import docBg from '../assets/Doc1.jpg';
 
   .target-date-box {
     display: inline-block;
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(250, 204, 21, 0.4);
+    background: rgba(18, 5, 95, 0.75);
+    border: 1.5px solid #facc15;
     color: #facc15;
-    padding: 0.6rem 1.5rem;
+    padding: 0.65rem 1.5rem;
     border-radius: 8px;
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: 750;
     margin-top: 1.5rem;
   }
 
@@ -768,10 +768,13 @@ import docBg from '../assets/Doc1.jpg';
     align-items: center;
     justify-content: center;
     gap: 1.75rem;
-    margin: 1.8rem 0;
+    margin: 1.5rem 0 1.8rem 0;
   }
 
-  .digit-box { display: flex; flex-direction: column; }
+  .digit-box {
+    display: flex;
+    flex-direction: column;
+  }
 
   .digit-box span {
     font-size: clamp(3rem, 6vw, 4.8rem);
@@ -780,7 +783,11 @@ import docBg from '../assets/Doc1.jpg';
     line-height: 1;
   }
 
-  .digit-box label { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.4rem; }
+  .digit-box label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin-top: 0.4rem;
+  }
 
   .digit-sep {
     font-size: 3.5rem;
@@ -789,31 +796,33 @@ import docBg from '../assets/Doc1.jpg';
     line-height: 1;
   }
 
-  .portal-form-body { padding: 2.2rem 2.8rem; }
+  .portal-form-body {
+    padding: 2.2rem 2.5rem;
+  }
 
   .form-instruction-text {
     font-size: 0.95rem;
     color: #e2e8f0;
-    margin: 0 0 1.8rem 0;
+    margin: 0 0 1.65rem 0;
     line-height: 1.5;
   }
 
   .form-field-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.35rem;
   }
 
   .field-label {
     font-size: 0.88rem;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
   }
 
   .snpmb-input {
     width: 100%;
-    padding: 0.9rem 1.25rem;
+    padding: 0.88rem 1.2rem;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
@@ -827,11 +836,21 @@ import docBg from '../assets/Doc1.jpg';
 
   .snpmb-input:focus {
     border-color: #facc15;
-    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28);
   }
 
-  .field-hint { font-size: 0.78rem; color: #94a3b8; margin-top: 0.35rem; }
-  .field-error-text { font-size: 0.82rem; color: #f87171; font-weight: 700; margin-top: 0.4rem; }
+  .field-hint {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 0.35rem;
+  }
+
+  .field-error-text {
+    font-size: 0.82rem;
+    color: #f87171;
+    font-weight: 700;
+    margin-top: 0.4rem;
+  }
 
   .input-password-wrap {
     position: relative;
@@ -851,36 +870,46 @@ import docBg from '../assets/Doc1.jpg';
     align-items: center;
   }
 
-  .eye-svg { width: 19px; height: 19px; }
+  .eye-svg {
+    width: 19px;
+    height: 19px;
+  }
 
   .form-checkbox-row {
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
-    margin: 1.5rem 0;
+    margin: 1.4rem 0;
     font-size: 0.85rem;
     line-height: 1.45;
     color: #cbd5e1;
   }
 
-  .form-checkbox-row input { margin-top: 3px; accent-color: #0284c7; }
-  .form-action-row { margin-top: 1rem; }
+  .form-checkbox-row input {
+    margin-top: 3px;
+    accent-color: #facc15;
+  }
 
-  .btn-snpmb-blue {
-    padding: 0.85rem 2.4rem;
-    background-color: #0284c7;
-    color: #ffffff;
+  .form-action-row {
+    margin-top: 1rem;
+  }
+
+  /* Tombol Utama Gold + Navy Selaras dengan Portal Lain */
+  .btn-unix-gold {
+    padding: 0.88rem 2.4rem;
+    background-color: #facc15;
+    color: #12055f;
     border: none;
     border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 800;
+    font-size: 0.96rem;
+    font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
     transition: all 0.2s ease;
   }
 
-  .btn-snpmb-blue:hover {
-    background-color: #0369a1;
+  .btn-unix-gold:hover {
+    background-color: #eab308;
     transform: translateY(-1px);
   }
 
@@ -921,7 +950,7 @@ import docBg from '../assets/Doc1.jpg';
     100% {
       background-color: #dc2626;
       box-shadow: 0 0 25px rgba(220, 38, 38, 0.6);
-      transform: scale(1.02);
+      transform: scale(1.015);
     }
   }
 
@@ -930,7 +959,7 @@ import docBg from '../assets/Doc1.jpg';
     inset: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(18, 5, 95, 0.95);
+    background: rgba(18, 5, 95, 0.96);
     backdrop-filter: blur(14px);
     z-index: 10000;
     display: flex;
@@ -971,27 +1000,34 @@ import docBg from '../assets/Doc1.jpg';
   .portal-result-card-landscape {
     background: #1e293b;
     border: 2px solid rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
     width: 100%;
   }
 
   .result-header-strip {
-    padding: 2.2rem 3rem;
+    padding: 2.1rem 2.6rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: 2rem;
   }
 
-  .strip-fail { background-color: #dc2626; }
-  .strip-pass { background-color: #16a34a; }
+  .strip-fail {
+    background-color: #dc2626;
+  }
 
-  .header-strip-left { flex: 1; }
+  .strip-pass {
+    background-color: #16a34a;
+  }
+
+  .header-strip-left {
+    flex: 1;
+  }
 
   .result-status-title {
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
     font-weight: 950;
     color: #ffffff;
     margin: 0 0 0.5rem 0;
@@ -1000,12 +1036,12 @@ import docBg from '../assets/Doc1.jpg';
   }
 
   .result-status-quote {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.96);
     margin: 0;
     font-weight: 500;
-    max-width: 980px;
+    max-width: 920px;
   }
 
   .header-strip-logo {
@@ -1016,7 +1052,7 @@ import docBg from '../assets/Doc1.jpg';
   }
 
   .logo-plain-unboxed {
-    height: 100px;
+    height: 92px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -1024,39 +1060,39 @@ import docBg from '../assets/Doc1.jpg';
   }
 
   .result-identity-body {
-    padding: 2.8rem 3rem;
-    background: rgba(15, 23, 42, 0.92);
+    padding: 2.4rem 2.6rem;
+    background: rgba(15, 23, 42, 0.94);
   }
 
   .metadata-custom-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    row-gap: 1.5rem;
-    column-gap: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  .meta-side-col {
+  .meta-item-box {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1.15rem 1.3rem;
     min-width: 0;
   }
 
-  .meta-side-col.right-col { text-align: right; }
-
-  .meta-grid-divider {
-    grid-column: 1 / -1;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.12);
-    margin: 0.5rem 0;
+  .label-tiny {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  .label-tiny { font-size: 0.82rem; color: #94a3b8; font-weight: 600; }
-
   .value-prominent {
-    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
     font-weight: 900;
     color: #ffffff;
     line-height: 1.35;
@@ -1066,12 +1102,11 @@ import docBg from '../assets/Doc1.jpg';
   .text-code {
     color: #facc15 !important;
     font-family: 'JetBrains Mono', monospace, inherit;
-    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-    white-space: normal;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
   }
 
   .text-email {
-    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    font-size: clamp(0.98rem, 1.35vw, 1.18rem);
     color: #e2e8f0;
     font-weight: 700;
     word-break: break-all;
@@ -1080,7 +1115,7 @@ import docBg from '../assets/Doc1.jpg';
   .whatsapp-qr-container {
     background: #ffffff;
     border-radius: 12px;
-    padding: 2rem;
+    padding: 1.85rem;
     color: #0f172a;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     margin-top: 2rem;
@@ -1089,15 +1124,15 @@ import docBg from '../assets/Doc1.jpg';
   .qr-content-card {
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 2.2rem;
   }
 
   .qr-image-frame {
-    width: 175px;
-    height: 175px;
+    width: 170px;
+    height: 170px;
     background: #ffffff;
     border: 2px solid #e2e8f0;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 0.4rem;
     display: flex;
     align-items: center;
@@ -1105,29 +1140,21 @@ import docBg from '../assets/Doc1.jpg';
     flex-shrink: 0;
   }
 
-  .qr-code-img { width: 100%; height: 100%; object-fit: contain; }
+  .qr-code-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
   .qr-desc-col {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .qr-badge-pill {
-    display: inline-block;
-    padding: 0.25rem 0.65rem;
-    background: #dcfce7;
-    color: #15803d;
-    font-size: 0.72rem;
-    font-weight: 850;
-    letter-spacing: 0.06em;
-    border-radius: 4px;
-    width: fit-content;
+    gap: 0.55rem;
   }
 
   .qr-heading-title {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     font-weight: 900;
     color: #12055f;
     margin: 0;
@@ -1135,24 +1162,26 @@ import docBg from '../assets/Doc1.jpg';
   }
 
   .qr-instruction-text {
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.55;
     color: #475569;
-    margin: 0 0 0.8rem 0;
+    margin: 0 0 0.75rem 0;
   }
 
-  .qr-instruction-text strong { color: #0f172a; }
+  .qr-instruction-text strong {
+    color: #0f172a;
+  }
 
   .btn-contact-admin-solid {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: fit-content;
-    padding: 0.9rem 1.8rem;
+    padding: 0.85rem 1.75rem;
     background-color: #16a34a;
     color: #ffffff;
     border-radius: 8px;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 850;
     text-decoration: none;
     box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
@@ -1203,7 +1232,7 @@ import docBg from '../assets/Doc1.jpg';
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 3.5rem;
+    margin-top: 2.5rem;
     width: 100%;
     gap: 1.5rem;
   }
@@ -1212,9 +1241,9 @@ import docBg from '../assets/Doc1.jpg';
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.75rem 1.6rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 10px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 850;
     text-decoration: none;
     cursor: pointer;
@@ -1247,7 +1276,10 @@ import docBg from '../assets/Doc1.jpg';
     transform: translateY(-2px);
   }
 
-  .nav-btn-icon { width: 18px; height: 18px; }
+  .nav-btn-icon {
+    width: 18px;
+    height: 18px;
+  }
 
   /* Modal PIN */
   .modal-backdrop-clean {
@@ -1273,7 +1305,10 @@ import docBg from '../assets/Doc1.jpg';
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
   }
 
-  .pin-icon-wrap { font-size: 2.5rem; margin-bottom: 0.6rem; }
+  .pin-icon-wrap {
+    font-size: 2.5rem;
+    margin-bottom: 0.6rem;
+  }
 
   .pin-modal-title {
     font-size: 1.3rem;
@@ -1310,10 +1345,20 @@ import docBg from '../assets/Doc1.jpg';
     box-sizing: border-box;
   }
 
-  .pin-field-clean:focus { border-color: #12055f; }
-  .pin-error-msg { font-size: 0.82rem; color: #dc2626; font-weight: 700; }
+  .pin-field-clean:focus {
+    border-color: #12055f;
+  }
 
-  .pin-btn-actions { display: flex; gap: 0.75rem; }
+  .pin-error-msg {
+    font-size: 0.82rem;
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+  .pin-btn-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
 
   .btn-pin-cancel {
     flex: 1;
@@ -1398,19 +1443,49 @@ import docBg from '../assets/Doc1.jpg';
     to { width: 0%; }
   }
 
-  .hidden { display: none !important; }
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .metadata-custom-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
 
   @media (max-width: 768px) {
-    .portal-main-wrapper { padding: 3.5rem 0.8rem 6rem 0.8rem; }
-    .result-header-strip { flex-direction: column-reverse; text-align: center; padding: 1.6rem 1.4rem; }
-    .logo-plain-unboxed { height: 75px; }
-    .result-identity-body { padding: 1.8rem 1.4rem; }
-    .metadata-custom-grid { grid-template-columns: 1fr; row-gap: 1.2rem; }
-    .meta-side-col.right-col { text-align: left; }
-    .empty-col, .meta-grid-divider { display: none; }
-    .qr-content-card { flex-direction: column; text-align: center; }
-    .btn-contact-admin-solid { width: 100%; }
-    .portal-bottom-nav { flex-direction: column; }
-    .btn-bottom-nav { width: 100%; justify-content: center; }
+    .portal-main-wrapper {
+      padding: 2.5rem 0.9rem 4rem 0.9rem;
+    }
+    .portal-header-banner,
+    .portal-form-body {
+      padding: 1.5rem;
+    }
+    .result-header-strip {
+      flex-direction: column-reverse;
+      text-align: center;
+      padding: 1.6rem 1.4rem;
+    }
+    .logo-plain-unboxed {
+      height: 75px;
+    }
+    .result-identity-body {
+      padding: 1.6rem 1.4rem;
+    }
+    .qr-content-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    .btn-contact-admin-solid {
+      width: 100%;
+    }
+    .portal-bottom-nav {
+      flex-direction: column;
+    }
+    .btn-bottom-nav {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>

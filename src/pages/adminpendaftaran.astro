@@ -17,8 +17,8 @@ import { SITE_TITLE } from '../consts';
     <header class="admin-pend-header">
       <div class="admin-pend-container header-flex">
         <div class="header-brand-wrap">
-          <span class="badge-role-tag">PANITIA SELEKSI</span>
           <h1 class="header-title-text">Portal Admin Pendaftaran UNIX 2027</h1>
+          <p class="header-subtitle-text">Pengelolaan Jadwal Rilis, Tautan Grup, dan Database Kelulusan Volunteer</p>
         </div>
         <div class="header-action-wrap">
           <a href="/pengumuman" class="btn-back-portal">
@@ -40,12 +40,12 @@ import { SITE_TITLE } from '../consts';
 
           <div class="config-grid-two">
             <div class="form-group-item">
-              <label class="field-label">Tanggal & Jam Rilis Pengumuman</label>
+              <label for="conf-schedule-input" class="field-label">Tanggal & Jam Rilis Pengumuman</label>
               <input type="datetime-local" id="conf-schedule-input" class="pend-input" />
-              <span class="field-hint">Waktu portal beralih dari H-6 jam ke formulir verifikasi akun.</span>
+              <span class="field-hint">Waktu portal beralih dari hitung mundur ke formulir verifikasi akun.</span>
             </div>
             <div class="form-group-item">
-              <label class="field-label">Link Grup WhatsApp Resmi (Muncul Sebagai Barcode)</label>
+              <label for="conf-walink-input" class="field-label">Link Grup WhatsApp Resmi (Barcode QR)</label>
               <input type="url" id="conf-walink-input" placeholder="https://chat.whatsapp.com/..." class="pend-input" />
               <span class="field-hint">Tautan ini otomatis dikonversi menjadi barcode QR bagi peserta yang LULUS.</span>
             </div>
@@ -62,61 +62,65 @@ import { SITE_TITLE } from '../consts';
         <div class="split-pane-grid">
           
           <!-- Import Copy-Paste dari Excel -->
-          <section class="admin-card">
+          <section class="admin-card card-flex-col">
             <div class="card-head-box">
               <h2 class="card-heading">2. Import Data Peserta dari Excel</h2>
-              <p class="card-subheading">Salin dan tempel baris sel tabel spreadsheet langsung ke kotak bawah.</p>
+              <p class="card-subheading">Salin dan tempel baris sel tabel spreadsheet langsung ke kotak di bawah.</p>
             </div>
 
-            <p class="excel-format-note">
-              Urutan kolom Excel (Gunakan tombol Tab antar kolom):<br>
-              <code>[Nama Lengkap] [Tab] [Gmail] [Tab] [No Registrasi] [Tab] [Status LULUS / TIDAK LULUS] [Tab] [Password]</code>
-            </p>
+            <div class="excel-format-note">
+              Urutan kolom Excel (pisahkan dengan Tab antar kolom):
+              <code>[Nama Lengkap] &rarr; [Gmail] &rarr; [No Registrasi] &rarr; [LULUS / TIDAK LULUS] &rarr; [Password]</code>
+            </div>
 
             <textarea 
               id="excel-paste-area" 
               class="pend-textarea" 
-              rows="6" 
+              rows="7" 
               placeholder="Contoh:&#10;Fazl Islami Pasha	fazl@gmail.com	A001-VOLUNTEERUNIX-2027	LULUS	fazl123"
             ></textarea>
 
-            <button type="button" class="btn-pend-green" id="btn-import-excel">
-              Import Seluruh Data dari Excel
-            </button>
+            <div class="card-footer-action">
+              <button type="button" class="btn-pend-green" id="btn-import-excel">
+                Import Seluruh Data dari Excel
+              </button>
+            </div>
           </section>
 
           <!-- Input Manual 1 Data Peserta -->
-          <section class="admin-card">
+          <section class="admin-card card-flex-col">
             <div class="card-head-box">
               <h2 class="card-heading">Tambah Data Peserta (Manual)</h2>
               <p class="card-subheading">Input peserta perorangan ke dalam database seleksi.</p>
             </div>
 
-            <div class="form-stack-vertical">
-              <div class="form-group-item">
-                <label class="field-label">Nama Lengkap</label>
+            <div class="manual-form-grid">
+              <div class="form-group-item full-span">
+                <label for="man-name" class="field-label">Nama Lengkap</label>
                 <input type="text" id="man-name" placeholder="Contoh: Fazl Islami Pasha" class="pend-input" />
               </div>
               <div class="form-group-item">
-                <label class="field-label">Alamat Gmail (Untuk Login)</label>
+                <label for="man-email" class="field-label">Alamat Gmail (Login)</label>
                 <input type="email" id="man-email" placeholder="contoh@gmail.com" class="pend-input" />
               </div>
               <div class="form-group-item">
-                <label class="field-label">No. Registrasi Peserta</label>
-                <input type="text" id="man-noreg" placeholder="Format: A001-VOLUNTEERUNIX-2027" class="pend-input" />
-              </div>
-              <div class="form-group-item">
-                <label class="field-label">Password Akun (Untuk Login)</label>
+                <label for="man-pass" class="field-label">Password Akun</label>
                 <input type="text" id="man-pass" placeholder="Password peserta" class="pend-input" />
               </div>
               <div class="form-group-item">
-                <label class="field-label">Keterangan Kelulusan</label>
+                <label for="man-noreg" class="field-label">No. Registrasi Peserta</label>
+                <input type="text" id="man-noreg" placeholder="A001-VOLUNTEERUNIX-2027" class="pend-input" />
+              </div>
+              <div class="form-group-item">
+                <label for="man-status" class="field-label">Keterangan Kelulusan</label>
                 <select id="man-status" class="pend-input">
-                  <option value="LULUS">LULUS (Hijau)</option>
-                  <option value="TIDAK LULUS">TIDAK LULUS (Merah)</option>
+                  <option value="LULUS">LULUS</option>
+                  <option value="TIDAK LULUS">TIDAK LULUS</option>
                 </select>
               </div>
+            </div>
 
+            <div class="card-footer-action">
               <button type="button" class="btn-pend-gold" id="btn-add-manual">
                 + Tambah Peserta
               </button>
@@ -132,7 +136,12 @@ import { SITE_TITLE } from '../consts';
               <h2 class="card-heading">3. Database Peserta Seleksi Volunteer UNIX 2027</h2>
               <p class="card-subheading">Gmail & Password digunakan untuk login; Nama Lengkap & No. Registrasi tampil di pengumuman.</p>
             </div>
-            <span class="badge-total-pill" id="badge-total-records">0 Peserta Terdata</span>
+            <div class="table-meta-actions">
+              <span class="total-records-text" id="badge-total-records">0 Peserta Terdata</span>
+              <button type="button" class="btn-clear-all" id="btn-clear-all">
+                Reset Semua Data
+              </button>
+            </div>
           </div>
 
           <div class="search-box-wrap">
@@ -149,7 +158,7 @@ import { SITE_TITLE } from '../consts';
                   <th>No. Registrasi</th>
                   <th>Password (Login)</th>
                   <th>Status Hasil</th>
-                  <th class="text-center">Aksi Hapus</th>
+                  <th class="text-center">Aksi</th>
                 </tr>
               </thead>
               <tbody id="tbody-candidates-list"></tbody>
@@ -188,7 +197,7 @@ import { SITE_TITLE } from '../consts';
     }
 
     const confScheduleInput = document.getElementById('conf-schedule-input');
-    const confWaLinkInput = document.getElementById('conf-waLink-input');
+    const confWaLinkInput = document.getElementById('conf-walink-input');
 
     if (confScheduleInput && pendaftaranConfig.schedule) {
       confScheduleInput.value = pendaftaranConfig.schedule;
@@ -212,7 +221,6 @@ import { SITE_TITLE } from '../consts';
       candidateList = [];
     }
 
-    // Default 2 peserta jika database pendaftaran masih kosong
     if (candidateList.length === 0) {
       candidateList = [
         { name: 'Fazl Islami Pasha', email: 'fazlislamipasha23@gmail.com', noreg: 'A001-VOLUNTEERUNIX-2027', status: 'LULUS', password: 'fazlpass123' },
@@ -263,7 +271,7 @@ import { SITE_TITLE } from '../consts';
 
     renderTable();
 
-    // Event Hapus Peserta
+    // Event Hapus Peserta Satuan
     document.addEventListener('click', (e) => {
       const delIdx = e.target?.getAttribute('data-del-idx');
       if (delIdx !== null && delIdx !== undefined) {
@@ -273,6 +281,16 @@ import { SITE_TITLE } from '../consts';
           localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
           renderTable();
         }
+      }
+    });
+
+    // Event Reset Semua Data
+    document.getElementById('btn-clear-all')?.addEventListener('click', () => {
+      if (candidateList.length === 0) return;
+      if (confirm('Yakin ingin menghapus SEMUA data peserta dari database?')) {
+        candidateList = [];
+        localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
+        renderTable();
       }
     });
 
@@ -335,7 +353,6 @@ import { SITE_TITLE } from '../consts';
 
       lines.forEach((line) => {
         const parts = line.split('\t').map((p) => p.trim());
-        // [Nama Lengkap] [Gmail] [No Registrasi] [Status] [Password]
         if (parts.length >= 4) {
           const name = parts[0];
           const email = parts[1].toLowerCase();
@@ -382,7 +399,7 @@ import { SITE_TITLE } from '../consts';
   .admin-pend-header {
     background: #12055f;
     color: #ffffff;
-    padding: 1.8rem 0;
+    padding: 1.75rem 0;
     box-shadow: 0 4px 15px rgba(18, 5, 95, 0.2);
   }
 
@@ -394,32 +411,27 @@ import { SITE_TITLE } from '../consts';
     flex-wrap: wrap;
   }
 
-  .badge-role-tag {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    background: #facc15;
-    color: #12055f;
-    font-size: 0.75rem;
-    font-weight: 850;
-    border-radius: 6px;
-    letter-spacing: 0.06em;
-    margin-bottom: 0.35rem;
-  }
-
   .header-title-text {
-    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
     font-weight: 950;
     color: #ffffff;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .header-subtitle-text {
+    font-size: 0.88rem;
+    color: #cbd5e1;
     margin: 0;
   }
 
   .btn-back-portal {
-    padding: 0.65rem 1.4rem;
+    display: inline-block;
+    padding: 0.65rem 1.35rem;
     background: rgba(255, 255, 255, 0.12);
     border: 1.5px solid rgba(255, 255, 255, 0.25);
     color: #ffffff;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -433,37 +445,50 @@ import { SITE_TITLE } from '../consts';
 
   .admin-pend-main {
     flex: 1;
-    padding: 3rem 0 5rem 0;
+    padding: 2.5rem 0 4.5rem 0;
   }
 
   .admin-card {
     background: #ffffff;
     border: 1.5px solid #e2e8f0;
     border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2rem;
+    padding: 1.85rem;
+    margin-bottom: 1.85rem;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
   }
 
-  .card-head-box { margin-bottom: 1.4rem; }
+  .card-flex-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-footer-action {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+
+  .card-head-box {
+    margin-bottom: 1.35rem;
+  }
+
   .card-head-flex {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.35rem;
     flex-wrap: wrap;
     gap: 1rem;
   }
 
   .card-heading {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 900;
     color: #12055f;
-    margin: 0 0 0.3rem 0;
+    margin: 0 0 0.28rem 0;
   }
 
   .card-subheading {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #64748b;
     margin: 0;
   }
@@ -471,83 +496,99 @@ import { SITE_TITLE } from '../consts';
   .config-grid-two {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 1.4rem;
+    gap: 1.4rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .manual-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem;
+  }
+
+  .full-span {
+    grid-column: 1 / -1;
   }
 
   .form-group-item {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .field-label {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 750;
     color: #334155;
   }
 
   .field-hint {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: #94a3b8;
   }
 
   .pend-input {
     width: 100%;
-    padding: 0.8rem 1rem;
+    padding: 0.72rem 0.95rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-family: inherit;
     outline: none;
     box-sizing: border-box;
     transition: border-color 0.2s ease;
   }
 
-  .pend-input:focus { border-color: #12055f; }
+  .pend-input:focus {
+    border-color: #12055f;
+  }
 
   .pend-textarea {
     width: 100%;
+    flex: 1;
     padding: 0.85rem 1rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-family: inherit;
     outline: none;
     box-sizing: border-box;
     resize: vertical;
-    margin-bottom: 1rem;
   }
 
-  .pend-textarea:focus { border-color: #12055f; }
+  .pend-textarea:focus {
+    border-color: #12055f;
+  }
 
   .excel-format-note {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: #475569;
-    line-height: 1.5;
+    line-height: 1.55;
     margin: 0 0 0.85rem 0;
+    background: #f8fafc;
+    padding: 0.75rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
   }
 
   .excel-format-note code {
-    display: inline-block;
-    background: #f1f5f9;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    display: block;
     color: #12055f;
     font-weight: 800;
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
   }
 
   .btn-pend-gold {
-    padding: 0.8rem 1.8rem;
+    padding: 0.78rem 1.7rem;
     background: #facc15;
     color: #12055f;
     border: none;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 850;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.28);
     transition: all 0.2s ease;
   }
 
@@ -557,61 +598,89 @@ import { SITE_TITLE } from '../consts';
   }
 
   .btn-pend-green {
-    padding: 0.85rem 2rem;
+    padding: 0.78rem 1.85rem;
     background: #16a34a;
     color: #ffffff;
     border: none;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 850;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     transition: all 0.2s ease;
   }
 
-  .btn-pend-green:hover { background: #15803d; }
+  .btn-pend-green:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+  }
 
   .split-pane-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 2rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.85rem;
+    align-items: stretch;
   }
 
-  .form-stack-vertical {
+  .table-meta-actions {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.85rem;
   }
 
-  .badge-total-pill {
-    padding: 0.35rem 1.1rem;
-    background: #12055f;
-    color: #facc15;
-    font-size: 0.82rem;
+  .total-records-text {
+    font-size: 0.86rem;
     font-weight: 850;
-    border-radius: 999px;
+    color: #12055f;
+    background: #f1f5f9;
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
   }
 
-  .search-box-wrap { margin-bottom: 1.4rem; }
+  .btn-clear-all {
+    padding: 0.45rem 0.9rem;
+    background: #ffffff;
+    border: 1.5px solid #fca5a5;
+    color: #dc2626;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-clear-all:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .search-box-wrap {
+    margin-bottom: 1.25rem;
+  }
 
   .pend-search-input {
     width: 100%;
-    padding: 0.85rem 1.2rem;
+    padding: 0.8rem 1.15rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     outline: none;
     box-sizing: border-box;
   }
 
-  .pend-search-input:focus { border-color: #12055f; }
+  .pend-search-input:focus {
+    border-color: #12055f;
+  }
 
-  .table-scroll-wrap { overflow-x: auto; }
+  .table-scroll-wrap {
+    overflow-x: auto;
+  }
 
   .pend-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     text-align: left;
   }
 
@@ -619,20 +688,20 @@ import { SITE_TITLE } from '../consts';
     background: #f8fafc;
     color: #475569;
     font-weight: 800;
-    padding: 0.9rem 1.1rem;
+    padding: 0.85rem 1rem;
     border-bottom: 2px solid #e2e8f0;
     white-space: nowrap;
   }
 
   .pend-table td {
-    padding: 0.95rem 1.1rem;
+    padding: 0.85rem 1rem;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
   }
 
   .code-noreg {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: #3730a3;
     background: #e0e7ff;
     padding: 0.2rem 0.5rem;
@@ -642,7 +711,7 @@ import { SITE_TITLE } from '../consts';
 
   .code-pass {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: #0f172a;
     background: #f1f5f9;
     padding: 0.2rem 0.5rem;
@@ -651,22 +720,29 @@ import { SITE_TITLE } from '../consts';
 
   .status-chip {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
+    padding: 0.25rem 0.7rem;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 900;
   }
 
-  .chip-pass { background: #16a34a; color: #ffffff; }
-  .chip-fail { background: #dc2626; color: #ffffff; }
+  .chip-pass {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .chip-fail {
+    background: #dc2626;
+    color: #ffffff;
+  }
 
   .btn-del-item {
-    padding: 0.35rem 0.85rem;
+    padding: 0.35rem 0.8rem;
     background: #fee2e2;
     border: 1px solid #fca5a5;
     color: #dc2626;
     border-radius: 6px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 750;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -677,16 +753,26 @@ import { SITE_TITLE } from '../consts';
     color: #ffffff;
   }
 
-  .text-center { text-align: center; }
+  .text-center {
+    text-align: center;
+  }
+
   .text-center-empty {
     text-align: center;
-    padding: 3rem 1rem;
+    padding: 2.5rem 1rem;
     color: #94a3b8;
     font-style: italic;
   }
 
   @media (max-width: 960px) {
-    .config-grid-two, .split-pane-grid {
+    .config-grid-two,
+    .split-pane-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .manual-form-grid {
       grid-template-columns: 1fr;
     }
   }
