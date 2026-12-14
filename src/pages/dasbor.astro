@@ -12,6 +12,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       title={`Dasbor Akun - ${SITE_TITLE}`}
       description={SITE_DESCRIPTION}
     />
+    <!-- Library jsQR agar scan kamera bekerja di semua browser desktop & mobile -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
   </head>
   <body class="dasbor-body">
     <Header />
@@ -148,21 +150,28 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
              TAMPILAN 2: DASBOR ADMIN (temankitauniversityexpo@gmail.com)
              ===================================================== -->
         <div id="admin-dashboard-view" class="admin-dash-grid hidden">
-          <!-- Kolom Kiri Admin -->
           <div class="dashboard-left">
-            <section class="welcome-banner-card admin-banner">
-              <div class="banner-badge badge-gold">ADMINISTRATOR PUSAT</div>
-              <h1 class="banner-greeting">Hai, Admin TemanKita University Expo!</h1>
-              <p class="banner-login-history">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="clock-svg">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
+            <!-- HEADER SAPAAN ADMIN DI ATAS (SERAGAM DENGAN TAMPILAN USER) -->
+            <div class="user-top-header">
+              <div>
+                <span class="space-label">Administrator Pusat</span>
+                <h1 class="user-hello-title admin-hello-title">Hai, Admin TemanKita University Expo!</h1>
+              </div>
+              <div class="user-date-badge" title="Riwayat Login Terakhir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cal-icon">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
-                <span>Riwayat Login Terakhir: <strong id="admin-last-login">-</strong></span>
-              </p>
-            </section>
+                <span id="admin-last-login">-</span>
+              </div>
+            </div>
 
-            <!-- PANEL INLINE SCANNER QR (MUNCUL DI ATAS AKUN GOOGLE PERNAH LOGIN) -->
+            <!-- NOTIFIKASI HASIL SCAN (TETAP TAMPIL SETELAH SCANNER OTOMATIS TERTUTUP) -->
+            <div id="scan-result-box" class="scan-result-box hidden"></div>
+
+            <!-- PANEL INLINE SCANNER QR (OTOMATIS TERTUTUP SETELAH SCAN BERHASIL / SUDAH DITUKAR) -->
             <section id="inline-qr-scanner-panel" class="admin-panel-card scanner-inline-card hidden">
               <div class="panel-header-flex">
                 <div>
@@ -177,9 +186,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               </div>
 
               <div class="square-scanner-wrapper">
-                <!-- Kamera Ukuran Besar Persegi (1:1) -->
                 <div class="square-camera-box">
                   <video id="qr-video-preview" autoplay playsinline muted class="qr-square-video"></video>
+                  <canvas id="qr-hidden-canvas" class="hidden"></canvas>
                   <div class="square-scan-reticle"></div>
                   <span class="camera-facing-badge" id="camera-facing-label">Kamera Belakang</span>
                 </div>
@@ -188,7 +197,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
                   Menyiapkan kamera...
                 </p>
 
-                <!-- Dibawah Kamera: Kolom Ketik Kode Tiket & Tombol Balik Kamera Depan/Belakang -->
                 <div class="scanner-controls-bar">
                   <form id="manual-verify-form" class="manual-code-form">
                     <input
@@ -210,8 +218,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
                     <span>Balik Kamera</span>
                   </button>
                 </div>
-
-                <div id="scan-result-box" class="scan-result-box hidden"></div>
               </div>
             </section>
 
@@ -783,15 +789,26 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       purchaseDateInput.value = new Date().toISOString().split('T')[0];
     }
 
-    // 1. Render Tabel Akun Google Pernah Login + Tombol Hapus Setiap Baris
+    // 1. Render Tabel Akun Google Pernah Login + Tombol Hapus
     const renderAccountsTable = () => {
       const accountsTbody = document.getElementById('admin-accounts-tbody');
       const countBadge = document.getElementById('logged-accounts-count');
       const datalist = document.getElementById('registered-gmails-list');
 
-      const accountsList = Object.values(profilesMap).sort(
-        (a, b) => new Date(b.lastLogin).getTime() - new Date(a.lastLogin).getTime()
-      );
+      try {
+        profilesMap = JSON.parse(localStorage.getItem(PROFILES_MAP_KEY) || '{}');
+      } catch {
+        profilesMap = {};
+      }
+
+      const accountsList = Object.entries(profilesMap)
+        .map(([storageKey, acc]) => ({
+          storageKey,
+          ...acc,
+        }))
+        .sort(
+          (a, b) => new Date(b.lastLogin).getTime() - new Date(a.lastLogin).getTime()
+        );
 
       if (countBadge) countBadge.textContent = `${accountsList.length} Akun`;
 
@@ -808,8 +825,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         }
 
         accountsTbody.innerHTML = accountsList
-          .map(
-            (acc, idx) => `
+          .map((acc, idx) => {
+            const cleanEmail = (acc.email || acc.storageKey || '').trim().toLowerCase();
+            const isMainAdmin = cleanEmail === ADMIN_EMAIL;
+            return `
           <tr>
             <td style="text-align: center;">${idx + 1}</td>
             <td>
@@ -817,7 +836,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
                 ${
                   acc.picture
                     ? `<img src="${acc.picture}" alt="${acc.name}" class="mini-avatar" />`
-                    : `<span class="mini-avatar-fallback">${acc.name.charAt(0).toUpperCase()}</span>`
+                    : `<span class="mini-avatar-fallback">${(acc.name || 'U').charAt(0).toUpperCase()}</span>`
                 }
                 <strong>${acc.name}</strong>
               </div>
@@ -825,25 +844,43 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
             <td class="mono-email">${acc.email}</td>
             <td>${formatDateTimeID(acc.lastLogin)}</td>
             <td style="text-align: center;">
-              <button
-                type="button"
-                class="btn-tbl-del"
-                data-del-account="${acc.email}"
-                title="Hapus akun ${acc.email} dari daftar"
-              >
-                Hapus
-              </button>
+              ${
+                isMainAdmin
+                  ? `<span class="admin-lock-tag" title="Akun Admin Utama">Admin</span>`
+                  : `<button
+                      type="button"
+                      class="btn-tbl-del"
+                      data-del-key="${acc.storageKey}"
+                      data-del-email="${cleanEmail}"
+                      title="Hapus akun ${acc.email}"
+                    >
+                      Hapus
+                    </button>`
+              }
             </td>
           </tr>
-        `
-          )
+        `;
+          })
           .join('');
 
-        accountsTbody.querySelectorAll('[data-del-account]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetEmail = (btn.getAttribute('data-del-account') || '').trim().toLowerCase();
-            if (!targetEmail) return;
-            delete profilesMap[targetEmail];
+        accountsTbody.querySelectorAll('[data-del-key]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const exactKey = btn.getAttribute('data-del-key') || '';
+            const targetEmail = (btn.getAttribute('data-del-email') || '').trim().toLowerCase();
+
+            if (!targetEmail || targetEmail === ADMIN_EMAIL) return;
+
+            if (exactKey && Object.prototype.hasOwnProperty.call(profilesMap, exactKey)) {
+              delete profilesMap[exactKey];
+            }
+            Object.keys(profilesMap).forEach((k) => {
+              const entryEmail = (profilesMap[k]?.email || k).trim().toLowerCase();
+              if (entryEmail === targetEmail) {
+                delete profilesMap[k];
+              }
+            });
+
             localStorage.setItem(PROFILES_MAP_KEY, JSON.stringify(profilesMap));
             renderAccountsTable();
           });
@@ -886,7 +923,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         .map((line) => line.trim())
         .filter((line) => line.length > 0)
         .map((line) => {
-          // Excel menyalin kolom dengan pemisah Tab (\t), dukung juga koma/semicolon jika CSV
           const cols = line.includes('\t')
             ? line.split('\t')
             : line.includes(';')
@@ -895,7 +931,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           return cols.map((c) => c.trim());
         })
         .filter((cols) => {
-          // Lewati baris header jika user ikut menyalin judul kolom Excel
           const first = (cols[0] || '').toLowerCase();
           return first !== 'gmail' && first !== 'akun gmail' && first !== 'email';
         });
@@ -1182,27 +1217,39 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
     searchInput?.addEventListener('input', renderTicketsTable);
 
-    // 4. INLINE SCAN QR TICKET (KAMERA BESAR PERSEGI DI ATAS AKUN GOOGLE PERNAH LOGIN)
+    // =========================================================
+    // 4. INLINE SCAN QR TICKET (AUTO-CLOSE SETELAH BERHASIL / SUDAH DITUKARKAN)
+    // =========================================================
     const inlineScannerPanel = document.getElementById('inline-qr-scanner-panel');
     const scanResultBox = document.getElementById('scan-result-box');
     const videoEl = document.getElementById('qr-video-preview') as HTMLVideoElement | null;
+    const canvasEl = document.getElementById('qr-hidden-canvas') as HTMLCanvasElement | null;
     const cameraStatusText = document.getElementById('camera-status-text');
     const facingLabel = document.getElementById('camera-facing-label');
 
     let mediaStream: MediaStream | null = null;
-    let scanIntervalId: number | null = null;
+    let scanRafId: number | null = null;
     let currentFacingMode: 'environment' | 'user' = 'environment';
+    let isScanLocked = false;
 
     const stopCameraScanner = () => {
-      if (scanIntervalId) {
-        clearInterval(scanIntervalId);
-        scanIntervalId = null;
+      if (scanRafId !== null) {
+        cancelAnimationFrame(scanRafId);
+        scanRafId = null;
       }
       if (mediaStream) {
         mediaStream.getTracks().forEach((track) => track.stop());
         mediaStream = null;
       }
-      if (videoEl) videoEl.srcObject = null;
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.srcObject = null;
+      }
+    };
+
+    const closeScannerUI = () => {
+      stopCameraScanner();
+      inlineScannerPanel?.classList.add('hidden');
     };
 
     const redeemTicketByNumber = (rawCode: string) => {
@@ -1215,9 +1262,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       scanResultBox.classList.remove('hidden');
 
       if (idx === -1) {
+        isScanLocked = false;
         scanResultBox.className = 'scan-result-box result-error';
         scanResultBox.innerHTML = `
-          <strong>❌ Tiket Tidak Ditemukan</strong>
+          <div class="result-header-row">
+            <strong>❌ Tiket Tidak Ditemukan</strong>
+            <button type="button" class="btn-dismiss-alert" onclick="this.closest('#scan-result-box').classList.add('hidden')">&times;</button>
+          </div>
           <p>Nomor tiket <code>${cleanCode}</code> tidak terdaftar di Tabel Tiket.</p>
         `;
         return;
@@ -1227,9 +1278,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       if (found.status === 'Sudah Ditukar') {
         scanResultBox.className = 'scan-result-box result-warning';
         scanResultBox.innerHTML = `
-          <strong>⚠️ Tiket Sudah Pernah Ditukar</strong>
-          <p>Pemilik: <b>${found.ownerName}</b> (${found.gmail}) &bull; ${found.ticketType}</p>
+          <div class="result-header-row">
+            <strong>⚠️ Tiket Sudah Pernah Ditukar</strong>
+            <button type="button" class="btn-dismiss-alert" onclick="this.closest('#scan-result-box').classList.add('hidden')">&times;</button>
+          </div>
+          <p>Nomor: <code>${found.ticketNumber}</code> &bull; Pemilik: <b>${found.ownerName}</b> (${found.gmail}) &bull; ${found.ticketType}</p>
         `;
+        closeScannerUI();
         return;
       }
 
@@ -1239,54 +1294,139 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
       scanResultBox.className = 'scan-result-box result-success';
       scanResultBox.innerHTML = `
-        <strong>✅ Tiket Berhasil Ditukar!</strong>
+        <div class="result-header-row">
+          <strong>✅ Tiket Berhasil Ditukar!</strong>
+          <button type="button" class="btn-dismiss-alert" onclick="this.closest('#scan-result-box').classList.add('hidden')">&times;</button>
+        </div>
         <p>
           Nomor: <code>${found.ticketNumber}</code> &bull; Pemilik: <b>${found.ownerName}</b> (${found.ticketType}).
           Keterangan di Tabel Tiket otomatis berubah menjadi <b>Sudah Ditukar</b>.
         </p>
       `;
+      closeScannerUI();
+    };
+
+    const handleDetectedQr = (codeText: string) => {
+      const normalized = codeText.trim().toUpperCase();
+      if (!normalized || isScanLocked) return;
+      isScanLocked = true;
+      redeemTicketByNumber(normalized);
+    };
+
+    const startQrFrameLoop = () => {
+      const nativeDetector =
+        'BarcodeDetector' in window
+          ? new (window as any).BarcodeDetector({ formats: ['qr_code'] })
+          : null;
+
+      let lastCheckTime = 0;
+
+      const scanStep = async (timestamp: number) => {
+        if (!mediaStream || !videoEl) return;
+
+        if (
+          !isScanLocked &&
+          timestamp - lastCheckTime >= 200 &&
+          videoEl.readyState >= videoEl.HAVE_ENOUGH_DATA &&
+          videoEl.videoWidth > 0 &&
+          videoEl.videoHeight > 0
+        ) {
+          lastCheckTime = timestamp;
+
+          if (nativeDetector) {
+            try {
+              const barcodes = await nativeDetector.detect(videoEl);
+              if (barcodes.length > 0 && barcodes[0].rawValue) {
+                handleDetectedQr(barcodes[0].rawValue);
+                return;
+              }
+            } catch {
+              // Lanjut ke jsQR
+            }
+          }
+
+          const jsQrFn = (window as any).jsQR;
+          if (jsQrFn && canvasEl) {
+            const ctx = canvasEl.getContext('2d', { willReadFrequently: true });
+            if (ctx) {
+              const scale = Math.min(1, 640 / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+              const w = Math.floor(videoEl.videoWidth * scale);
+              const h = Math.floor(videoEl.videoHeight * scale);
+              canvasEl.width = w;
+              canvasEl.height = h;
+              ctx.drawImage(videoEl, 0, 0, w, h);
+
+              const imageData = ctx.getImageData(0, 0, w, h);
+              const qrResult = jsQrFn(imageData.data, w, h, {
+                inversionAttempts: 'attemptBoth',
+              });
+
+              if (qrResult && qrResult.data) {
+                handleDetectedQr(qrResult.data);
+                return;
+              }
+            }
+          }
+        }
+
+        scanRafId = requestAnimationFrame(scanStep);
+      };
+
+      scanRafId = requestAnimationFrame(scanStep);
     };
 
     const startCameraScanner = async () => {
       stopCameraScanner();
+      isScanLocked = false;
       if (!videoEl) return;
 
       if (facingLabel) {
         facingLabel.textContent =
           currentFacingMode === 'environment' ? 'Kamera Belakang' : 'Kamera Depan';
       }
+      if (cameraStatusText) {
+        cameraStatusText.textContent = 'Meminta izin akses kamera...';
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (cameraStatusText) {
+          cameraStatusText.textContent =
+            'Browser tidak mendukung akses kamera (pastikan memakai HTTPS atau localhost). Gunakan kolom input kode di bawah.';
+        }
+        return;
+      }
 
       try {
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: currentFacingMode },
-        });
-        videoEl.srcObject = mediaStream;
-        if (cameraStatusText) {
-          cameraStatusText.textContent =
-            'Kamera aktif. Posisikan QR Code tiket di dalam kotak persegi...';
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: currentFacingMode },
+              width: { ideal: 1280 },
+              height: { ideal: 1280 },
+            },
+            audio: false,
+          });
+        } catch {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
         }
 
-        if ('BarcodeDetector' in window) {
-          const detector = new (window as any).BarcodeDetector({ formats: ['qr_code'] });
-          scanIntervalId = window.setInterval(async () => {
-            if (!videoEl || videoEl.readyState < 2) return;
-            try {
-              const barcodes = await detector.detect(videoEl);
-              if (barcodes.length > 0 && barcodes[0].rawValue) {
-                redeemTicketByNumber(barcodes[0].rawValue);
-              }
-            } catch {
-              // Abaikan frame gagal
-            }
-          }, 500);
-        } else if (cameraStatusText) {
-          cameraStatusText.textContent =
-            'Pratinjau kamera aktif. Jika browser tidak memindai otomatis, ketik kode tiket di kolom bawah.';
-        }
-      } catch {
+        videoEl.srcObject = mediaStream;
+        await videoEl.play();
+
         if (cameraStatusText) {
           cameraStatusText.textContent =
-            'Kamera tidak dapat diakses / izin ditolak. Silakan ketik kode tiket di kolom bawah.';
+            'Kamera aktif & siap memindai. Arahkan QR Code tiket ke dalam kotak kuning...';
+        }
+
+        startQrFrameLoop();
+      } catch (err) {
+        console.error('Camera access error:', err);
+        if (cameraStatusText) {
+          cameraStatusText.textContent =
+            'Kamera tidak dapat diakses (izin ditolak atau sedang dipakai aplikasi lain). Silakan ketik kode tiket di bawah.';
         }
       }
     };
@@ -1294,13 +1434,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     document.getElementById('btn-open-scanner')?.addEventListener('click', () => {
       inlineScannerPanel?.classList.remove('hidden');
       scanResultBox?.classList.add('hidden');
+      isScanLocked = false;
       inlineScannerPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       startCameraScanner();
     });
 
     document.getElementById('btn-close-scanner')?.addEventListener('click', () => {
-      stopCameraScanner();
-      inlineScannerPanel?.classList.add('hidden');
+      closeScannerUI();
     });
 
     document.getElementById('btn-flip-camera')?.addEventListener('click', () => {
@@ -1358,7 +1498,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   /* =========================================================
-     USER DASHBOARD
+     USER & SHARED TOP HEADER
      ========================================================= */
   .user-dash-grid {
     display: grid;
@@ -1398,6 +1538,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     color: #12055f;
     margin: 0;
     line-height: 1.15;
+  }
+
+  .admin-hello-title {
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
   }
 
   .user-date-badge {
@@ -1890,53 +2034,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     min-width: 0;
   }
 
-  .welcome-banner-card {
-    background: linear-gradient(135deg, #12055f 0%, #1e1b84 100%);
-    color: #ffffff;
-    border-radius: 22px;
-    padding: clamp(1.5rem, 3vw, 2.15rem);
-    box-shadow: 0 18px 36px -12px rgba(18, 5, 95, 0.35);
-  }
-
-  .banner-badge {
-    display: inline-block;
-    background: #facc15;
-    color: #12055f;
-    font-size: 0.72rem;
-    font-weight: 850;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    margin-bottom: 0.75rem;
-  }
-
-  .banner-greeting {
-    font-size: clamp(1.45rem, 2.5vw, 2rem);
-    font-weight: 900;
-    margin: 0 0 0.6rem 0;
-    line-height: 1.2;
-  }
-
-  .banner-login-history {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.86rem;
-    color: #cbd5e1;
-    margin: 0;
-  }
-
-  .banner-login-history strong {
-    color: #ffffff;
-  }
-
-  .clock-svg {
-    width: 16px;
-    height: 16px;
-    color: #facc15;
-    flex-shrink: 0;
-  }
-
   .profile-sidebar-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -2068,7 +2165,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   /* =========================================================
-     INLINE SQUARE QR SCANNER (DI ATAS AKUN GOOGLE PERNAH LOGIN)
+     INLINE SQUARE QR SCANNER & RESULT BANNER
      ========================================================= */
   .scanner-inline-card {
     border: 2px solid #f59e0b;
@@ -2093,7 +2190,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     gap: 0.85rem;
   }
 
-  /* Kamera Besar Persegi (1:1) */
   .square-camera-box {
     position: relative;
     width: 100%;
@@ -2143,7 +2239,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     text-align: center;
   }
 
-  /* Bar Kontrol di Bawah Kamera: Ketik Kode Tiket + Balik Kamera */
   .scanner-controls-bar {
     width: 100%;
     max-width: 580px;
@@ -2211,34 +2306,52 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
   .scan-result-box {
     width: 100%;
-    max-width: 580px;
-    padding: 0.85rem 1rem;
-    border-radius: 12px;
-    font-size: 0.84rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 14px;
+    font-size: 0.86rem;
     line-height: 1.45;
     box-sizing: border-box;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.12);
+  }
+
+  :global(.result-header-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  :global(.btn-dismiss-alert) {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    font-weight: 900;
+    color: inherit;
+    cursor: pointer;
+    padding: 0 0.25rem;
   }
 
   .scan-result-box p {
-    margin: 0.25rem 0 0 0;
+    margin: 0.3rem 0 0 0;
   }
 
   .result-success {
     background: #dcfce7;
     color: #166534;
-    border: 1px solid #86efac;
+    border: 1.5px solid #86efac;
   }
 
   .result-warning {
     background: #fef3c7;
     color: #92400e;
-    border: 1px solid #fde68a;
+    border: 1.5px solid #fde68a;
   }
 
   .result-error {
     background: #fee2e2;
     color: #991b1b;
-    border: 1px solid #fecaca;
+    border: 1.5px solid #fecaca;
   }
 
   /* =========================================================
@@ -2315,6 +2428,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
     color: #334155;
+  }
+
+  :global(.admin-lock-tag) {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+    border-radius: 5px;
+    font-size: 0.68rem;
+    font-weight: 800;
   }
 
   :global(.code-badge) {
