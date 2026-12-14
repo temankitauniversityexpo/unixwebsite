@@ -21,57 +21,125 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         <!-- =====================================================
              TAMPILAN 1: DASBOR PENGGUNA BIASA (NON-ADMIN)
              ===================================================== -->
-        <div id="user-dashboard-view" class="dashboard-grid hidden">
-          <!-- Kolom Kiri -->
-          <div class="dashboard-left">
-            <section class="welcome-banner-card">
-              <div class="banner-badge">PORTAL PESERTA UNIX 2027</div>
-              <h1 class="banner-greeting" id="user-greeting">Hai, SobatKita!</h1>
-              <p class="banner-login-history">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="clock-svg">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
+        <div id="user-dashboard-view" class="user-dash-grid hidden">
+          <div class="user-dash-left">
+            <div class="user-top-header">
+              <div>
+                <span class="space-label">Ruang Berkembang Bersama</span>
+                <h1 class="user-hello-title" id="user-greeting">Halo, SobatKita.</h1>
+              </div>
+              <div class="user-date-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cal-icon">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
-                <span>Riwayat Login Terakhir: <strong id="user-last-login">-</strong></span>
-              </p>
-            </section>
+                <span id="user-last-login">-</span>
+              </div>
+            </div>
 
-            <!-- Section Box Tiket -->
-            <section class="tickets-section">
-              <div class="section-title-row">
-                <h2 class="section-heading">Tiket Saya</h2>
-                <span class="ticket-count-pill" id="user-ticket-count">0 Tiket</span>
+            <section class="hero-unix-box" id="hero-blue-card">
+              <div class="hero-unix-inner">
+                <span class="hero-unix-eyebrow" id="hero-blue-eyebrow">STATUS TIKET &amp; TRY OUT</span>
+                <h2 class="hero-unix-heading" id="hero-blue-heading">Memuat data tiket...</h2>
+
+                <div class="hero-unix-actions hidden" id="hero-blue-actions">
+                  <a
+                    href="https://cbt.exisbimbel.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-unix-yellow"
+                  >
+                    <span>Jelajahi paket Try Out</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+
+                  <button type="button" id="btn-toggle-tickets" class="btn-unix-glass">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-ticket-svg">
+                      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                      <path d="M13 5v2"></path>
+                      <path d="M13 17v2"></path>
+                      <path d="M13 11v2"></path>
+                    </svg>
+                    <span id="btn-toggle-tickets-label">Lihat Tiket</span>
+                  </button>
+                </div>
               </div>
 
-              <!-- Container Daftar Box Tiket -->
+              <div class="hero-unix-footer" id="hero-blue-footer">
+                Satu tiket untuk satu kali ujian. Pastikan akun Gmail kamu terdaftar pada sistem panitia.
+              </div>
+            </section>
+
+            <section class="revealed-tickets-wrapper hidden" id="revealed-tickets-section">
+              <div class="revealed-tickets-header">
+                <div>
+                  <h3 class="revealed-title">Daftar Tiket Kamu</h3>
+                  <p class="revealed-subtitle">Data tiket resmi yang terhubung dengan akun Google ini</p>
+                </div>
+                <span class="revealed-count-pill" id="user-ticket-count">0 Tiket</span>
+              </div>
+
               <div id="user-tickets-container" class="tickets-list"></div>
             </section>
           </div>
 
-          <!-- Kolom Kanan: Profil Akun Google -->
-          <aside class="dashboard-right">
-            <div class="profile-sidebar-card">
-              <div class="avatar-ring">
-                <img
-                  id="user-profile-img"
-                  src=""
-                  alt="Foto Profil Google"
-                  class="profile-avatar-img hidden"
-                />
-                <div id="user-profile-fallback" class="profile-avatar-fallback">S</div>
-              </div>
-              <h3 class="sidebar-account-name" id="user-sidebar-name">SobatKita</h3>
-              <p class="sidebar-account-email" id="user-sidebar-email">email@gmail.com</p>
-              <span class="role-chip role-user">Akun SobatKita</span>
+          <aside class="user-dash-right">
+            <div class="activity-header-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="history-svg">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M12 7v5l4 2"></path>
+              </svg>
+              <h2 class="activity-heading">Aktivitas saya</h2>
+            </div>
 
-              <div class="sidebar-divider"></div>
-
-              <div class="sidebar-actions">
-                <a href="/store" class="btn-sidebar-primary">Pesan Tiket / Merch</a>
-                <button type="button" id="user-logout-btn" class="btn-sidebar-logout">
-                  Keluar Akun
-                </button>
+            <div class="activity-panel-card">
+              <div class="activity-profile-row">
+                <div class="user-circle-avatar">
+                  <img
+                    id="user-profile-img"
+                    src=""
+                    alt="Foto Profil Google"
+                    class="user-circle-img hidden"
+                  />
+                  <span id="user-profile-fallback" class="user-circle-initial">S</span>
+                </div>
+                <div class="user-profile-meta">
+                  <h3 class="user-profile-name" id="user-sidebar-name">SobatKita</h3>
+                  <p class="user-profile-sub" id="user-sidebar-email">Sobat UNIX 2027</p>
+                </div>
               </div>
+
+              <div class="stats-two-grid">
+                <div class="stat-mini-box">
+                  <div class="stat-label-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon icon-green">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <span>Tiket yang sudah di tukarkan</span>
+                  </div>
+                  <div class="stat-number" id="stat-redeemed-count">0</div>
+                  <div class="stat-caption">Sudah diverifikasi panitia</div>
+                </div>
+
+                <div class="stat-mini-box">
+                  <div class="stat-label-row">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="stat-icon icon-navy">
+                      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                    </svg>
+                    <span>Tiket siap</span>
+                  </div>
+                  <div class="stat-number" id="stat-ready-count">0</div>
+                  <div class="stat-caption">Belum digunakan</div>
+                </div>
+              </div>
+
+              <button type="button" id="user-logout-btn" class="btn-user-logout">
+                Keluar Akun
+              </button>
             </div>
           </aside>
         </div>
@@ -79,7 +147,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         <!-- =====================================================
              TAMPILAN 2: DASBOR ADMIN (temankitauniversityexpo@gmail.com)
              ===================================================== -->
-        <div id="admin-dashboard-view" class="dashboard-grid admin-layout hidden">
+        <div id="admin-dashboard-view" class="admin-dash-grid hidden">
           <!-- Kolom Kiri Admin -->
           <div class="dashboard-left">
             <section class="welcome-banner-card admin-banner">
@@ -94,6 +162,59 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               </p>
             </section>
 
+            <!-- PANEL INLINE SCANNER QR (MUNCUL DI ATAS AKUN GOOGLE PERNAH LOGIN) -->
+            <section id="inline-qr-scanner-panel" class="admin-panel-card scanner-inline-card hidden">
+              <div class="panel-header-flex">
+                <div>
+                  <h2 class="panel-title">Pemindai QR Code Tiket</h2>
+                  <p class="panel-subtitle">
+                    Arahkan kamera ke barcode tiket peserta atau masukkan kode tiket di bawah kamera
+                  </p>
+                </div>
+                <button type="button" id="btn-close-scanner" class="btn-close-inline">
+                  &times; Tutup Scanner
+                </button>
+              </div>
+
+              <div class="square-scanner-wrapper">
+                <!-- Kamera Ukuran Besar Persegi (1:1) -->
+                <div class="square-camera-box">
+                  <video id="qr-video-preview" autoplay playsinline muted class="qr-square-video"></video>
+                  <div class="square-scan-reticle"></div>
+                  <span class="camera-facing-badge" id="camera-facing-label">Kamera Belakang</span>
+                </div>
+
+                <p class="camera-status-caption" id="camera-status-text">
+                  Menyiapkan kamera...
+                </p>
+
+                <!-- Dibawah Kamera: Kolom Ketik Kode Tiket & Tombol Balik Kamera Depan/Belakang -->
+                <div class="scanner-controls-bar">
+                  <form id="manual-verify-form" class="manual-code-form">
+                    <input
+                      type="text"
+                      id="manual-ticket-input"
+                      placeholder="Ketik kode tiket (Contoh: UNIX27-0001)"
+                      autocomplete="off"
+                      required
+                    />
+                    <button type="submit" class="btn-verify-code">Validasi Tiket</button>
+                  </form>
+
+                  <button type="button" id="btn-flip-camera" class="btn-flip-cam" title="Balik Kamera Depan/Belakang">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="flip-svg">
+                      <path d="M20 7h-3l-2-2H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"></path>
+                      <path d="M15 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+                      <path d="m17 11 2 2-2 2"></path>
+                    </svg>
+                    <span>Balik Kamera</span>
+                  </button>
+                </div>
+
+                <div id="scan-result-box" class="scan-result-box hidden"></div>
+              </div>
+            </section>
+
             <!-- 1. Tabel Akun yang Pernah Login di Website -->
             <section class="admin-panel-card">
               <div class="panel-header-flex">
@@ -105,13 +226,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               </div>
 
               <div class="table-responsive">
-                <table class="data-table">
+                <table class="data-table bordered-compact-table">
                   <thead>
                     <tr>
-                      <th>No</th>
+                      <th style="width: 42px; text-align: center;">No</th>
                       <th>Profil &amp; Nama Akun</th>
                       <th>Email Google</th>
                       <th>Login Terakhir</th>
+                      <th style="width: 78px; text-align: center;">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="admin-accounts-tbody"></tbody>
@@ -119,21 +241,68 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               </div>
             </section>
 
-            <!-- 2. Form Tambah / Edit Tiket untuk Akun Gmail -->
+            <!-- 2. Form Tambah / Copy-Paste Excel / Edit Tiket -->
             <section class="admin-panel-card" id="ticket-form-section">
               <div class="panel-header-flex">
                 <div>
-                  <h2 class="panel-title" id="ticket-form-heading">Tambah Tiket ke Akun Gmail</h2>
+                  <h2 class="panel-title" id="ticket-form-heading">Input Data Tiket Peserta</h2>
                   <p class="panel-subtitle">
-                    Tiket yang ditambahkan akan langsung muncul di dasbor pemilik akun Gmail terkait
+                    Bisa langsung copy-paste baris dari Microsoft Excel / Google Sheets atau isi satu per satu
                   </p>
                 </div>
-                <button type="button" id="btn-cancel-edit" class="btn-secondary-sm hidden">
-                  Batal Edit
-                </button>
+                <div class="input-mode-switcher">
+                  <button type="button" id="tab-input-excel" class="mode-pill active">
+                    📋 Copy-Paste dari Excel
+                  </button>
+                  <button type="button" id="tab-input-single" class="mode-pill">
+                    ✏️ Input / Edit Satuan
+                  </button>
+                  <button type="button" id="btn-cancel-edit" class="btn-secondary-sm hidden">
+                    Batal Edit
+                  </button>
+                </div>
               </div>
 
-              <form id="admin-ticket-form" class="ticket-admin-form">
+              <!-- MODE A: COPY-PASTE LANGSUNG DARI EXCEL -->
+              <div id="excel-paste-container" class="excel-paste-box">
+                <div class="excel-guide-banner">
+                  <strong>Urutan Kolom Excel (Salin sel dari Excel lalu tekan Ctrl+V di kotak bawah):</strong>
+                  <div class="excel-cols-preview">
+                    <span>Kolom A: Akun Gmail</span>
+                    <span>Kolom B: Nama Pemilik</span>
+                    <span>Kolom C: Nomor Tiket</span>
+                    <span>Kolom D: Jenis Tiket</span>
+                    <span>Kolom E: Tgl Pembelian (YYYY-MM-DD / DD/MM/YYYY)</span>
+                    <span>Kolom F: Promo</span>
+                    <span>Kolom G: Keterangan (Belum Ditukar / Sudah Ditukar)</span>
+                  </div>
+                </div>
+
+                <textarea
+                  id="excel-paste-textarea"
+                  rows="5"
+                  class="excel-textarea"
+                  placeholder="Klik di sini lalu Paste (Ctrl+V) data yang sudah di-copy dari Excel...&#10;Contoh format hasil copy Excel:&#10;budi@gmail.com	Budi Santoso	UNIX27-1001	Reguler Pass	2026-12-15	EARLYBIRD	Belum Ditukar"
+                ></textarea>
+
+                <div class="excel-actions-row">
+                  <span class="excel-detected-info" id="excel-row-counter">
+                    0 baris data terdeteksi
+                  </span>
+                  <div class="excel-btn-group">
+                    <button type="button" id="btn-clear-excel" class="btn-secondary-sm">
+                      Bersihkan
+                    </button>
+                    <button type="button" id="btn-import-excel" class="btn-submit-ticket">
+                      + Masukkan Semua Baris ke Tabel Tiket
+                    </button>
+                  </div>
+                </div>
+                <div id="excel-import-feedback" class="excel-feedback hidden"></div>
+              </div>
+
+              <!-- MODE B: FORM INPUT SATUAN / EDIT -->
+              <form id="admin-ticket-form" class="ticket-admin-form hidden">
                 <input type="hidden" id="edit-ticket-original-number" value="" />
 
                 <div class="form-grid-2">
@@ -176,13 +345,21 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
                   <div class="form-group">
                     <label for="input-ticket-type">Jenis Tiket *</label>
-                    <select id="input-ticket-type" required>
-                      <option value="Reguler Pass">Reguler Pass</option>
-                      <option value="VIP Pass">VIP Pass</option>
-                      <option value="Try Out + Campus Fair">Try Out + Campus Fair</option>
-                      <option value="Bundling Kolektif">Bundling Kolektif</option>
-                      <option value="Invitation / Tamu">Invitation / Tamu</option>
-                    </select>
+                    <input
+                      type="text"
+                      id="input-ticket-type"
+                      list="ticket-type-options"
+                      placeholder="Reguler Pass / VIP Pass / Try Out"
+                      value="Reguler Pass"
+                      required
+                    />
+                    <datalist id="ticket-type-options">
+                      <option value="Reguler Pass"></option>
+                      <option value="VIP Pass"></option>
+                      <option value="Try Out + Campus Fair"></option>
+                      <option value="Bundling Kolektif"></option>
+                      <option value="Invitation / Tamu"></option>
+                    </datalist>
                   </div>
 
                   <div class="form-group">
@@ -235,18 +412,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               </div>
 
               <div class="table-responsive">
-                <table class="data-table tickets-table">
+                <table class="data-table bordered-compact-table tickets-table">
                   <thead>
                     <tr>
                       <th>Akun Gmail</th>
                       <th>Nama Pemilik</th>
                       <th>Nomor Tiket</th>
                       <th>Jenis Tiket</th>
-                      <th>Tgl Pembelian</th>
+                      <th>Tgl Beli</th>
                       <th>Promo</th>
-                      <th>Barcode Tiket</th>
+                      <th style="text-align: center;">Barcode</th>
                       <th>Keterangan</th>
-                      <th>Aksi</th>
+                      <th style="text-align: center;">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="admin-tickets-tbody"></tbody>
@@ -255,7 +432,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
             </section>
           </div>
 
-          <!-- Kolom Kanan Admin: Profil Bulat + Admin Tools -->
+          <!-- Kolom Kanan Admin -->
           <aside class="dashboard-right">
             <div class="profile-sidebar-card">
               <div class="avatar-ring ring-gold">
@@ -275,7 +452,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
               <div class="sidebar-divider"></div>
 
-              <!-- Pilihan Admin Tools -->
               <div class="admin-tools-box">
                 <span class="tools-section-label">ADMIN TOOLS</span>
                 <button type="button" id="btn-open-scanner" class="btn-admin-tool">
@@ -300,62 +476,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         </div>
       </div>
     </main>
-
-    <!-- =====================================================
-         MODAL SCAN QR TICKET (KHUSUS ADMIN)
-         ===================================================== -->
-    <div id="qr-scanner-modal" class="modal-backdrop hidden" aria-hidden="true">
-      <div class="modal-card">
-        <div class="modal-header">
-          <div>
-            <h3 class="modal-title">Scan QR Ticket</h3>
-            <p class="modal-desc">Pilih scan kamera atau ketik Nomor Tiket untuk validasi penukaran</p>
-          </div>
-          <button type="button" id="btn-close-scanner" class="modal-close-btn">&times;</button>
-        </div>
-
-        <!-- Tab Pilihan Mode -->
-        <div class="scanner-mode-tabs">
-          <button type="button" class="mode-tab active" data-mode="manual" id="tab-mode-manual">
-            ⌨️ Ketik Nomor Tiket
-          </button>
-          <button type="button" class="mode-tab" data-mode="camera" id="tab-mode-camera">
-            📷 Scan Kamera QR
-          </button>
-        </div>
-
-        <!-- Mode 1: Ketik Nomor Tiket -->
-        <div id="panel-mode-manual" class="scanner-mode-panel">
-          <form id="manual-verify-form" class="manual-verify-box">
-            <label for="manual-ticket-input">Masukkan Nomor Tiket</label>
-            <div class="manual-input-row">
-              <input
-                type="text"
-                id="manual-ticket-input"
-                placeholder="Contoh: UNIX27-0001"
-                autocomplete="off"
-                required
-              />
-              <button type="submit" class="btn-verify-now">Validasi &amp; Tukar</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Mode 2: Scan Kamera QR -->
-        <div id="panel-mode-camera" class="scanner-mode-panel hidden">
-          <div class="camera-viewport-box">
-            <video id="qr-video-preview" autoplay playsinline muted class="qr-video"></video>
-            <div class="scan-frame-guide"></div>
-          </div>
-          <p class="camera-hint" id="camera-status-text">
-            Arahkan QR Code tiket peserta ke dalam kotak pemindai...
-          </p>
-        </div>
-
-        <!-- Hasil Scan / Validasi -->
-        <div id="scan-result-box" class="scan-result-box hidden"></div>
-      </div>
-    </div>
 
     <Footer />
   </body>
@@ -387,19 +507,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   const ACTIVE_SESSION_KEY = 'unix_active_session_v1';
   const TICKETS_STORAGE_KEY = 'unix_tickets_database_v1';
 
-  // Helper format tanggal & waktu Indonesia
   const formatDateTimeID = (isoString?: string) => {
     if (!isoString) return '-';
     const d = new Date(isoString);
     if (Number.isNaN(d.getTime())) return isoString;
     return (
       d.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
+        day: '2-digit',
+        month: 'short',
         year: 'numeric',
       }) +
-      ' • Pukul ' +
+      ' • ' +
       d.toLocaleTimeString('id-ID', {
         hour: '2-digit',
         minute: '2-digit',
@@ -419,13 +537,32 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     });
   };
 
-  // URL generator QR/Barcode berbasis Nomor Tiket
+  const normalizeExcelDate = (raw: string): string => {
+    const clean = raw.trim();
+    if (!clean) return new Date().toISOString().split('T')[0];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
+
+    const slashMatch = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (slashMatch) {
+      const dd = slashMatch[1].padStart(2, '0');
+      const mm = slashMatch[2].padStart(2, '0');
+      const yyyy = slashMatch[3];
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    const parsed = new Date(clean);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().split('T')[0];
+    }
+    return new Date().toISOString().split('T')[0];
+  };
+
   const getTicketQrUrl = (ticketNumber: string) =>
     `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(
       ticketNumber
     )}`;
 
-  // 1. Verifikasi Sesi Login Aktif
+  // 1. Cek Sesi Login
   const rawEmail = (localStorage.getItem('unix_user_email') || '').trim().toLowerCase();
   if (!rawEmail) {
     window.location.replace('/login');
@@ -454,11 +591,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       lastLogin: new Date().toISOString(),
     };
 
-  // Pastikan profil tersimpan di daftar akun yang pernah login
   profilesMap[rawEmail] = currentUser;
   localStorage.setItem(PROFILES_MAP_KEY, JSON.stringify(profilesMap));
 
-  // Muat database tiket
   const loadTickets = (): TicketRecord[] => {
     try {
       const data = JSON.parse(localStorage.getItem(TICKETS_STORAGE_KEY) || '[]');
@@ -472,7 +607,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(tickets));
   };
 
-  // Fungsi Logout
   const handleLogout = () => {
     localStorage.removeItem('unix_logged_in_user');
     localStorage.removeItem('unix_user_name');
@@ -486,13 +620,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   const isAdmin = rawEmail === ADMIN_EMAIL;
 
   // =========================================================
-  // RENDER TAMPILAN BERDASARKAN AKUN GOOGLE (ADMIN VS USER)
+  // RENDER TAMPILAN BERDASARKAN AKUN
   // =========================================================
   if (!isAdmin) {
-    // --- MODE PENGGUNA BIASA ---
     const userView = document.getElementById('user-dashboard-view');
     userView?.classList.remove('hidden');
 
+    const firstName = currentUser.name.split(' ')[0] || currentUser.name;
     const greetingEl = document.getElementById('user-greeting');
     const lastLoginEl = document.getElementById('user-last-login');
     const sidebarNameEl = document.getElementById('user-sidebar-name');
@@ -500,7 +634,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     const avatarImg = document.getElementById('user-profile-img') as HTMLImageElement | null;
     const avatarFallback = document.getElementById('user-profile-fallback');
 
-    if (greetingEl) greetingEl.textContent = `Hai, ${currentUser.name}!`;
+    if (greetingEl) greetingEl.textContent = `Halo, ${firstName}.`;
     if (lastLoginEl) lastLoginEl.textContent = formatDateTimeID(currentUser.lastLogin);
     if (sidebarNameEl) sidebarNameEl.textContent = currentUser.name;
     if (sidebarEmailEl) sidebarEmailEl.textContent = currentUser.email;
@@ -513,31 +647,45 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       avatarFallback.textContent = currentUser.name.charAt(0).toUpperCase();
     }
 
-    // Filter tiket khusus milik email akun Google yang sedang login
     const allTickets = loadTickets();
     const myTickets = allTickets.filter(
       (t) => t.gmail.trim().toLowerCase() === currentUser.email
     );
 
-    const ticketCountEl = document.getElementById('user-ticket-count');
-    const ticketsContainer = document.getElementById('user-tickets-container');
+    const redeemedTicketsCount = myTickets.filter((t) => t.status === 'Sudah Ditukar').length;
+    const readyTicketsCount = myTickets.filter((t) => t.status === 'Belum Ditukar').length;
 
-    if (ticketCountEl) ticketCountEl.textContent = `${myTickets.length} Tiket`;
+    const redeemedCountEl = document.getElementById('stat-redeemed-count');
+    const readyCountEl = document.getElementById('stat-ready-count');
+    if (redeemedCountEl) redeemedCountEl.textContent = String(redeemedTicketsCount);
+    if (readyCountEl) readyCountEl.textContent = String(readyTicketsCount);
 
-    if (ticketsContainer) {
-      if (myTickets.length === 0) {
-        ticketsContainer.innerHTML = `
-          <div class="empty-ticket-card">
-            <div class="empty-ticket-icon">🎟️</div>
-            <h3>Belum Ada Tiket Terdaftar</h3>
-            <p>
-              Akun <strong>${currentUser.email}</strong> belum memiliki tiket aktif. 
-              Jika sudah membeli tiket, pastikan menggunakan alamat Gmail ini atau hubungi panitia UNIX 2027.
-            </p>
-            <a href="/store" class="btn-empty-store">Buka UNIX Store</a>
-          </div>
-        `;
-      } else {
+    const heroEyebrow = document.getElementById('hero-blue-eyebrow');
+    const heroHeading = document.getElementById('hero-blue-heading');
+    const heroActions = document.getElementById('hero-blue-actions');
+    const heroFooter = document.getElementById('hero-blue-footer');
+
+    if (myTickets.length === 0) {
+      if (heroEyebrow) heroEyebrow.textContent = 'STATUS TIKET KAMU';
+      if (heroHeading) heroHeading.textContent = 'Informasi Tidak Tersedia';
+      heroActions?.classList.add('hidden');
+      if (heroFooter) {
+        heroFooter.innerHTML = `Belum ada tiket yang terdaftar untuk akun <strong>${currentUser.email}</strong>.`;
+      }
+    } else {
+      if (heroEyebrow) heroEyebrow.textContent = `${myTickets.length} TIKET AKTIF TERSEDIA`;
+      if (heroHeading) heroHeading.textContent = 'Mulai tryout pertamamu';
+      heroActions?.classList.remove('hidden');
+      if (heroFooter) {
+        heroFooter.innerHTML =
+          'Satu tiket untuk satu kali ujian. <strong>Pilih paket yang ingin kamu kerjakan.</strong>';
+      }
+
+      const ticketCountEl = document.getElementById('user-ticket-count');
+      const ticketsContainer = document.getElementById('user-tickets-container');
+      if (ticketCountEl) ticketCountEl.textContent = `${myTickets.length} Tiket`;
+
+      if (ticketsContainer) {
         ticketsContainer.innerHTML = myTickets
           .map(
             (t) => `
@@ -590,11 +738,29 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           )
           .join('');
       }
+
+      const toggleBtn = document.getElementById('btn-toggle-tickets');
+      const toggleLabel = document.getElementById('btn-toggle-tickets-label');
+      const revealedSection = document.getElementById('revealed-tickets-section');
+
+      toggleBtn?.addEventListener('click', () => {
+        const isHidden = revealedSection?.classList.contains('hidden');
+        if (isHidden) {
+          revealedSection?.classList.remove('hidden');
+          if (toggleLabel) toggleLabel.textContent = 'Sembunyikan Tiket';
+          revealedSection?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          revealedSection?.classList.add('hidden');
+          if (toggleLabel) toggleLabel.textContent = 'Lihat Tiket';
+        }
+      });
     }
 
     document.getElementById('user-logout-btn')?.addEventListener('click', handleLogout);
   } else {
-    // --- MODE ADMIN (temankitauniversityexpo@gmail.com) ---
+    // =========================================================
+    // MODE ADMIN (temankitauniversityexpo@gmail.com)
+    // =========================================================
     const adminView = document.getElementById('admin-dashboard-view');
     adminView?.classList.remove('hidden');
 
@@ -612,13 +778,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       adminAvatarFallback?.classList.add('hidden');
     }
 
-    // Set default tanggal pembelian hari ini
     const purchaseDateInput = document.getElementById('input-purchase-date') as HTMLInputElement | null;
     if (purchaseDateInput && !purchaseDateInput.value) {
       purchaseDateInput.value = new Date().toISOString().split('T')[0];
     }
 
-    // Render Tabel Akun Pernah Login
+    // 1. Render Tabel Akun Google Pernah Login + Tombol Hapus Setiap Baris
     const renderAccountsTable = () => {
       const accountsTbody = document.getElementById('admin-accounts-tbody');
       const countBadge = document.getElementById('logged-accounts-count');
@@ -638,7 +803,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
       if (accountsTbody) {
         if (accountsList.length === 0) {
-          accountsTbody.innerHTML = `<tr><td colspan="4" class="empty-row">Belum ada akun yang tercatat.</td></tr>`;
+          accountsTbody.innerHTML = `<tr><td colspan="5" class="empty-row">Belum ada akun yang tercatat.</td></tr>`;
           return;
         }
 
@@ -646,7 +811,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           .map(
             (acc, idx) => `
           <tr>
-            <td>${idx + 1}</td>
+            <td style="text-align: center;">${idx + 1}</td>
             <td>
               <div class="table-user-cell">
                 ${
@@ -659,14 +824,170 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
             </td>
             <td class="mono-email">${acc.email}</td>
             <td>${formatDateTimeID(acc.lastLogin)}</td>
+            <td style="text-align: center;">
+              <button
+                type="button"
+                class="btn-tbl-del"
+                data-del-account="${acc.email}"
+                title="Hapus akun ${acc.email} dari daftar"
+              >
+                Hapus
+              </button>
+            </td>
           </tr>
         `
           )
           .join('');
+
+        accountsTbody.querySelectorAll('[data-del-account]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetEmail = (btn.getAttribute('data-del-account') || '').trim().toLowerCase();
+            if (!targetEmail) return;
+            delete profilesMap[targetEmail];
+            localStorage.setItem(PROFILES_MAP_KEY, JSON.stringify(profilesMap));
+            renderAccountsTable();
+          });
+        });
       }
     };
 
-    // Render Tabel Tiket
+    // 2. Switcher Mode Input (Copy-Paste Excel vs Satuan)
+    const tabExcel = document.getElementById('tab-input-excel');
+    const tabSingle = document.getElementById('tab-input-single');
+    const excelContainer = document.getElementById('excel-paste-container');
+    const singleForm = document.getElementById('admin-ticket-form');
+    const cancelEditBtn = document.getElementById('btn-cancel-edit');
+
+    const switchInputMode = (mode: 'excel' | 'single') => {
+      if (mode === 'excel') {
+        tabExcel?.classList.add('active');
+        tabSingle?.classList.remove('active');
+        excelContainer?.classList.remove('hidden');
+        singleForm?.classList.add('hidden');
+      } else {
+        tabSingle?.classList.add('active');
+        tabExcel?.classList.remove('active');
+        singleForm?.classList.remove('hidden');
+        excelContainer?.classList.add('hidden');
+      }
+    };
+
+    tabExcel?.addEventListener('click', () => switchInputMode('excel'));
+    tabSingle?.addEventListener('click', () => switchInputMode('single'));
+
+    // Handler Copy-Paste dari Excel
+    const excelTextarea = document.getElementById('excel-paste-textarea') as HTMLTextAreaElement | null;
+    const excelRowCounter = document.getElementById('excel-row-counter');
+    const excelFeedback = document.getElementById('excel-import-feedback');
+
+    const parseExcelLines = (rawText: string) => {
+      return rawText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0)
+        .map((line) => {
+          // Excel menyalin kolom dengan pemisah Tab (\t), dukung juga koma/semicolon jika CSV
+          const cols = line.includes('\t')
+            ? line.split('\t')
+            : line.includes(';')
+              ? line.split(';')
+              : line.split(',');
+          return cols.map((c) => c.trim());
+        })
+        .filter((cols) => {
+          // Lewati baris header jika user ikut menyalin judul kolom Excel
+          const first = (cols[0] || '').toLowerCase();
+          return first !== 'gmail' && first !== 'akun gmail' && first !== 'email';
+        });
+    };
+
+    excelTextarea?.addEventListener('input', () => {
+      const rows = parseExcelLines(excelTextarea.value);
+      if (excelRowCounter) {
+        excelRowCounter.textContent = `${rows.length} baris data terdeteksi`;
+      }
+    });
+
+    document.getElementById('btn-clear-excel')?.addEventListener('click', () => {
+      if (excelTextarea) excelTextarea.value = '';
+      if (excelRowCounter) excelRowCounter.textContent = '0 baris data terdeteksi';
+      excelFeedback?.classList.add('hidden');
+    });
+
+    document.getElementById('btn-import-excel')?.addEventListener('click', () => {
+      if (!excelTextarea || !excelFeedback) return;
+      const parsedRows = parseExcelLines(excelTextarea.value);
+
+      if (parsedRows.length === 0) {
+        excelFeedback.className = 'excel-feedback feedback-err';
+        excelFeedback.textContent = 'Tidak ada baris data yang valid. Silakan paste data dari Excel terlebih dahulu.';
+        excelFeedback.classList.remove('hidden');
+        return;
+      }
+
+      const tickets = loadTickets();
+      let addedCount = 0;
+      let updatedCount = 0;
+
+      parsedRows.forEach((cols, idx) => {
+        const gmail = (cols[0] || '').toLowerCase();
+        if (!gmail || !gmail.includes('@')) return;
+
+        const ownerName = cols[1] || gmail.split('@')[0];
+        const ticketNumber = (
+          cols[2] || `UNIX27-${Math.floor(1000 + Math.random() * 9000)}-${idx + 1}`
+        ).toUpperCase();
+        const ticketType = cols[3] || 'Reguler Pass';
+        const purchaseDate = normalizeExcelDate(cols[4] || '');
+        const promo = cols[5] || 'Tidak Ada';
+        const rawStatus = (cols[6] || '').toLowerCase();
+        const status: 'Belum Ditukar' | 'Sudah Ditukar' =
+          rawStatus.includes('sudah') || rawStatus === 'redeemed'
+            ? 'Sudah Ditukar'
+            : 'Belum Ditukar';
+
+        const existingIdx = tickets.findIndex(
+          (t) => t.ticketNumber.toUpperCase() === ticketNumber
+        );
+
+        if (existingIdx !== -1) {
+          tickets[existingIdx] = {
+            ...tickets[existingIdx],
+            gmail,
+            ownerName,
+            ticketNumber,
+            ticketType,
+            purchaseDate,
+            promo,
+            status,
+          };
+          updatedCount++;
+        } else {
+          tickets.unshift({
+            id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${idx}`,
+            gmail,
+            ownerName,
+            ticketNumber,
+            ticketType,
+            purchaseDate,
+            promo,
+            status,
+          });
+          addedCount++;
+        }
+      });
+
+      saveTickets(tickets);
+      renderTicketsTable();
+
+      excelTextarea.value = '';
+      if (excelRowCounter) excelRowCounter.textContent = '0 baris data terdeteksi';
+      excelFeedback.className = 'excel-feedback feedback-ok';
+      excelFeedback.textContent = `Berhasil mengimpor data Excel: ${addedCount} tiket baru ditambahkan, ${updatedCount} tiket diperbarui.`;
+      excelFeedback.classList.remove('hidden');
+    });
+
+    // 3. Render Tabel Tiket Peserta
     const searchInput = document.getElementById('admin-search-ticket') as HTMLInputElement | null;
 
     const renderTicketsTable = () => {
@@ -701,9 +1022,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           <td><strong>${t.ownerName}</strong></td>
           <td><span class="code-badge">${t.ticketNumber}</span></td>
           <td>${t.ticketType}</td>
-          <td>${formatShortDateID(t.purchaseDate)}</td>
+          <td style="white-space: nowrap;">${formatShortDateID(t.purchaseDate)}</td>
           <td>${t.promo || '-'}</td>
-          <td>
+          <td style="text-align: center;">
             <img
               src="${getTicketQrUrl(t.ticketNumber)}"
               alt="QR ${t.ticketNumber}"
@@ -718,7 +1039,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
               ${t.status}
             </span>
           </td>
-          <td>
+          <td style="text-align: center;">
             <div class="action-btn-group">
               <button type="button" class="btn-tbl-edit" data-edit-num="${t.ticketNumber}">
                 Edit
@@ -733,12 +1054,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         )
         .join('');
 
-      // Event listener tombol Edit & Hapus per baris
       ticketsTbody.querySelectorAll('[data-edit-num]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const num = btn.getAttribute('data-edit-num') || '';
           const target = loadTickets().find((item) => item.ticketNumber === num);
           if (!target) return;
+
+          switchInputMode('single');
 
           (document.getElementById('edit-ticket-original-number') as HTMLInputElement).value =
             target.ticketNumber;
@@ -746,7 +1068,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
           (document.getElementById('input-owner-name') as HTMLInputElement).value = target.ownerName;
           (document.getElementById('input-ticket-number') as HTMLInputElement).value =
             target.ticketNumber;
-          (document.getElementById('input-ticket-type') as HTMLSelectElement).value =
+          (document.getElementById('input-ticket-type') as HTMLInputElement).value =
             target.ticketType;
           (document.getElementById('input-purchase-date') as HTMLInputElement).value =
             target.purchaseDate;
@@ -756,10 +1078,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
           const heading = document.getElementById('ticket-form-heading');
           const submitBtn = document.getElementById('btn-submit-ticket');
-          const cancelBtn = document.getElementById('btn-cancel-edit');
           if (heading) heading.textContent = `Edit Tiket (${target.ticketNumber})`;
           if (submitBtn) submitBtn.textContent = 'Simpan Perubahan';
-          cancelBtn?.classList.remove('hidden');
+          cancelEditBtn?.classList.remove('hidden');
 
           document.getElementById('ticket-form-section')?.scrollIntoView({ behavior: 'smooth' });
         });
@@ -775,7 +1096,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       });
     };
 
-    // Reset Form Tambah/Edit Tiket
     const resetTicketForm = () => {
       const form = document.getElementById('admin-ticket-form') as HTMLFormElement | null;
       form?.reset();
@@ -785,15 +1105,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       }
       const heading = document.getElementById('ticket-form-heading');
       const submitBtn = document.getElementById('btn-submit-ticket');
-      const cancelBtn = document.getElementById('btn-cancel-edit');
-      if (heading) heading.textContent = 'Tambah Tiket ke Akun Gmail';
+      if (heading) heading.textContent = 'Input Data Tiket Peserta';
       if (submitBtn) submitBtn.textContent = '+ Simpan ke Tabel Tiket';
-      cancelBtn?.classList.add('hidden');
+      cancelEditBtn?.classList.add('hidden');
     };
 
-    document.getElementById('btn-cancel-edit')?.addEventListener('click', resetTicketForm);
+    cancelEditBtn?.addEventListener('click', resetTicketForm);
 
-    // Auto-isi nama pemilik jika Gmail sudah pernah login
     document.getElementById('input-gmail')?.addEventListener('change', (e) => {
       const val = ((e.target as HTMLInputElement).value || '').trim().toLowerCase();
       const ownerInput = document.getElementById('input-owner-name') as HTMLInputElement | null;
@@ -802,14 +1120,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       }
     });
 
-    // Generate nomor tiket acak
     document.getElementById('btn-generate-number')?.addEventListener('click', () => {
       const rand = Math.floor(1000 + Math.random() * 9000);
       const numInput = document.getElementById('input-ticket-number') as HTMLInputElement | null;
       if (numInput) numInput.value = `UNIX27-${rand}`;
     });
 
-    // Submit Form Tambah / Edit Tiket
     document.getElementById('admin-ticket-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -825,7 +1141,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       const ticketNumber = (document.getElementById('input-ticket-number') as HTMLInputElement).value
         .trim()
         .toUpperCase();
-      const ticketType = (document.getElementById('input-ticket-type') as HTMLSelectElement).value;
+      const ticketType = (document.getElementById('input-ticket-type') as HTMLInputElement).value.trim();
       const purchaseDate = (document.getElementById('input-purchase-date') as HTMLInputElement)
         .value;
       const promo =
@@ -866,20 +1182,16 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
     searchInput?.addEventListener('input', renderTicketsTable);
 
-    // =========================================================
-    // SCAN QR TICKET MODAL (KAMERA & KETIK NOMOR TIKET)
-    // =========================================================
-    const scannerModal = document.getElementById('qr-scanner-modal');
-    const tabManual = document.getElementById('tab-mode-manual');
-    const tabCamera = document.getElementById('tab-mode-camera');
-    const panelManual = document.getElementById('panel-mode-manual');
-    const panelCamera = document.getElementById('panel-mode-camera');
+    // 4. INLINE SCAN QR TICKET (KAMERA BESAR PERSEGI DI ATAS AKUN GOOGLE PERNAH LOGIN)
+    const inlineScannerPanel = document.getElementById('inline-qr-scanner-panel');
     const scanResultBox = document.getElementById('scan-result-box');
     const videoEl = document.getElementById('qr-video-preview') as HTMLVideoElement | null;
     const cameraStatusText = document.getElementById('camera-status-text');
+    const facingLabel = document.getElementById('camera-facing-label');
 
     let mediaStream: MediaStream | null = null;
     let scanIntervalId: number | null = null;
+    let currentFacingMode: 'environment' | 'user' = 'environment';
 
     const stopCameraScanner = () => {
       if (scanIntervalId) {
@@ -921,7 +1233,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
         return;
       }
 
-      // Ubah status di Tabel Tiket menjadi "Sudah Ditukar"
       tickets[idx].status = 'Sudah Ditukar';
       saveTickets(tickets);
       renderTicketsTable();
@@ -940,13 +1251,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
       stopCameraScanner();
       if (!videoEl) return;
 
+      if (facingLabel) {
+        facingLabel.textContent =
+          currentFacingMode === 'environment' ? 'Kamera Belakang' : 'Kamera Depan';
+      }
+
       try {
         mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
+          video: { facingMode: currentFacingMode },
         });
         videoEl.srcObject = mediaStream;
         if (cameraStatusText) {
-          cameraStatusText.textContent = 'Kamera aktif. Arahkan QR Code tiket ke kotak pemindai...';
+          cameraStatusText.textContent =
+            'Kamera aktif. Posisikan QR Code tiket di dalam kotak persegi...';
         }
 
         if ('BarcodeDetector' in window) {
@@ -959,50 +1276,37 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
                 redeemTicketByNumber(barcodes[0].rawValue);
               }
             } catch {
-              // Abaikan frame gagal deteksi
+              // Abaikan frame gagal
             }
           }, 500);
         } else if (cameraStatusText) {
           cameraStatusText.textContent =
-            'Browser ini belum mendukung deteksi QR otomatis via kamera. Silakan gunakan tab "Ketik Nomor Tiket".';
+            'Pratinjau kamera aktif. Jika browser tidak memindai otomatis, ketik kode tiket di kolom bawah.';
         }
       } catch {
         if (cameraStatusText) {
           cameraStatusText.textContent =
-            'Izin kamera ditolak atau kamera tidak tersedia. Gunakan tab "Ketik Nomor Tiket".';
+            'Kamera tidak dapat diakses / izin ditolak. Silakan ketik kode tiket di kolom bawah.';
         }
       }
     };
 
-    const switchScannerMode = (mode: 'manual' | 'camera') => {
-      scanResultBox?.classList.add('hidden');
-      if (mode === 'manual') {
-        tabManual?.classList.add('active');
-        tabCamera?.classList.remove('active');
-        panelManual?.classList.remove('hidden');
-        panelCamera?.classList.add('hidden');
-        stopCameraScanner();
-      } else {
-        tabCamera?.classList.add('active');
-        tabManual?.classList.remove('active');
-        panelCamera?.classList.remove('hidden');
-        panelManual?.classList.add('hidden');
-        startCameraScanner();
-      }
-    };
-
     document.getElementById('btn-open-scanner')?.addEventListener('click', () => {
-      scannerModal?.classList.remove('hidden');
-      switchScannerMode('manual');
+      inlineScannerPanel?.classList.remove('hidden');
+      scanResultBox?.classList.add('hidden');
+      inlineScannerPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      startCameraScanner();
     });
 
     document.getElementById('btn-close-scanner')?.addEventListener('click', () => {
       stopCameraScanner();
-      scannerModal?.classList.add('hidden');
+      inlineScannerPanel?.classList.add('hidden');
     });
 
-    tabManual?.addEventListener('click', () => switchScannerMode('manual'));
-    tabCamera?.addEventListener('click', () => switchScannerMode('camera'));
+    document.getElementById('btn-flip-camera')?.addEventListener('click', () => {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      startCameraScanner();
+    });
 
     document.getElementById('manual-verify-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1014,35 +1318,38 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
     document.getElementById('admin-logout-btn')?.addEventListener('click', handleLogout);
 
-    // Inisialisasi awal tabel admin
     renderAccountsTable();
     renderTicketsTable();
   }
 </script>
 
 <style>
-  .dasbor-body {
-    margin: 0;
-    padding: 0;
-    background-color: #f1f5f9;
-    color: #0f172a;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  body.dasbor-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #f8fafc !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
 
-  .dasbor-main {
+  main.dasbor-main {
     flex: 1;
-    padding-top: 6.5rem;
-    padding-bottom: 4rem;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 6.75rem 0 4.5rem 0 !important;
+    box-sizing: border-box;
   }
 
   .dasbor-container {
     width: 100%;
     max-width: 1360px;
     margin: 0 auto;
-    padding: 0 clamp(1rem, 3vw, 2.5rem);
+    padding: 0 clamp(1.25rem, 3.5vw, 2.5rem);
     box-sizing: border-box;
   }
 
@@ -1050,222 +1357,208 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     display: none !important;
   }
 
-  /* Grid Layout Utama (Kiri Konten, Kanan Profil) */
-  .dashboard-grid {
+  /* =========================================================
+     USER DASHBOARD
+     ========================================================= */
+  .user-dash-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 310px;
-    gap: 1.75rem;
+    grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.9fr);
+    gap: 2rem;
     align-items: start;
+    width: 100%;
   }
 
-  .dashboard-left {
+  .user-dash-left {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    min-width: 0;
   }
 
-  /* Banner Sambutan */
-  .welcome-banner-card {
-    background: linear-gradient(135deg, #12055f 0%, #1e1b84 100%);
-    color: #ffffff;
-    border-radius: 22px;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    box-shadow: 0 18px 36px -12px rgba(18, 5, 95, 0.35);
-  }
-
-  .banner-badge {
-    display: inline-block;
-    background: rgba(250, 204, 21, 0.18);
-    border: 1px solid #facc15;
-    color: #facc15;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    margin-bottom: 0.75rem;
-  }
-
-  .badge-gold {
-    background: #facc15;
-    color: #12055f;
-  }
-
-  .banner-greeting {
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    font-weight: 900;
-    margin: 0 0 0.65rem 0;
-    line-height: 1.2;
-  }
-
-  .banner-login-history {
+  .user-top-header {
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.25rem;
+  }
+
+  .space-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.25rem;
+  }
+
+  .user-hello-title {
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-weight: 900;
+    color: #12055f;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .user-date-badge {
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.88rem;
-    color: #cbd5e1;
-    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
 
-  .banner-login-history strong {
-    color: #ffffff;
-  }
-
-  .clock-svg {
-    width: 16px;
-    height: 16px;
-    color: #facc15;
+  .cal-icon {
+    width: 15px;
+    height: 15px;
+    color: #12055f;
     flex-shrink: 0;
   }
 
-  /* Sidebar Kanan Profil Akun Google */
-  .profile-sidebar-card {
+  .hero-unix-box {
+    width: 100%;
+    background: linear-gradient(135deg, #12055f 0%, #1e1080 60%, #26169c 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 42px -14px rgba(18, 5, 95, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+  }
+
+  .hero-unix-inner {
+    padding: clamp(2rem, 3.5vw, 2.75rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-unix-eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-unix-heading {
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .hero-unix-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.85rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-unix-yellow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.65rem;
+    background: #f59e0b;
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.5);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-unix-yellow:hover {
+    background: #d97706;
+    transform: translateY(-1px);
+  }
+
+  .btn-unix-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1.55rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    font-size: 0.94rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .btn-unix-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .btn-ticket-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-unix-footer {
+    background: rgba(9, 2, 54, 0.48);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem clamp(2rem, 3.5vw, 2.75rem);
+    font-size: 0.88rem;
+    color: #e2e8f0;
+  }
+
+  .hero-unix-footer strong {
+    color: #facc15;
+  }
+
+  .revealed-tickets-wrapper {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 22px;
-    padding: 1.85rem 1.4rem;
-    text-align: center;
-    box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
-    position: sticky;
-    top: 6.2rem;
+    padding: 1.65rem;
+    box-shadow: 0 12px 30px -10px rgba(18, 5, 95, 0.1);
   }
 
-  .avatar-ring {
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 1rem auto;
-    padding: 4px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #12055f, #0284c7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .ring-gold {
-    background: linear-gradient(135deg, #f59e0b, #facc15);
-  }
-
-  .profile-avatar-img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #ffffff;
-  }
-
-  .profile-avatar-fallback {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: #12055f;
-    color: #ffffff;
-    font-size: 2.1rem;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .sidebar-account-name {
-    font-size: 1.12rem;
-    font-weight: 850;
-    color: #0f172a;
-    margin: 0 0 0.25rem 0;
-    line-height: 1.3;
-  }
-
-  .sidebar-account-email {
-    font-size: 0.8rem;
-    color: #64748b;
-    margin: 0 0 0.75rem 0;
-    word-break: break-all;
-  }
-
-  .role-chip {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 800;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-  }
-
-  .role-user {
-    background: #e0f2fe;
-    color: #0369a1;
-  }
-
-  .role-admin {
-    background: #fef3c7;
-    color: #b45309;
-  }
-
-  .sidebar-divider {
-    height: 1px;
-    background: #e2e8f0;
-    margin: 1.25rem 0;
-  }
-
-  .sidebar-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .btn-sidebar-primary {
-    display: block;
-    padding: 0.7rem 1rem;
-    background: #12055f;
-    color: #ffffff;
-    border-radius: 12px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.2s ease;
-  }
-
-  .btn-sidebar-primary:hover {
-    background: #1e1b84;
-  }
-
-  .btn-sidebar-logout {
-    width: 100%;
-    padding: 0.68rem 1rem;
-    background: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
-    border-radius: 12px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-sidebar-logout:hover {
-    background: #fee2e2;
-  }
-
-  /* Box Tiket User */
-  .section-title-row {
+  .revealed-tickets-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
   }
 
-  .section-heading {
-    font-size: 1.25rem;
+  .revealed-title {
+    font-size: 1.18rem;
     font-weight: 850;
     color: #12055f;
+    margin: 0 0 0.2rem 0;
+  }
+
+  .revealed-subtitle {
+    font-size: 0.84rem;
+    color: #64748b;
     margin: 0;
   }
 
-  .ticket-count-pill {
+  .revealed-count-pill {
     background: #12055f;
-    color: #ffffff;
+    color: #facc15;
     font-size: 0.78rem;
-    font-weight: 700;
-    padding: 0.25rem 0.75rem;
+    font-weight: 850;
+    padding: 0.3rem 0.85rem;
     border-radius: 999px;
   }
 
@@ -1276,18 +1569,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   :global(.ticket-pass-card) {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 18px;
     display: flex;
     align-items: stretch;
     overflow: hidden;
-    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
   }
 
   :global(.ticket-pass-left) {
     flex: 1;
     padding: 1.4rem 1.6rem;
+    background: #ffffff;
   }
 
   :global(.ticket-top-meta) {
@@ -1295,7 +1589,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.05rem;
     flex-wrap: wrap;
   }
 
@@ -1305,14 +1599,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     letter-spacing: 0.06em;
     color: #12055f;
     background: #eef2ff;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 6px;
   }
 
   :global(.redeem-pill) {
     font-size: 0.75rem;
     font-weight: 800;
-    padding: 0.25rem 0.7rem;
+    padding: 0.26rem 0.75rem;
     border-radius: 999px;
   }
 
@@ -1343,8 +1637,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   :global(.field-label) {
-    font-size: 0.73rem;
-    font-weight: 600;
+    font-size: 0.72rem;
+    font-weight: 700;
     color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -1358,7 +1652,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
   :global(.code-mono) {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: #0284c7;
+    color: #12055f;
   }
 
   :global(.highlight-navy) {
@@ -1368,11 +1662,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   :global(.promo-tag) {
     display: inline-block;
     width: fit-content;
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    padding: 0.2rem 0.6rem;
+    background: #fefce8;
+    border: 1px dashed #eab308;
+    color: #854d0e;
+    padding: 0.2rem 0.65rem;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
   }
 
   :global(.ticket-pass-perforation) {
@@ -1382,7 +1677,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   :global(.ticket-pass-right) {
-    width: 195px;
+    width: 190px;
     background: #f8fafc;
     padding: 1.25rem;
     display: flex;
@@ -1397,14 +1692,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     font-size: 0.68rem;
     font-weight: 850;
     letter-spacing: 0.08em;
-    color: #64748b;
+    color: #475569;
   }
 
   :global(.qr-box-frame) {
     background: #ffffff;
     padding: 0.45rem;
     border-radius: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e1;
   }
 
   :global(.qr-box-frame img) {
@@ -1417,56 +1712,328 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #1e293b;
-  }
-
-  :global(.empty-ticket-card) {
-    background: #ffffff;
-    border: 1.5px dashed #cbd5e1;
-    border-radius: 20px;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-  }
-
-  :global(.empty-ticket-icon) {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  :global(.empty-ticket-card h3) {
-    margin: 0 0 0.4rem 0;
     color: #12055f;
-    font-size: 1.15rem;
   }
 
-  :global(.empty-ticket-card p) {
-    margin: 0 auto 1.2rem auto;
-    max-width: 480px;
-    font-size: 0.9rem;
-    color: #64748b;
-    line-height: 1.55;
+  .user-dash-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
   }
 
-  :global(.btn-empty-store) {
-    display: inline-block;
-    padding: 0.65rem 1.35rem;
-    background: #f59e0b;
+  .activity-header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .history-svg {
+    width: 20px;
+    height: 20px;
+    color: #12055f;
+  }
+
+  .activity-heading {
+    font-size: 1.18rem;
+    font-weight: 850;
+    color: #12055f;
+    margin: 0;
+  }
+
+  .activity-panel-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
+  }
+
+  .activity-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .user-circle-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #12055f;
     color: #ffffff;
-    font-weight: 800;
-    font-size: 0.88rem;
-    border-radius: 10px;
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid #facc15;
+  }
+
+  .user-circle-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .user-circle-initial {
+    font-size: 1.45rem;
+    font-weight: 850;
+  }
+
+  .user-profile-meta {
+    min-width: 0;
+  }
+
+  .user-profile-name {
+    font-size: 1.12rem;
+    font-weight: 850;
+    color: #0f172a;
+    margin: 0 0 0.2rem 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-profile-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stats-two-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .stat-mini-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .stat-label-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.3;
+  }
+
+  .stat-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .icon-green {
+    color: #16a34a;
+  }
+
+  .icon-navy {
+    color: #12055f;
+  }
+
+  .stat-number {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #12055f;
+    line-height: 1.1;
+  }
+
+  .stat-caption {
+    font-size: 0.74rem;
+    color: #64748b;
+  }
+
+  .btn-user-logout {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 750;
+    cursor: pointer;
   }
 
   /* =========================================================
-     PANEL ADMIN & TABEL
+     ADMIN DASHBOARD
      ========================================================= */
+  .admin-dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 295px;
+    gap: 1.65rem;
+    align-items: start;
+    color: #0f172a;
+  }
+
+  .dashboard-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    min-width: 0;
+  }
+
+  .welcome-banner-card {
+    background: linear-gradient(135deg, #12055f 0%, #1e1b84 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: clamp(1.5rem, 3vw, 2.15rem);
+    box-shadow: 0 18px 36px -12px rgba(18, 5, 95, 0.35);
+  }
+
+  .banner-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #12055f;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .banner-greeting {
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 900;
+    margin: 0 0 0.6rem 0;
+    line-height: 1.2;
+  }
+
+  .banner-login-history {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .banner-login-history strong {
+    color: #ffffff;
+  }
+
+  .clock-svg {
+    width: 16px;
+    height: 16px;
+    color: #facc15;
+    flex-shrink: 0;
+  }
+
+  .profile-sidebar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 1.75rem 1.35rem;
+    text-align: center;
+    box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+    position: sticky;
+    top: 6.2rem;
+  }
+
+  .avatar-ring {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 0.9rem auto;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #facc15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+  }
+
+  .profile-avatar-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #12055f;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-account-name {
+    font-size: 1.08rem;
+    font-weight: 850;
+    color: #0f172a;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.3;
+  }
+
+  .sidebar-account-email {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0 0 0.75rem 0;
+    word-break: break-all;
+  }
+
+  .role-chip {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .role-admin {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  .sidebar-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 1.15rem 0;
+  }
+
+  .btn-sidebar-logout {
+    width: 100%;
+    padding: 0.68rem 1rem;
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   .admin-panel-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 20px;
-    padding: 1.5rem;
-    box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    padding: 1.4rem;
+    color: #0f172a;
+    box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.06);
   }
 
   .panel-header-flex {
@@ -1474,19 +2041,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
     flex-wrap: wrap;
   }
 
   .panel-title {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
     font-weight: 850;
     color: #12055f;
     margin: 0 0 0.2rem 0;
   }
 
   .panel-subtitle {
-    font-size: 0.83rem;
+    font-size: 0.82rem;
     color: #64748b;
     margin: 0;
   }
@@ -1494,94 +2061,286 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   .count-badge {
     background: #eef2ff;
     color: #12055f;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 800;
-    padding: 0.3rem 0.75rem;
+    padding: 0.28rem 0.75rem;
     border-radius: 999px;
   }
 
+  /* =========================================================
+     INLINE SQUARE QR SCANNER (DI ATAS AKUN GOOGLE PERNAH LOGIN)
+     ========================================================= */
+  .scanner-inline-card {
+    border: 2px solid #f59e0b;
+    background: #fffbeb;
+  }
+
+  .btn-close-inline {
+    padding: 0.42rem 0.85rem;
+    background: #ffffff;
+    color: #b45309;
+    border: 1.5px solid #fcd34d;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .square-scanner-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  /* Kamera Besar Persegi (1:1) */
+  .square-camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+    background: #0f172a;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid #12055f;
+    box-shadow: 0 14px 32px -10px rgba(18, 5, 95, 0.35);
+  }
+
+  .qr-square-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .square-scan-reticle {
+    position: absolute;
+    inset: 16%;
+    border: 3px dashed #facc15;
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
+    pointer-events: none;
+  }
+
+  .camera-facing-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(18, 5, 95, 0.85);
+    color: #facc15;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  .camera-status-caption {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0;
+    text-align: center;
+  }
+
+  /* Bar Kontrol di Bawah Kamera: Ketik Kode Tiket + Balik Kamera */
+  .scanner-controls-bar {
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    align-items: stretch;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .manual-code-form {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .manual-code-form input {
+    flex: 1;
+    padding: 0.68rem 0.9rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-transform: uppercase;
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .btn-verify-code {
+    padding: 0.68rem 1.05rem;
+    background: #12055f;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-flip-cam {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1rem;
+    background: #ffffff;
+    color: #12055f;
+    border: 1.5px solid #12055f;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-flip-cam:hover {
+    background: #eef2ff;
+  }
+
+  .flip-svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .scan-result-box {
+    width: 100%;
+    max-width: 580px;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    box-sizing: border-box;
+  }
+
+  .scan-result-box p {
+    margin: 0.25rem 0 0 0;
+  }
+
+  .result-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .result-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  .result-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  /* =========================================================
+     TABEL RAPI DENGAN GARIS PENUH & FONT KECIL AGAR MUAT
+     ========================================================= */
   .table-responsive {
     width: 100%;
     overflow-x: auto;
   }
 
-  .data-table {
+  .bordered-compact-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.84rem;
+    font-size: 0.75rem;
+    border: 1px solid #cbd5e1;
   }
 
-  .data-table th {
-    background: #f8fafc;
-    color: #475569;
-    font-weight: 800;
+  .bordered-compact-table th {
+    background: #12055f;
+    color: #ffffff;
+    font-weight: 750;
     text-align: left;
-    padding: 0.75rem 0.85rem;
-    border-bottom: 1.5px solid #e2e8f0;
+    padding: 0.52rem 0.6rem;
+    border: 1px solid #1e1080;
     white-space: nowrap;
+    font-size: 0.74rem;
   }
 
-  .data-table td {
-    padding: 0.75rem 0.85rem;
-    border-bottom: 1px solid #f1f5f9;
+  .bordered-compact-table td {
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #cbd5e1;
     color: #1e293b;
     vertical-align: middle;
+    line-height: 1.3;
+  }
+
+  .bordered-compact-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  .bordered-compact-table tbody tr:hover {
+    background: #eef2ff;
   }
 
   :global(.table-user-cell) {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.45rem;
   }
 
   :global(.mini-avatar) {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
   }
 
   :global(.mini-avatar-fallback) {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: #12055f;
     color: #ffffff;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   :global(.mono-email) {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     color: #334155;
   }
 
   :global(.code-badge) {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 800;
-    background: #f1f5f9;
+    font-size: 0.72rem;
+    background: #eef2ff;
     color: #12055f;
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
+    padding: 0.16rem 0.42rem;
+    border-radius: 4px;
+    white-space: nowrap;
   }
 
   :global(.table-qr-thumb) {
-    width: 44px;
-    height: 44px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    display: inline-block;
   }
 
   :global(.status-badge) {
     display: inline-block;
-    font-size: 0.74rem;
+    font-size: 0.69rem;
     font-weight: 800;
-    padding: 0.25rem 0.65rem;
+    padding: 0.18rem 0.52rem;
     border-radius: 999px;
     white-space: nowrap;
   }
@@ -1597,39 +2356,162 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   :global(.action-btn-group) {
-    display: flex;
-    gap: 0.4rem;
+    display: inline-flex;
+    gap: 0.3rem;
+    justify-content: center;
   }
 
   :global(.btn-tbl-edit) {
-    padding: 0.32rem 0.65rem;
+    padding: 0.24rem 0.52rem;
     background: #e0f2fe;
     color: #0369a1;
-    border: none;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    font-weight: 700;
+    border: 1px solid #bae6fd;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 750;
     cursor: pointer;
   }
 
   :global(.btn-tbl-del) {
-    padding: 0.32rem 0.65rem;
+    padding: 0.24rem 0.52rem;
     background: #fee2e2;
     color: #b91c1c;
-    border: none;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    font-weight: 700;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 750;
     cursor: pointer;
+  }
+
+  :global(.btn-tbl-del:hover) {
+    background: #fecaca;
   }
 
   :global(.empty-row) {
     text-align: center;
     color: #64748b !important;
-    padding: 1.5rem !important;
+    padding: 1.25rem !important;
   }
 
-  /* Form Admin Tiket */
+  /* =========================================================
+     COPY-PASTE EXCEL & FORM TIKET
+     ========================================================= */
+  .input-mode-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .mode-pill {
+    padding: 0.42rem 0.85rem;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .mode-pill.active {
+    background: #12055f;
+    color: #facc15;
+    border-color: #12055f;
+  }
+
+  .excel-paste-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .excel-guide-banner {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.78rem;
+    color: #334155;
+  }
+
+  .excel-cols-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+
+  .excel-cols-preview span {
+    background: #eef2ff;
+    color: #12055f;
+    border: 1px solid #c7d2fe;
+    padding: 0.18rem 0.5rem;
+    border-radius: 5px;
+    font-size: 0.71rem;
+    font-weight: 700;
+  }
+
+  .excel-textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+
+  .excel-textarea:focus {
+    outline: none;
+    border-color: #12055f;
+    border-style: solid;
+  }
+
+  .excel-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .excel-detected-info {
+    font-size: 0.8rem;
+    font-weight: 750;
+    color: #12055f;
+  }
+
+  .excel-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .excel-feedback {
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .feedback-err {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
   .ticket-admin-form {
     display: flex;
     flex-direction: column;
@@ -1656,19 +2538,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
   .form-group input,
   .form-group select {
-    padding: 0.62rem 0.85rem;
+    padding: 0.6rem 0.82rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-family: inherit;
     color: #0f172a;
     background: #ffffff;
-  }
-
-  .form-group input:focus,
-  .form-group select:focus {
-    outline: none;
-    border-color: #12055f;
   }
 
   .input-with-btn {
@@ -1686,7 +2562,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     color: #12055f;
     border: 1.5px solid #c7d2fe;
     border-radius: 10px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
     cursor: pointer;
   }
@@ -1707,22 +2583,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   .btn-submit-ticket {
-    padding: 0.72rem 1.4rem;
+    padding: 0.68rem 1.3rem;
     background: #12055f;
     color: #ffffff;
     border: none;
-    border-radius: 12px;
-    font-size: 0.88rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .btn-submit-ticket:hover {
-    background: #1e1b84;
-  }
-
   .btn-secondary-sm {
-    padding: 0.4rem 0.8rem;
+    padding: 0.42rem 0.8rem;
     background: #f1f5f9;
     color: #475569;
     border: 1px solid #cbd5e1;
@@ -1733,14 +2605,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   }
 
   .search-ticket-input {
-    padding: 0.52rem 0.85rem;
+    padding: 0.5rem 0.85rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 0.84rem;
-    min-width: 230px;
+    font-size: 0.82rem;
+    min-width: 220px;
   }
 
-  /* Admin Tools di Sidebar Kanan */
   .admin-tools-box {
     text-align: left;
   }
@@ -1768,12 +2639,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     justify-content: center;
     gap: 0.6rem;
     cursor: pointer;
-    box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.45);
-    transition: transform 0.15s ease;
-  }
-
-  .btn-admin-tool:hover {
-    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -6px rgba(217, 119, 6, 0.5);
   }
 
   .tool-svg {
@@ -1781,197 +2647,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
     height: 19px;
   }
 
-  /* =========================================================
-     MODAL SCAN QR TICKET
-     ========================================================= */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(4px);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-  }
-
-  .modal-card {
-    width: 100%;
-    max-width: 480px;
-    background: #ffffff;
-    border-radius: 22px;
-    padding: 1.6rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-  }
-
-  .modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.15rem;
-  }
-
-  .modal-title {
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: #12055f;
-    margin: 0 0 0.2rem 0;
-  }
-
-  .modal-desc {
-    font-size: 0.82rem;
-    color: #64748b;
-    margin: 0;
-  }
-
-  .modal-close-btn {
-    background: #f1f5f9;
-    border: none;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 1.35rem;
-    color: #475569;
-    cursor: pointer;
-    line-height: 1;
-  }
-
-  .scanner-mode-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    background: #f1f5f9;
-    padding: 0.35rem;
-    border-radius: 12px;
-    margin-bottom: 1.15rem;
-  }
-
-  .mode-tab {
-    padding: 0.58rem 0.75rem;
-    border: none;
-    background: transparent;
-    border-radius: 9px;
-    font-size: 0.84rem;
-    font-weight: 750;
-    color: #475569;
-    cursor: pointer;
-  }
-
-  .mode-tab.active {
-    background: #ffffff;
-    color: #12055f;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  }
-
-  .manual-verify-box {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .manual-verify-box label {
-    font-size: 0.82rem;
-    font-weight: 750;
-    color: #334155;
-  }
-
-  .manual-input-row {
-    display: flex;
-    gap: 0.55rem;
-  }
-
-  .manual-input-row input {
-    flex: 1;
-    padding: 0.7rem 0.9rem;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 0.92rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    text-transform: uppercase;
-  }
-
-  .btn-verify-now {
-    padding: 0.7rem 1.1rem;
-    background: #12055f;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .camera-viewport-box {
-    position: relative;
-    width: 100%;
-    height: 250px;
-    background: #0f172a;
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .qr-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .scan-frame-guide {
-    position: absolute;
-    inset: 32px;
-    border: 2.5px dashed #facc15;
-    border-radius: 14px;
-    pointer-events: none;
-  }
-
-  .camera-hint {
-    font-size: 0.8rem;
-    color: #64748b;
-    text-align: center;
-    margin: 0.65rem 0 0 0;
-  }
-
-  .scan-result-box {
-    margin-top: 1rem;
-    padding: 0.85rem 1rem;
-    border-radius: 12px;
-    font-size: 0.84rem;
-    line-height: 1.45;
-  }
-
-  .scan-result-box p {
-    margin: 0.25rem 0 0 0;
-  }
-
-  .result-success {
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #86efac;
-  }
-
-  .result-warning {
-    background: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fde68a;
-  }
-
-  .result-error {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
-  }
-
-  /* Responsif */
   @media (max-width: 960px) {
-    .dashboard-grid {
+    .user-dash-grid,
+    .admin-dash-grid {
       grid-template-columns: 1fr;
-    }
-
-    .dashboard-right {
-      order: -1;
     }
 
     .profile-sidebar-card {

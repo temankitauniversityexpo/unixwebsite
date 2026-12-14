@@ -3,8 +3,7 @@ import BaseHead from '../components/BaseHead.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const googleClientId =
-  import.meta.env.PUBLIC_GOOGLE_CLIENT_ID ||
-  'GANTI_DENGAN_GOOGLE_CLIENT_ID_KAMU.apps.googleusercontent.com';
+  import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
 ---
 
 <!doctype html>
@@ -29,58 +28,11 @@ const googleClientId =
           </p>
         </div>
 
-        <!-- Area Tombol Login Google -->
         <div class="google-auth-section">
-          <div
-            id="g_id_onload"
-            data-client_id={googleClientId}
-            data-context="signin"
-            data-ux_mode="popup"
-            data-callback="handleGoogleCredentialResponse"
-            data-auto_prompt="false"
-          ></div>
+          <!-- Wadah Tombol Resmi Google -->
+          <div class="google-btn-wrapper" id="google-btn-container"></div>
 
-          <div class="google-btn-wrapper" id="google-btn-container">
-            <div
-              class="g_id_signin"
-              data-type="standard"
-              data-shape="pill"
-              data-theme="outline"
-              data-text="signin_with"
-              data-size="large"
-              data-logo_alignment="left"
-              data-width="340"
-            ></div>
-          </div>
-
-          <!-- Tombol Fallback jika SDK Google belum dikonfigurasi / offline -->
-          <button
-            type="button"
-            class="btn-google-fallback hidden"
-            id="btn-google-fallback"
-          >
-            <svg viewBox="0 0 24 24" class="google-svg-icon" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.445c-.28 1.49-1.125 2.755-2.395 3.605v2.995h3.875c2.265-2.085 3.565-5.16 3.565-8.815Z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-2.995c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.09C3.255 21.31 7.31 24 12 24Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.285 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.61H1.28C.465 8.235 0 10.065 0 12s.465 3.765 1.28 5.39l4.005-3.09Z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.755c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.09c.945-2.835 3.59-4.945 6.715-4.945Z"
-              />
-            </svg>
-            <span>Lanjutkan dengan Akun Google</span>
-          </button>
-
-          <!-- Status Loading / Error -->
+          <!-- Status Proses / Error -->
           <div class="auth-status-box hidden" id="auth-status-box"></div>
         </div>
 
@@ -101,166 +53,150 @@ const googleClientId =
   </body>
 </html>
 
-<script define:vars={{ googleClientId }}>
-  window.__UNIX_GOOGLE_CLIENT_ID__ = googleClientId;
-</script>
+<script is:inline define:vars={{ googleClientId }}>
+  (function () {
+    const PROFILES_MAP_KEY = 'unix_user_profiles_v1';
+    const ACTIVE_SESSION_KEY = 'unix_active_session_v1';
 
-<script>
-  interface UserAccountProfile {
-    email: string;
-    name: string;
-    picture: string;
-    role: string;
-    googleSub?: string;
-    phone?: string;
-    school?: string;
-    lastLogin: string;
-    createdAt: string;
-  }
-
-  const PROFILES_MAP_KEY = 'unix_user_profiles_v1';
-  const ACTIVE_SESSION_KEY = 'unix_active_session_v1';
-
-  // Pemetaan email admin resmi (opsional jika panitia masuk menggunakan email tertentu)
-  const ADMIN_EMAIL_ROLES: Record<string, { role: string; displayName: string }> = {
-  'temankitauniversityexpo@gmail.com': {
-    role: 'admin_TKUNIX27',
-    displayName: 'Admin TemanKita University Expo',
-  },
-};
-
-  const statusBox = document.getElementById('auth-status-box');
-  const fallbackBtn = document.getElementById('btn-google-fallback');
-
-  const showStatus = (message: string, type: 'loading' | 'error' | 'success') => {
-    if (!statusBox) return;
-    statusBox.className = `auth-status-box status-${type}`;
-    statusBox.textContent = message;
-    statusBox.classList.remove('hidden');
-  };
-
-  // Decode payload JWT dari Google Identity Services dengan aman (UTF-8)
-  const decodeJwtPayload = (token: string) => {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-    return JSON.parse(jsonPayload);
-  };
-
-  // Simpan sesi unik per akun Google agar dasbor.astro menampilkan data spesifik akun tersebut
-  const finalizeGoogleSession = (googleUser: {
-    email: string;
-    name: string;
-    picture?: string;
-    sub?: string;
-  }) => {
-    const normalizedEmail = googleUser.email.trim().toLowerCase();
-    const adminMeta = ADMIN_EMAIL_ROLES[normalizedEmail];
-    const assignedRole = adminMeta ? adminMeta.role : 'user_member';
-    const resolvedName = adminMeta ? adminMeta.displayName : googleUser.name || normalizedEmail.split('@')[0];
-    const nowIso = new Date().toISOString();
-
-    // Muat database profil per-akun (terisolasi berdasarkan email)
-    let profilesMap: Record<string, UserAccountProfile> = {};
-    try {
-      profilesMap = JSON.parse(localStorage.getItem(PROFILES_MAP_KEY) || '{}');
-    } catch {
-      profilesMap = {};
-    }
-
-    const existingProfile = profilesMap[normalizedEmail];
-    const updatedProfile: UserAccountProfile = {
-      email: normalizedEmail,
-      name: resolvedName,
-      picture: googleUser.picture || existingProfile?.picture || '',
-      role: assignedRole,
-      googleSub: googleUser.sub || existingProfile?.googleSub || '',
-      phone: existingProfile?.phone || '',
-      school: existingProfile?.school || '',
-      lastLogin: nowIso,
-      createdAt: existingProfile?.createdAt || nowIso,
+    const ADMIN_EMAIL_ROLES = {
+      'temankitauniversityexpo@gmail.com': {
+        role: 'admin_TKUNIX27',
+        displayName: 'Admin TemanKita University Expo',
+      },
     };
 
-    profilesMap[normalizedEmail] = updatedProfile;
-    localStorage.setItem(PROFILES_MAP_KEY, JSON.stringify(profilesMap));
+    const statusBox = document.getElementById('auth-status-box');
 
-    // Simpan sesi aktif yang merujuk langsung ke email akun Google ini
-    localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(updatedProfile));
+    function showStatus(message, type) {
+      if (!statusBox) return;
+      statusBox.className = 'auth-status-box status-' + type;
+      statusBox.textContent = message;
+      statusBox.classList.remove('hidden');
+    }
 
-    // Kunci kompatibilitas untuk halaman lain (Header, Store, Dasbor)
-    localStorage.setItem('unix_logged_in_user', assignedRole);
-    localStorage.setItem('unix_user_name', updatedProfile.name);
-    localStorage.setItem('unix_user_email', normalizedEmail);
-    localStorage.setItem('unix_user_avatar', updatedProfile.picture);
-    if (updatedProfile.phone) {
-      localStorage.setItem('unix_user_phone', updatedProfile.phone);
+    function decodeJwtPayload(token) {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map(function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+          })
+          .join('')
+      );
+      return JSON.parse(jsonPayload);
+    }
+
+    function finalizeGoogleSession(googleUser) {
+      const normalizedEmail = googleUser.email.trim().toLowerCase();
+      const adminMeta = ADMIN_EMAIL_ROLES[normalizedEmail];
+      const assignedRole = adminMeta ? adminMeta.role : 'user_member';
+      const resolvedName = adminMeta
+        ? adminMeta.displayName
+        : googleUser.name || normalizedEmail.split('@')[0];
+      const nowIso = new Date().toISOString();
+
+      let profilesMap = {};
+      try {
+        profilesMap = JSON.parse(localStorage.getItem(PROFILES_MAP_KEY) || '{}');
+      } catch (e) {
+        profilesMap = {};
+      }
+
+      const existingProfile = profilesMap[normalizedEmail] || {};
+      const updatedProfile = {
+        email: normalizedEmail,
+        name: resolvedName,
+        picture: googleUser.picture || existingProfile.picture || '',
+        role: assignedRole,
+        googleSub: googleUser.sub || existingProfile.googleSub || '',
+        lastLogin: nowIso,
+        createdAt: existingProfile.createdAt || nowIso,
+      };
+
+      profilesMap[normalizedEmail] = updatedProfile;
+      localStorage.setItem(PROFILES_MAP_KEY, JSON.stringify(profilesMap));
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(updatedProfile));
+
+      localStorage.setItem('unix_logged_in_user', assignedRole);
+      localStorage.setItem('unix_user_name', updatedProfile.name);
+      localStorage.setItem('unix_user_email', normalizedEmail);
+      localStorage.setItem('unix_user_avatar', updatedProfile.picture);
+
+      showStatus('Berhasil masuk sebagai ' + updatedProfile.name + '. Membuka dasbor...', 'success');
+      window.location.assign('/dasbor');
+    }
+
+    // Daftarkan callback secara global & langsung
+    window.handleGoogleCredentialResponse = function (response) {
+      try {
+        if (!response || !response.credential) {
+          showStatus('Token autentikasi Google tidak diterima. Silakan ulangi.', 'error');
+          return;
+        }
+
+        showStatus('Memverifikasi akun Google...', 'loading');
+        const payload = decodeJwtPayload(response.credential);
+
+        if (!payload || !payload.email) {
+          showStatus('Email akun Google tidak ditemukan.', 'error');
+          return;
+        }
+
+        finalizeGoogleSession({
+          email: payload.email,
+          name: payload.name || payload.given_name || 'SobatKita',
+          picture: payload.picture || '',
+          sub: payload.sub || '',
+        });
+      } catch (err) {
+        console.error('Google Sign-In error:', err);
+        showStatus('Terjadi kesalahan saat memproses login Google.', 'error');
+      }
+    };
+
+    function initGoogleButton() {
+      if (!googleClientId) {
+        showStatus('PUBLIC_GOOGLE_CLIENT_ID belum terbaca di file .env.', 'error');
+        return;
+      }
+
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        // Reset sesi internal GIS agar pemilihan akun berikutnya selalu bersih
+        window.google.accounts.id.disableAutoSelect();
+
+        window.google.accounts.id.initialize({
+          client_id: googleClientId,
+          callback: window.handleGoogleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+
+        const container = document.getElementById('google-btn-container');
+        if (container) {
+          container.innerHTML = '';
+          window.google.accounts.id.renderButton(container, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            shape: 'pill',
+            text: 'signin_with',
+            logo_alignment: 'left',
+            width: 340,
+          });
+        }
+      } else {
+        setTimeout(initGoogleButton, 150);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initGoogleButton);
     } else {
-      localStorage.removeItem('unix_user_phone');
+      initGoogleButton();
     }
-
-    showStatus(`Berhasil masuk sebagai ${updatedProfile.name}. Mengarahkan ke dasbor...`, 'success');
-    setTimeout(() => {
-      window.location.href = '/dasbor';
-    }, 650);
-  };
-
-  // Callback resmi yang dipanggil oleh SDK Google Sign-In
-  (window as any).handleGoogleCredentialResponse = (response: { credential?: string }) => {
-    try {
-      if (!response?.credential) {
-        showStatus('Token autentikasi Google tidak diterima. Silakan coba lagi.', 'error');
-        return;
-      }
-
-      showStatus('Memverifikasi akun Google...', 'loading');
-      const payload = decodeJwtPayload(response.credential);
-
-      if (!payload?.email) {
-        showStatus('Email akun Google tidak ditemukan.', 'error');
-        return;
-      }
-
-      finalizeGoogleSession({
-        email: payload.email,
-        name: payload.name || payload.given_name || 'SobatKita',
-        picture: payload.picture || '',
-        sub: payload.sub || '',
-      });
-    } catch (err) {
-      console.error('Google Sign-In error:', err);
-      showStatus('Gagal memproses akun Google. Silakan ulangi.', 'error');
-    }
-  };
-
-  // Cek ketersediaan Client ID Google & tampilkan tombol fallback jika belum diisi
-  window.addEventListener('DOMContentLoaded', () => {
-    const clientId = (window as any).__UNIX_GOOGLE_CLIENT_ID__ || '';
-    const isPlaceholder = !clientId || clientId.includes('GANTI_DENGAN_GOOGLE_CLIENT_ID');
-
-    if (isPlaceholder) {
-      document.getElementById('google-btn-container')?.classList.add('hidden');
-      fallbackBtn?.classList.remove('hidden');
-    }
-  });
-
-  // Fallback jika Client ID belum dipasang di .env (meminta email Google aktif untuk simulasi lokal)
-  fallbackBtn?.addEventListener('click', () => {
-    const clientId = (window as any).__UNIX_GOOGLE_CLIENT_ID__ || '';
-    if (!clientId.includes('GANTI_DENGAN_GOOGLE_CLIENT_ID') && (window as any).google?.accounts?.id) {
-      (window as any).google.accounts.id.prompt();
-      return;
-    }
-
-    showStatus(
-      'Masukkan PUBLIC_GOOGLE_CLIENT_ID pada file .env agar tombol Google Sign-In resmi aktif.',
-      'error'
-    );
-  });
+  })();
 </script>
 
 <style>
@@ -272,7 +208,7 @@ const googleClientId =
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    font-family: inherit;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -344,37 +280,6 @@ const googleClientId =
     display: flex;
     justify-content: center;
     min-height: 44px;
-  }
-
-  .btn-google-fallback {
-    width: 100%;
-    padding: 0.85rem 1.2rem;
-    background: #ffffff;
-    color: #1e293b;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 999px;
-    font-size: 0.94rem;
-    font-weight: 800;
-    font-family: inherit;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    transition: all 0.2s ease;
-  }
-
-  .btn-google-fallback:hover {
-    background: #f8fafc;
-    border-color: #12055f;
-    transform: translateY(-1px);
-  }
-
-  .google-svg-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
   }
 
   .auth-status-box {
