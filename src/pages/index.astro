@@ -19,7 +19,6 @@ import collage2 from '../assets/Doc3.jpg';
 import collage3 from '../assets/Doc2.jpg';
 
 // 10 Foto Dokumentasi Berbeda
-// (Pastikan file Doc1.jpg sampai Doc10.jpg ada di folder src/assets/)
 import doc1 from '../assets/Doc1.jpg';
 import doc2 from '../assets/Doc2.jpg';
 import doc3 from '../assets/Doc3.jpg';
@@ -275,7 +274,7 @@ const docPhotos = [
             </div>
 
             <div class="about-actions">
-              <a href="/daftar" class="btn btn-yellow">Gabung Sekarang</a>
+              <a href="/login" class="btn btn-yellow">Gabung Sekarang</a>
               <a 
                 href="https://wa.me/62895704906969?text=Halo%20Admin%20TemanKita,%20saya%20mau%20tanya%20seputar%20University%20Expo" 
                 target="_blank" 
@@ -643,7 +642,6 @@ const docPhotos = [
     const track = wrapper.querySelector('.infinite-scroll-track') as HTMLElement;
     if (!track) return;
 
-    // Kloning isi track untuk looping mulus
     const initialCards = Array.from(track.children);
     initialCards.forEach((card) => {
       track.appendChild(card.cloneNode(true));
@@ -715,9 +713,6 @@ const docPhotos = [
 </script>
 
 <style>
-  /* ===================================================
-     [CSS 1] PENGATURAN DASAR & CONTAINER
-     =================================================== */
   .site-container {
     width: 100%;
     max-width: 1440px;
@@ -768,9 +763,6 @@ const docPhotos = [
     line-height: 1.5;
   }
 
-  /* ===================================================
-     [CSS 2] FLOATING STATS CARD
-     =================================================== */
   .stats-floating-wrapper {
     position: relative;
     z-index: 30;
@@ -881,9 +873,6 @@ const docPhotos = [
     border-radius: 8px;
   }
 
-  /* ===================================================
-     [CSS 3] WELCOME & 6 PETAK
-     =================================================== */
   .welcome-section {
     padding-top: 0px;
     padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
@@ -966,9 +955,6 @@ const docPhotos = [
     line-height: 1.4;
   }
 
-  /* ===================================================
-     [CSS 4] SECTION PENJELASAN (BG #12055f)
-     =================================================== */
   .fullwidth-about-section {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -1110,9 +1096,6 @@ const docPhotos = [
     transform: scale(1.12);
   }
 
-  /* ===================================================
-     [CSS 5] INFINITE SWIPE WRAPPER
-     =================================================== */
   .infinite-scroll-wrapper {
     width: 100%;
     overflow: hidden;
@@ -1202,9 +1185,6 @@ const docPhotos = [
     font-style: italic;
   }
 
-  /* ===================================================
-     [CSS 6] KENAPA MEMILIH UNIX? (BG #12055f)
-     =================================================== */
   .fullwidth-why-section {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -1283,9 +1263,6 @@ const docPhotos = [
     text-align: justify;
   }
 
-  /* ===================================================
-     [CSS 7] TESTIMONI VIDEO
-     =================================================== */
   .section-video-testimonials {
     padding: clamp(3rem, 5vw, 4.5rem) 0;
   }
@@ -1352,9 +1329,6 @@ const docPhotos = [
     margin: 0;
   }
 
-  /* ===================================================
-     [CSS 8] TIMELINE SKEMA ULAR
-     =================================================== */
   .fullwidth-timeline-section {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -1490,9 +1464,6 @@ const docPhotos = [
     z-index: 1;
   }
 
-  /* ===================================================
-     [CSS 9] DOKUMENTASI MARQUEE
-     =================================================== */
   .section-gallery-marquee {
     padding: clamp(3rem, 5vw, 4.5rem) 0;
   }
@@ -1519,9 +1490,6 @@ const docPhotos = [
     transform: scale(1.08);
   }
 
-  /* ===================================================
-     [CSS 10] MODAL POPUP VIDEO
-     =================================================== */
   .video-modal-backdrop {
     position: fixed;
     top: 0;
@@ -1613,9 +1581,6 @@ const docPhotos = [
     font-weight: 600;
   }
 
-  /* ===================================================
-     [CSS 11] MODAL POPUP NOTIFIKASI
-     =================================================== */
   .alert-modal-backdrop {
     position: fixed;
     top: 0;
@@ -1688,9 +1653,6 @@ const docPhotos = [
     font-size: 1rem;
   }
 
-  /* ===================================================
-     [CSS 12] RESPONSIF BREAKPOINTS
-     =================================================== */
   @media (max-width: 1024px) {
     .stats-badge-card {
       border-radius: 20px;
