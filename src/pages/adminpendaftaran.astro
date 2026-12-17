@@ -18,7 +18,7 @@ import { SITE_TITLE } from '../consts';
       <div class="admin-pend-container header-flex">
         <div class="header-brand-wrap">
           <h1 class="header-title-text">Portal Admin Pendaftaran UNIX 2027</h1>
-          <p class="header-subtitle-text">Pengelolaan Jadwal Rilis, Tautan Grup, dan Database Kelulusan Volunteer</p>
+          <p class="header-subtitle-text">Pengelolaan Jadwal Rilis, Tautan Grup, PIN Admin, dan Database Kelulusan Volunteer</p>
         </div>
         <div class="header-action-wrap">
           <span id="sync-status-badge" class="sync-pill syncing">Menyinkronkan...</span>
@@ -32,29 +32,36 @@ import { SITE_TITLE } from '../consts';
     <main class="admin-pend-main">
       <div class="admin-pend-container">
         
-        <!-- 1. PENGATURAN JADWAL RILIS & LINK WHATSAPP GRUP -->
+        <!-- 1. PENGATURAN JADWAL RILIS, LINK WHATSAPP GRUP & PIN ADMIN -->
         <section class="admin-card">
           <div class="card-head-box">
-            <h2 class="card-heading">1. Pengaturan Jadwal Rilis &amp; Tautan Grup WhatsApp</h2>
-            <p class="card-subheading">Atur waktu hitung mundur dan link grup WA resmi untuk barcode peserta yang lulus.</p>
+            <h2 class="card-heading">1. Pengaturan Jadwal Rilis, Tautan Grup WA &amp; PIN Admin</h2>
+            <p class="card-subheading">Semua pengaturan ini otomatis tersimpan ke tab <strong>Config</strong> di Google Sheets dan berlaku di semua perangkat.</p>
           </div>
 
-          <div class="config-grid-two">
+          <div class="config-grid-three">
             <div class="form-group-item">
               <label for="conf-schedule-input" class="field-label">Tanggal &amp; Jam Rilis Pengumuman</label>
               <input type="datetime-local" id="conf-schedule-input" class="pend-input" />
-              <span class="field-hint">Waktu portal beralih dari hitung mundur ke formulir verifikasi akun.</span>
+              <span class="field-hint">Countdown dimulai H-5 hari dan bisa dicek sampai H+5 hari.</span>
             </div>
+
             <div class="form-group-item">
               <label for="conf-walink-input" class="field-label">Link Grup WhatsApp Resmi (Barcode QR)</label>
               <input type="url" id="conf-walink-input" placeholder="https://chat.whatsapp.com/..." class="pend-input" />
-              <span class="field-hint">Tautan ini otomatis dikonversi menjadi barcode QR bagi peserta yang LULUS.</span>
+              <span class="field-hint">Otomatis dikonversi menjadi barcode QR bagi peserta yang LULUS.</span>
+            </div>
+
+            <div class="form-group-item">
+              <label for="conf-pin-input" class="field-label">PIN / Password Admin Pendaftaran</label>
+              <input type="text" id="conf-pin-input" placeholder="Default: A1B2C3" class="pend-input" maxlength="20" />
+              <span class="field-hint">Digunakan untuk membuka halaman ini di semua perangkat.</span>
             </div>
           </div>
 
           <div class="form-btn-row">
             <button type="button" class="btn-pend-gold" id="btn-save-config">
-              Simpan Jadwal &amp; Link WA
+              Simpan Jadwal, Link WA &amp; PIN
             </button>
           </div>
         </section>
@@ -200,34 +207,77 @@ import { SITE_TITLE } from '../consts';
       syncBadge.textContent = text;
     };
 
-    // 2. LOAD & SIMPAN CONFIG (Jadwal & Link WA)
+    // 2. LOAD & SIMPAN CONFIG (Jadwal, Link WA & PIN Admin)
     let pendaftaranConfig = {
       schedule: '',
-      waLink: 'https://chat.whatsapp.com/UNIX2027FamilyOfficial'
+      waLink: 'https://chat.whatsapp.com/LJk3X0aPRnHCi5mDjhj0E8?s=sh&p=a&iam=2',
+      adminPin: 'A1B2C3'
     };
 
     try {
       const savedConfig = localStorage.getItem('unix_pendaftaran_config');
-      if (savedConfig) pendaftaranConfig = JSON.parse(savedConfig);
+      if (savedConfig) pendaftaranConfig = { ...pendaftaranConfig, ...JSON.parse(savedConfig) };
     } catch (e) {
       console.warn(e);
     }
 
     const confScheduleInput = document.getElementById('conf-schedule-input');
     const confWaLinkInput = document.getElementById('conf-walink-input');
+    const confPinInput = document.getElementById('conf-pin-input');
 
-    if (confScheduleInput && pendaftaranConfig.schedule) {
-      confScheduleInput.value = pendaftaranConfig.schedule;
-    }
-    if (confWaLinkInput && pendaftaranConfig.waLink) {
-      confWaLinkInput.value = pendaftaranConfig.waLink;
+    const applyConfigToInputs = () => {
+      if (confScheduleInput && pendaftaranConfig.schedule) {
+        confScheduleInput.value = pendaftaranConfig.schedule;
+      }
+      if (confWaLinkInput && pendaftaranConfig.waLink) {
+        confWaLinkInput.value = pendaftaranConfig.waLink;
+      }
+      if (confPinInput && pendaftaranConfig.adminPin) {
+        confPinInput.value = pendaftaranConfig.adminPin;
+      }
+    };
+
+    applyConfigToInputs();
+
+    async function postToCloud(payload) {
+      setSyncState('syncing', 'Menyimpan...');
+      try {
+        const res = await fetch(API_ENDPOINT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          setSyncState('ok', 'Tersinkronisasi');
+          return json;
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan ke cloud:', err);
+      }
+      setSyncState('offline', 'Gagal menyimpan');
+      return null;
     }
 
-    document.getElementById('btn-save-config')?.addEventListener('click', () => {
-      pendaftaranConfig.schedule = confScheduleInput?.value || '';
-      pendaftaranConfig.waLink = confWaLinkInput?.value.trim() || '';
+    document.getElementById('btn-save-config')?.addEventListener('click', async () => {
+      const schedule = confScheduleInput?.value || '';
+      const waLink = confWaLinkInput?.value.trim() || '';
+      const adminPin = confPinInput?.value.trim() || 'A1B2C3';
+
+      pendaftaranConfig = { schedule, waLink, adminPin };
       localStorage.setItem('unix_pendaftaran_config', JSON.stringify(pendaftaranConfig));
-      alert('Jadwal pengumuman dan Link WhatsApp resmi berhasil diperbarui!');
+
+      const res = await postToCloud({
+        action: 'saveConfig',
+        config: { schedule, waLink, adminPin }
+      });
+
+      if (res && res.ok) {
+        alert('Jadwal, Link WA, dan PIN Admin berhasil disimpan ke Google Sheets (aktif di semua perangkat)!');
+      } else {
+        alert('Gagal menyimpan pengaturan ke Google Sheets. Pastikan Apps Script sudah di-deploy ulang (New version).');
+      }
     });
 
     // 3. DATA PESERTA (Tersinkronisasi dengan Google Sheets)
@@ -274,7 +324,7 @@ import { SITE_TITLE } from '../consts';
       }).join('');
     }
 
-    // Ambil data dari Google Sheets (Tab: Pendaftaran)
+    // Ambil config & data dari Google Sheets
     async function loadFromCloud() {
       setSyncState('syncing', 'Menyinkronkan...');
       try {
@@ -283,15 +333,24 @@ import { SITE_TITLE } from '../consts';
           redirect: 'follow'
         });
         const json = await res.json();
-        if (json && json.ok && Array.isArray(json.pendaftaran)) {
-          candidateList = json.pendaftaran.map((r) => ({
-            name: r.namaLengkap || '',
-            email: (r.gmail || '').trim().toLowerCase(),
-            noreg: (r.noRegistrasi || '').trim(),
-            password: r.password || '',
-            status: (r.statusHasil || 'TIDAK LULUS').toUpperCase()
-          }));
-          localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
+        if (json && json.ok) {
+          if (json.config) {
+            pendaftaranConfig = { ...pendaftaranConfig, ...json.config };
+            localStorage.setItem('unix_pendaftaran_config', JSON.stringify(pendaftaranConfig));
+            applyConfigToInputs();
+          }
+
+          if (Array.isArray(json.pendaftaran)) {
+            candidateList = json.pendaftaran.map((r) => ({
+              name: r.namaLengkap || '',
+              email: (r.gmail || '').trim().toLowerCase(),
+              noreg: (r.noRegistrasi || '').trim(),
+              password: r.password || '',
+              status: (r.statusHasil || 'TIDAK LULUS').toUpperCase()
+            }));
+            localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
+          }
+
           renderTable();
           setSyncState('ok', 'Tersinkronisasi');
           return;
@@ -307,27 +366,6 @@ import { SITE_TITLE } from '../consts';
         }
         renderTable();
       }
-    }
-
-    async function postToCloud(payload) {
-      setSyncState('syncing', 'Menyimpan...');
-      try {
-        const res = await fetch(API_ENDPOINT_URL, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json && json.ok) {
-          setSyncState('ok', 'Tersinkronisasi');
-          return true;
-        }
-      } catch (err) {
-        console.error('Gagal menyimpan ke cloud:', err);
-      }
-      setSyncState('offline', 'Gagal menyimpan');
-      return false;
     }
 
     document.getElementById('btn-refresh-cloud')?.addEventListener('click', loadFromCloud);
@@ -415,7 +453,7 @@ import { SITE_TITLE } from '../consts';
       document.getElementById('man-noreg').value = '';
       document.getElementById('man-pass').value = '';
 
-      const ok = await postToCloud({
+      const res = await postToCloud({
         action: 'upsertPendaftaran',
         items: [{
           namaLengkap: name,
@@ -426,7 +464,7 @@ import { SITE_TITLE } from '../consts';
         }]
       });
 
-      if (ok) {
+      if (res && res.ok) {
         alert(`Peserta ${name} (${noreg}) berhasil disimpan ke Google Sheets!`);
       } else {
         alert(`Peserta ditambahkan secara lokal, namun gagal tersimpan ke Google Sheets.`);
@@ -476,12 +514,12 @@ import { SITE_TITLE } from '../consts';
       renderTable();
       document.getElementById('excel-paste-area').value = '';
 
-      const ok = await postToCloud({
+      const res = await postToCloud({
         action: 'upsertPendaftaran',
         items: batchToUpload
       });
 
-      if (ok) {
+      if (res && res.ok) {
         alert(`Berhasil mengimpor ${batchToUpload.length} data peserta ke Google Sheets!`);
       } else {
         alert(`Data tampil secara lokal, namun gagal terunggah ke Google Sheets.`);
@@ -642,9 +680,9 @@ import { SITE_TITLE } from '../consts';
     margin: 0;
   }
 
-  .config-grid-two {
+  .config-grid-three {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.4rem;
     margin-bottom: 1.35rem;
   }
@@ -933,7 +971,7 @@ import { SITE_TITLE } from '../consts';
   }
 
   @media (max-width: 960px) {
-    .config-grid-two,
+    .config-grid-three,
     .split-pane-grid {
       grid-template-columns: 1fr;
     }

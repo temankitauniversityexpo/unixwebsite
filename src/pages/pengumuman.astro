@@ -34,7 +34,7 @@ import docBg from '../assets/doca.jpg';
     <main class="portal-main-wrapper">
       <div class="portal-landscape-box">
         
-        <!-- 1. KONDISI LEBIH 6 JAM: COMING SOON -->
+        <!-- 1. KONDISI > H-5 HARI / > H+5 HARI: COMING SOON / DITUTUP -->
         <div class="portal-glass-panel coming-soon-panel hidden" id="panel-coming-soon">
           <div class="portal-header-banner">
             <div class="header-logo-row">
@@ -43,15 +43,15 @@ import docBg from '../assets/doca.jpg';
             <h2 class="banner-headline">PENGUMUMAN HASIL SELEKSI VOLUNTEER UNIX 2027</h2>
           </div>
           <div class="coming-soon-body text-center">
-            <h1 class="coming-soon-title">COMING SOON</h1>
-            <p class="coming-soon-desc">
+            <h1 class="coming-soon-title" id="cs-title">COMING SOON</h1>
+            <p class="coming-soon-desc" id="cs-desc">
               Portal pengumuman hasil seleksi Volunteer UNIX 2027 belum dibuka. Pantau terus jadwal resmi yang telah ditetapkan panitia.
             </p>
             <div class="target-date-box" id="cs-target-date">Menghubungkan ke jadwal rilis...</div>
           </div>
         </div>
 
-        <!-- 2. KONDISI H-6 JAM: COUNTDOWN HITUNG MUNDUR -->
+        <!-- 2. KONDISI H-5 HARI: COUNTDOWN HITUNG MUNDUR -->
         <div class="portal-glass-panel countdown-panel hidden" id="panel-countdown">
           <div class="portal-header-banner">
             <div class="header-logo-row">
@@ -62,6 +62,8 @@ import docBg from '../assets/doca.jpg';
           <div class="countdown-body text-center">
             <p class="countdown-eyebrow">Hitung Mundur Menuju Rilis Pengumuman</p>
             <div class="countdown-digits-row">
+              <div class="digit-box"><span id="cd-days">00</span><label>Hari</label></div>
+              <div class="digit-sep">:</div>
               <div class="digit-box"><span id="cd-hours">00</span><label>Jam</label></div>
               <div class="digit-sep">:</div>
               <div class="digit-box"><span id="cd-minutes">00</span><label>Menit</label></div>
@@ -72,7 +74,7 @@ import docBg from '../assets/doca.jpg';
           </div>
         </div>
 
-        <!-- 3. KONDISI WAKTU TIBA: FORM VERIFIKASI -->
+        <!-- 3. KONDISI WAKTU TIBA (H sampai H+5 HARI): FORM VERIFIKASI -->
         <div class="portal-glass-panel form-panel hidden" id="panel-form">
           <div class="portal-header-banner">
             <div class="header-logo-row">
@@ -142,9 +144,8 @@ import docBg from '../assets/doca.jpg';
           </div>
         </div>
 
-        <!-- 4. KARTU HASIL SELEKSI RESMI (LANDSCAPE MELEBAR) -->
+        <!-- 4. KARTU HASIL SELEKSI RESMI -->
         <div class="portal-result-card-landscape hidden" id="portal-result-card">
-          <!-- Header Banner Status (Hijau / Merah) -->
           <div class="result-header-strip" id="result-header-strip">
             <div class="header-strip-left">
               <h2 class="result-status-title" id="result-status-title">ANDA DINYATAKAN LULUS VOLUNTEER UNIX 2027</h2>
@@ -155,7 +156,6 @@ import docBg from '../assets/doca.jpg';
             </div>
           </div>
 
-          <!-- Bagian Detail Identitas -->
           <div class="result-identity-body">
             <div class="metadata-custom-grid">
               <div class="meta-item-box">
@@ -174,14 +174,13 @@ import docBg from '../assets/doca.jpg';
               </div>
             </div>
 
-            <!-- KOTAK BARCODE WAJIB CHAT KE ADMIN UNIX (KHUSUS YANG LULUS) -->
             <div class="whatsapp-qr-container hidden" id="whatsapp-qr-container">
               <div class="qr-content-card">
                 <div class="qr-image-frame">
                   <img id="qr-whatsapp-img" src="" alt="Barcode Chat WhatsApp Admin UNIX" class="qr-code-img" />
                 </div>
                 <div class="qr-desc-col">
-                  <h4 class="qr-heading-title">Konfirmasi Penerimaan & Gabung Grup WhatsApp</h4>
+                  <h4 class="qr-heading-title">Konfirmasi Penerimaan &amp; Gabung Grup WhatsApp</h4>
                   <p class="qr-instruction-text">
                     Scan barcode di samping atau klik tombol di bawah untuk konfirmasi langsung ke WhatsApp Admin UNIX (<strong>0895-7049-06969</strong>) dan bergabung ke grup resmi.
                   </p>
@@ -192,7 +191,6 @@ import docBg from '../assets/doca.jpg';
               </div>
             </div>
 
-            <!-- Pesan Informasi Auto Refresh -->
             <div class="refresh-countdown-notice">
               <span class="refresh-dot"></span>
               <span>Halaman akan memuat ulang otomatis dalam <strong id="refresh-timer-count">10</strong> detik.</span>
@@ -200,7 +198,7 @@ import docBg from '../assets/doca.jpg';
           </div>
         </div>
 
-        <!-- NAVIGASI BAWAH MENETAP (KIRI: ADMIN PENDAFTARAN | KANAN: KELUAR) -->
+        <!-- NAVIGASI BAWAH -->
         <footer class="portal-bottom-nav">
           <button type="button" class="btn-bottom-nav btn-admin-gate" id="btn-open-admin-gate" title="Khusus Panitia Seleksi">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-btn-icon">
@@ -223,7 +221,7 @@ import docBg from '../assets/doca.jpg';
       </div>
     </main>
 
-    <!-- Modal Pop-Up Silang Error (5 Detik) -->
+    <!-- Modal Error -->
     <div class="modal-backdrop-clean hidden" id="error-popup-modal">
       <div class="modal-dialog-error">
         <div class="error-cross-circle">✖</div>
@@ -235,7 +233,7 @@ import docBg from '../assets/doca.jpg';
       </div>
     </div>
 
-    <!-- Modal Pop-Up PIN Verifikasi Akses Admin (A1B2C3) -->
+    <!-- Modal PIN Admin -->
     <div class="modal-backdrop-clean hidden" id="pin-modal-overlay">
       <div class="modal-dialog-pin">
         <div class="pin-icon-wrap">🔒</div>
@@ -248,7 +246,7 @@ import docBg from '../assets/doca.jpg';
             id="input-admin-pin" 
             placeholder="Ketik PIN..." 
             class="pin-field-clean" 
-            maxlength="10" 
+            maxlength="20" 
             autocomplete="off"
           />
           <span class="pin-error-msg hidden" id="pin-error-msg">PIN salah! Akses ditolak.</span>
@@ -264,14 +262,20 @@ import docBg from '../assets/doca.jpg';
 </html>
 
 <script>
+  const API_ENDPOINT_URL =
+    'https://script.google.com/macros/s/AKfycbwv5YxcdGcrbeiUuJkeRpBxmzHXUhLIVNfbgyq3p83r3atyvNBpEq3zUxfM0t6D2hSf/exec';
+
+  const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
+
   let pendaftaranConfig = {
     schedule: '',
-    waLink: 'https://chat.whatsapp.com/LJk3X0aPRnHCi5mDjhj0E8?s=sh&p=a&iam=2'
+    waLink: 'https://chat.whatsapp.com/LJk3X0aPRnHCi5mDjhj0E8?s=sh&p=a&iam=2',
+    adminPin: 'A1B2C3'
   };
 
   try {
     const savedConfig = localStorage.getItem('unix_pendaftaran_config');
-    if (savedConfig) pendaftaranConfig = JSON.parse(savedConfig);
+    if (savedConfig) pendaftaranConfig = { ...pendaftaranConfig, ...JSON.parse(savedConfig) };
   } catch (e) {
     console.warn(e);
   }
@@ -284,14 +288,17 @@ import docBg from '../assets/doca.jpg';
   }
 
   const panelComingSoon = document.getElementById('panel-coming-soon');
-  const panelCountdown = document.getElementById('panel-countdown');
-  const panelForm = document.getElementById('panel-form');
+  const csTitle = document.getElementById('cs-title');
+  const csDesc = document.getElementById('cs-desc');
   const csTargetDate = document.getElementById('cs-target-date');
 
+  const panelCountdown = document.getElementById('panel-countdown');
+  const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
   const cdMin = document.getElementById('cd-minutes');
   const cdSec = document.getElementById('cd-seconds');
 
+  const panelForm = document.getElementById('panel-form');
   const formEl = document.getElementById('volunteer-check-form');
   const inputGmail = document.getElementById('input-gmail') as HTMLInputElement;
   const inputPass = document.getElementById('input-pass') as HTMLInputElement;
@@ -330,63 +337,135 @@ import docBg from '../assets/doca.jpg';
 
   let errorTimer: any = null;
   let verifiedCandidate: any = null;
+  let timerInterval: any = null;
 
   btnToggleEye?.addEventListener('click', () => {
     inputPass.type = inputPass.type === 'password' ? 'text' : 'password';
   });
 
-  let targetDateTime = pendaftaranConfig.schedule;
-  if (targetDateTime) {
-    const dtObj = new Date(targetDateTime);
-    if (csTargetDate) {
-      csTargetDate.textContent = `Jadwal Rilis: ${dtObj.toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })} WIB`;
+  function updateTargetDateLabel() {
+    if (pendaftaranConfig.schedule) {
+      const dtObj = new Date(pendaftaranConfig.schedule);
+      if (!Number.isNaN(dtObj.getTime()) && csTargetDate) {
+        csTargetDate.textContent = `Jadwal Rilis: ${dtObj.toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })} WIB`;
+        return;
+      }
     }
-  } else {
-    const defaultTime = new Date();
-    defaultTime.setHours(defaultTime.getHours() + 14);
-    targetDateTime = defaultTime.toISOString();
     if (csTargetDate) csTargetDate.textContent = 'Jadwal Rilis: Segera Diumumkan Panitia';
   }
 
   function evaluateTimePhase() {
-    const targetTime = new Date(targetDateTime).getTime();
-    const now = new Date().getTime();
-    const distance = targetTime - now;
-    const SIX_HOURS = 6 * 60 * 60 * 1000;
+    updateTargetDateLabel();
 
-    if (distance <= 0) {
-      panelComingSoon?.classList.add('hidden');
+    if (!pendaftaranConfig.schedule) {
+      panelComingSoon?.classList.remove('hidden');
       panelCountdown?.classList.add('hidden');
-      panelForm?.classList.remove('hidden');
-      return true;
-    } else if (distance <= SIX_HOURS) {
-      panelComingSoon?.classList.add('hidden');
-      panelCountdown?.classList.remove('hidden');
       panelForm?.classList.add('hidden');
-
-      const hours = Math.floor(distance / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      if (cdHours) cdHours.textContent = hours.toString().padStart(2, '0');
-      if (cdMin) cdMin.textContent = minutes.toString().padStart(2, '0');
-      if (cdSec) cdSec.textContent = seconds.toString().padStart(2, '0');
+      if (csTitle) csTitle.textContent = 'COMING SOON';
+      if (csDesc) csDesc.textContent = 'Portal pengumuman hasil seleksi Volunteer UNIX 2027 belum dibuka. Pantau terus jadwal resmi yang telah ditetapkan panitia.';
       return false;
-    } else {
+    }
+
+    const targetTime = new Date(pendaftaranConfig.schedule).getTime();
+    if (Number.isNaN(targetTime)) {
       panelComingSoon?.classList.remove('hidden');
       panelCountdown?.classList.add('hidden');
       panelForm?.classList.add('hidden');
       return false;
     }
+
+    const now = Date.now();
+    const distance = targetTime - now;
+
+    // 1. Sudah lewat lebih dari 5 hari setelah jadwal pengumuman
+    if (now > targetTime + FIVE_DAYS_MS) {
+      panelComingSoon?.classList.remove('hidden');
+      panelCountdown?.classList.add('hidden');
+      panelForm?.classList.add('hidden');
+      if (csTitle) csTitle.textContent = 'PERIODE DITUTUP';
+      if (csDesc) csDesc.textContent = 'Masa pengecekan pengumuman hasil seleksi Volunteer UNIX 2027 (5 hari setelah jadwal rilis) telah berakhir.';
+      return true;
+    }
+
+    // 2. Waktu rilis tiba sampai 5 hari setelah jadwal pengumuman
+    if (distance <= 0) {
+      panelComingSoon?.classList.add('hidden');
+      panelCountdown?.classList.add('hidden');
+      panelForm?.classList.remove('hidden');
+      return true;
+    }
+
+    // 3. Countdown dimulai 5 hari sebelum jadwal pengumuman
+    if (distance <= FIVE_DAYS_MS) {
+      panelComingSoon?.classList.add('hidden');
+      panelCountdown?.classList.remove('hidden');
+      panelForm?.classList.add('hidden');
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (cdDays) cdDays.textContent = days.toString().padStart(2, '0');
+      if (cdHours) cdHours.textContent = hours.toString().padStart(2, '0');
+      if (cdMin) cdMin.textContent = minutes.toString().padStart(2, '0');
+      if (cdSec) cdSec.textContent = seconds.toString().padStart(2, '0');
+      return false;
+    }
+
+    // 4. Lebih dari 5 hari sebelum jadwal
+    panelComingSoon?.classList.remove('hidden');
+    panelCountdown?.classList.add('hidden');
+    panelForm?.classList.add('hidden');
+    if (csTitle) csTitle.textContent = 'COMING SOON';
+    if (csDesc) csDesc.textContent = 'Portal pengumuman hasil seleksi Volunteer UNIX 2027 belum dibuka. Hitung mundur akan dimulai 5 hari sebelum jadwal rilis.';
+    return false;
   }
 
-  const isReleased = evaluateTimePhase();
-  if (!isReleased) {
-    const timerInterval = setInterval(() => {
-      const finished = evaluateTimePhase();
-      if (finished) clearInterval(timerInterval);
-    }, 1000);
+  function startPhaseTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    const done = evaluateTimePhase();
+    if (!done) {
+      timerInterval = setInterval(() => {
+        const finished = evaluateTimePhase();
+        if (finished && timerInterval) clearInterval(timerInterval);
+      }, 1000);
+    }
   }
+
+  // Ambil config (jadwal, waLink, adminPin) & data peserta terbaru dari Google Sheets
+  async function syncFromCloud() {
+    try {
+      const res = await fetch(`${API_ENDPOINT_URL}?t=${Date.now()}`, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      const json = await res.json();
+      if (json && json.ok) {
+        if (json.config) {
+          pendaftaranConfig = { ...pendaftaranConfig, ...json.config };
+          localStorage.setItem('unix_pendaftaran_config', JSON.stringify(pendaftaranConfig));
+        }
+        if (Array.isArray(json.pendaftaran)) {
+          gradData = json.pendaftaran.map((r: any) => ({
+            name: r.namaLengkap || '',
+            email: (r.gmail || '').trim().toLowerCase(),
+            noreg: (r.noRegistrasi || '').trim(),
+            password: r.password || '',
+            status: (r.statusHasil || 'TIDAK LULUS').toUpperCase()
+          }));
+          localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(gradData));
+        }
+      }
+    } catch (err) {
+      console.warn('Gagal sinkronisasi cloud pengumuman:', err);
+    } finally {
+      startPhaseTimer();
+    }
+  }
+
+  startPhaseTimer();
+  syncFromCloud();
 
   // Verifikasi Akun Pendaftar
   formEl?.addEventListener('submit', (e) => {
@@ -394,12 +473,6 @@ import docBg from '../assets/doca.jpg';
 
     const emailVal = inputGmail.value.trim().toLowerCase();
     const passVal = inputPass.value.trim();
-
-    try {
-      gradData = JSON.parse(localStorage.getItem('unix_pendaftaran_grad_data') || '[]');
-    } catch {
-      gradData = [];
-    }
 
     const targetUser = gradData.find((g: any) => {
       const cEmail = (g.email || '').toLowerCase().trim();
@@ -429,10 +502,8 @@ import docBg from '../assets/doca.jpg';
     }, 5000);
   }
 
-  // Buka Hasil Seleksi & Mulai Timer Auto-Refresh 10 Detik
   btnOpenResult?.addEventListener('click', () => {
     if (!verifiedCandidate) return;
-
     revealOverlay?.classList.remove('hidden');
 
     let count = 5;
@@ -457,7 +528,6 @@ import docBg from '../assets/doca.jpg';
 
         renderFinalResult();
 
-        // HITUNG MUNDUR AUTO-REFRESH 10 DETIK
         let refreshSeconds = 10;
         if (refreshTimerCount) refreshTimerCount.textContent = refreshSeconds.toString();
 
@@ -481,13 +551,9 @@ import docBg from '../assets/doca.jpg';
 
   function renderFinalResult() {
     const isPass = (verifiedCandidate.status || '').toUpperCase().trim() === 'LULUS';
-    const candidateName = verifiedCandidate.name || '-';
-    const candidateEmail = verifiedCandidate.email || '-';
-    const candidateReg = verifiedCandidate.noreg || '-';
-
-    if (resultCandidateName) resultCandidateName.textContent = candidateName;
-    if (resultCandidateEmail) resultCandidateEmail.textContent = candidateEmail;
-    if (resultCandidateNoreg) resultCandidateNoreg.textContent = candidateReg;
+    if (resultCandidateName) resultCandidateName.textContent = verifiedCandidate.name || '-';
+    if (resultCandidateEmail) resultCandidateEmail.textContent = verifiedCandidate.email || '-';
+    if (resultCandidateNoreg) resultCandidateNoreg.textContent = verifiedCandidate.noreg || '-';
 
     if (isPass) {
       resultHeaderStrip?.classList.remove('strip-fail');
@@ -604,7 +670,7 @@ import docBg from '../assets/doca.jpg';
     animateFire();
   }
 
-  // Autentikasi PIN Gate
+  // Autentikasi PIN Gate (menggunakan PIN dari Google Sheets)
   btnOpenAdminGate?.addEventListener('click', () => {
     if (inputAdminPin) inputAdminPin.value = '';
     pinErrorMsg?.classList.add('hidden');
@@ -618,7 +684,8 @@ import docBg from '../assets/doca.jpg';
 
   function verifyAdminPin() {
     const pinVal = inputAdminPin ? inputAdminPin.value.trim() : '';
-    if (pinVal === 'A1B2C3') {
+    const activePin = (pendaftaranConfig.adminPin || 'A1B2C3').trim();
+    if (pinVal === activePin) {
       sessionStorage.setItem('unix_pendaftaran_auth', 'granted');
       window.location.href = '/adminpendaftaran';
     } else {
