@@ -21,6 +21,7 @@ import { SITE_TITLE } from '../consts';
           <p class="header-subtitle-text">Pengelolaan Jadwal Rilis, Tautan Grup, dan Database Kelulusan Volunteer</p>
         </div>
         <div class="header-action-wrap">
+          <span id="sync-status-badge" class="sync-pill syncing">Menyinkronkan...</span>
           <a href="/pengumuman" class="btn-back-portal">
             &larr; Kembali ke Pengumuman
           </a>
@@ -34,13 +35,13 @@ import { SITE_TITLE } from '../consts';
         <!-- 1. PENGATURAN JADWAL RILIS & LINK WHATSAPP GRUP -->
         <section class="admin-card">
           <div class="card-head-box">
-            <h2 class="card-heading">1. Pengaturan Jadwal Rilis & Tautan Grup WhatsApp</h2>
+            <h2 class="card-heading">1. Pengaturan Jadwal Rilis &amp; Tautan Grup WhatsApp</h2>
             <p class="card-subheading">Atur waktu hitung mundur dan link grup WA resmi untuk barcode peserta yang lulus.</p>
           </div>
 
           <div class="config-grid-two">
             <div class="form-group-item">
-              <label for="conf-schedule-input" class="field-label">Tanggal & Jam Rilis Pengumuman</label>
+              <label for="conf-schedule-input" class="field-label">Tanggal &amp; Jam Rilis Pengumuman</label>
               <input type="datetime-local" id="conf-schedule-input" class="pend-input" />
               <span class="field-hint">Waktu portal beralih dari hitung mundur ke formulir verifikasi akun.</span>
             </div>
@@ -53,7 +54,7 @@ import { SITE_TITLE } from '../consts';
 
           <div class="form-btn-row">
             <button type="button" class="btn-pend-gold" id="btn-save-config">
-              Simpan Jadwal & Link WA
+              Simpan Jadwal &amp; Link WA
             </button>
           </div>
         </section>
@@ -134,9 +135,12 @@ import { SITE_TITLE } from '../consts';
           <div class="card-head-flex">
             <div>
               <h2 class="card-heading">3. Database Peserta Seleksi Volunteer UNIX 2027</h2>
-              <p class="card-subheading">Gmail & Password digunakan untuk login; Nama Lengkap & No. Registrasi tampil di pengumuman.</p>
+              <p class="card-subheading">Gmail &amp; Password digunakan untuk login; Nama Lengkap &amp; No. Registrasi tampil di pengumuman.</p>
             </div>
             <div class="table-meta-actions">
+              <button type="button" class="btn-refresh-sm" id="btn-refresh-cloud">
+                ↻ Segarkan
+              </button>
               <span class="total-records-text" id="badge-total-records">0 Peserta Terdata</span>
               <button type="button" class="btn-clear-all" id="btn-clear-all">
                 Reset Semua Data
@@ -161,7 +165,11 @@ import { SITE_TITLE } from '../consts';
                   <th class="text-center">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="tbody-candidates-list"></tbody>
+              <tbody id="tbody-candidates-list">
+                <tr>
+                  <td colspan="7" class="text-center-empty">Memuat data dari Google Sheets...</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </section>
@@ -174,6 +182,8 @@ import { SITE_TITLE } from '../consts';
 </html>
 
 <script is:inline>
+  const API_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbwv5YxcdGcrbeiUuJkeRpBxmzHXUhLIVNfbgyq3p83r3atyvNBpEq3zUxfM0t6D2hSf/exec';
+
   document.addEventListener('DOMContentLoaded', () => {
     // 1. CEK AUTENTIKASI PIN
     const authGranted = sessionStorage.getItem('unix_pendaftaran_auth');
@@ -183,7 +193,14 @@ import { SITE_TITLE } from '../consts';
       return;
     }
 
-    // 2. LOAD CONFIG
+    const syncBadge = document.getElementById('sync-status-badge');
+    const setSyncState = (state, text) => {
+      if (!syncBadge) return;
+      syncBadge.className = `sync-pill ${state}`;
+      syncBadge.textContent = text;
+    };
+
+    // 2. LOAD & SIMPAN CONFIG (Jadwal & Link WA)
     let pendaftaranConfig = {
       schedule: '',
       waLink: 'https://chat.whatsapp.com/UNIX2027FamilyOfficial'
@@ -213,22 +230,8 @@ import { SITE_TITLE } from '../consts';
       alert('Jadwal pengumuman dan Link WhatsApp resmi berhasil diperbarui!');
     });
 
-    // 3. LOAD DATA PESERTA
+    // 3. DATA PESERTA (Tersinkronisasi dengan Google Sheets)
     let candidateList = [];
-    try {
-      candidateList = JSON.parse(localStorage.getItem('unix_pendaftaran_grad_data') || '[]');
-    } catch {
-      candidateList = [];
-    }
-
-    if (candidateList.length === 0) {
-      candidateList = [
-        { name: 'Fazl Islami Pasha', email: 'fazlislamipasha23@gmail.com', noreg: 'A001-VOLUNTEERUNIX-2027', status: 'LULUS', password: 'fazlpass123' },
-        { name: 'The Agent Of Change', email: 'the.agent.of.change.23@gmail.com', noreg: 'A002-VOLUNTEERUNIX-2027', status: 'TIDAK LULUS', password: 'agentpass123' }
-      ];
-      localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
-    }
-
     const tbody = document.getElementById('tbody-candidates-list');
     const badgeTotal = document.getElementById('badge-total-records');
     const searchInput = document.getElementById('search-candidate-input');
@@ -244,22 +247,24 @@ import { SITE_TITLE } from '../consts';
       }
 
       tbody.innerHTML = list.map((c, idx) => {
-        const originalIdx = candidateList.findIndex((item) => item.email.toLowerCase() === c.email.toLowerCase());
+        const originalIdx = candidateList.findIndex(
+          (item) => (item.noreg || '').toUpperCase() === (c.noreg || '').toUpperCase()
+        );
         const isPass = (c.status || '').toUpperCase().includes('LULUS') && !(c.status || '').toUpperCase().includes('TIDAK');
 
         return `
           <tr>
             <td>${idx + 1}</td>
-            <td><strong>${c.name}</strong></td>
-            <td>${c.email}</td>
-            <td><code class="code-noreg">${c.noreg}</code></td>
-            <td><code class="code-pass">${c.password}</code></td>
-            <td>
+            <td class="cell-nowrap"><strong>${c.name}</strong></td>
+            <td class="cell-nowrap">${c.email}</td>
+            <td class="cell-nowrap"><code class="code-noreg">${c.noreg}</code></td>
+            <td class="cell-nowrap"><code class="code-pass">${c.password}</code></td>
+            <td class="cell-nowrap">
               <span class="status-chip ${isPass ? 'chip-pass' : 'chip-fail'}">
                 ${isPass ? 'LULUS' : 'TIDAK LULUS'}
               </span>
             </td>
-            <td class="text-center">
+            <td class="text-center cell-nowrap">
               <button type="button" class="btn-del-item" data-del-idx="${originalIdx}">
                 Hapus
               </button>
@@ -269,28 +274,100 @@ import { SITE_TITLE } from '../consts';
       }).join('');
     }
 
-    renderTable();
+    // Ambil data dari Google Sheets (Tab: Pendaftaran)
+    async function loadFromCloud() {
+      setSyncState('syncing', 'Menyinkronkan...');
+      try {
+        const res = await fetch(`${API_ENDPOINT_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.pendaftaran)) {
+          candidateList = json.pendaftaran.map((r) => ({
+            name: r.namaLengkap || '',
+            email: (r.gmail || '').trim().toLowerCase(),
+            noreg: (r.noRegistrasi || '').trim(),
+            password: r.password || '',
+            status: (r.statusHasil || 'TIDAK LULUS').toUpperCase()
+          }));
+          localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
+          renderTable();
+          setSyncState('ok', 'Tersinkronisasi');
+          return;
+        }
+        throw new Error('Format data tidak valid');
+      } catch (err) {
+        console.error('Gagal mengambil data cloud:', err);
+        setSyncState('offline', 'Gagal terhubung (Mode Lokal)');
+        try {
+          candidateList = JSON.parse(localStorage.getItem('unix_pendaftaran_grad_data') || '[]');
+        } catch {
+          candidateList = [];
+        }
+        renderTable();
+      }
+    }
+
+    async function postToCloud(payload) {
+      setSyncState('syncing', 'Menyimpan...');
+      try {
+        const res = await fetch(API_ENDPOINT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          setSyncState('ok', 'Tersinkronisasi');
+          return true;
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan ke cloud:', err);
+      }
+      setSyncState('offline', 'Gagal menyimpan');
+      return false;
+    }
+
+    document.getElementById('btn-refresh-cloud')?.addEventListener('click', loadFromCloud);
 
     // Event Hapus Peserta Satuan
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const delIdx = e.target?.getAttribute('data-del-idx');
       if (delIdx !== null && delIdx !== undefined) {
         const idx = parseInt(delIdx, 10);
-        if (confirm(`Hapus data peserta ${candidateList[idx]?.name} (${candidateList[idx]?.email})?`)) {
+        const target = candidateList[idx];
+        if (!target) return;
+
+        if (confirm(`Hapus data peserta ${target.name} (${target.email})?`)) {
           candidateList.splice(idx, 1);
           localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
           renderTable();
+
+          await postToCloud({
+            action: 'deletePendaftaran',
+            noRegistrasi: target.noreg
+          });
         }
       }
     });
 
     // Event Reset Semua Data
-    document.getElementById('btn-clear-all')?.addEventListener('click', () => {
+    document.getElementById('btn-clear-all')?.addEventListener('click', async () => {
       if (candidateList.length === 0) return;
-      if (confirm('Yakin ingin menghapus SEMUA data peserta dari database?')) {
+      if (confirm('Yakin ingin menghapus SEMUA data peserta dari database Google Sheets?')) {
+        const toDelete = [...candidateList];
         candidateList = [];
         localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
         renderTable();
+
+        for (const item of toDelete) {
+          await postToCloud({
+            action: 'deletePendaftaran',
+            noRegistrasi: item.noreg
+          });
+        }
       }
     });
 
@@ -306,7 +383,7 @@ import { SITE_TITLE } from '../consts';
     });
 
     // Tambah Manual
-    document.getElementById('btn-add-manual')?.addEventListener('click', () => {
+    document.getElementById('btn-add-manual')?.addEventListener('click', async () => {
       const name = document.getElementById('man-name')?.value.trim();
       const email = document.getElementById('man-email')?.value.trim().toLowerCase();
       let noreg = document.getElementById('man-noreg')?.value.trim().toUpperCase();
@@ -328,7 +405,8 @@ import { SITE_TITLE } from '../consts';
         noreg = `A${nextNum.toString().padStart(3, '0')}-VOLUNTEERUNIX-2027`;
       }
 
-      candidateList.push({ name, email, noreg, status, password });
+      const newCandidate = { name, email, noreg, status, password };
+      candidateList.push(newCandidate);
       localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
       renderTable();
 
@@ -337,11 +415,26 @@ import { SITE_TITLE } from '../consts';
       document.getElementById('man-noreg').value = '';
       document.getElementById('man-pass').value = '';
 
-      alert(`Peserta ${name} (${noreg}) berhasil ditambahkan!`);
+      const ok = await postToCloud({
+        action: 'upsertPendaftaran',
+        items: [{
+          namaLengkap: name,
+          gmail: email,
+          noRegistrasi: noreg,
+          password: password,
+          statusHasil: status
+        }]
+      });
+
+      if (ok) {
+        alert(`Peserta ${name} (${noreg}) berhasil disimpan ke Google Sheets!`);
+      } else {
+        alert(`Peserta ditambahkan secara lokal, namun gagal tersimpan ke Google Sheets.`);
+      }
     });
 
     // Import dari Excel (Copy-Paste)
-    document.getElementById('btn-import-excel')?.addEventListener('click', () => {
+    document.getElementById('btn-import-excel')?.addEventListener('click', async () => {
       const rawText = document.getElementById('excel-paste-area')?.value.trim();
       if (!rawText) {
         alert('Silakan tempelkan data baris dari Excel terlebih dahulu!');
@@ -349,30 +442,54 @@ import { SITE_TITLE } from '../consts';
       }
 
       const lines = rawText.split('\n');
-      let count = 0;
+      const batchToUpload = [];
 
       lines.forEach((line) => {
         const parts = line.split('\t').map((p) => p.trim());
         if (parts.length >= 4) {
           const name = parts[0];
           const email = parts[1].toLowerCase();
-          const noreg = parts[2] ? parts[2].toUpperCase() : `A${(candidateList.length + 1).toString().padStart(3, '0')}-VOLUNTEERUNIX-2027`;
+          const noreg = parts[2] ? parts[2].toUpperCase() : `A${(candidateList.length + batchToUpload.length + 1).toString().padStart(3, '0')}-VOLUNTEERUNIX-2027`;
           const rawStatus = parts[3].toUpperCase();
           const status = rawStatus.includes('LULUS') && !rawStatus.includes('TIDAK') ? 'LULUS' : 'TIDAK LULUS';
           const password = parts[4] || 'unix2027';
 
           if (email && !candidateList.some((c) => c.email.toLowerCase() === email)) {
             candidateList.push({ name, email, noreg, status, password });
-            count++;
+            batchToUpload.push({
+              namaLengkap: name,
+              gmail: email,
+              noRegistrasi: noreg,
+              password: password,
+              statusHasil: status
+            });
           }
         }
       });
 
+      if (batchToUpload.length === 0) {
+        alert('Tidak ada data baru yang valid untuk diimpor.');
+        return;
+      }
+
       localStorage.setItem('unix_pendaftaran_grad_data', JSON.stringify(candidateList));
       renderTable();
       document.getElementById('excel-paste-area').value = '';
-      alert(`Berhasil mengimpor ${count} data peserta dari Excel!`);
+
+      const ok = await postToCloud({
+        action: 'upsertPendaftaran',
+        items: batchToUpload
+      });
+
+      if (ok) {
+        alert(`Berhasil mengimpor ${batchToUpload.length} data peserta ke Google Sheets!`);
+      } else {
+        alert(`Data tampil secara lokal, namun gagal terunggah ke Google Sheets.`);
+      }
     });
+
+    // Jalankan load pertama kali
+    loadFromCloud();
   });
 </script>
 
@@ -409,6 +526,38 @@ import { SITE_TITLE } from '../consts';
     align-items: center;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .header-action-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .sync-pill {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+  }
+
+  .sync-pill.syncing {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+  }
+
+  .sync-pill.ok {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+  }
+
+  .sync-pill.offline {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
   }
 
   .header-title-text {
@@ -625,7 +774,19 @@ import { SITE_TITLE } from '../consts';
   .table-meta-actions {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-refresh-sm {
+    padding: 0.45rem 0.9rem;
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    color: #12055f;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
   }
 
   .total-records-text {
@@ -699,14 +860,19 @@ import { SITE_TITLE } from '../consts';
     vertical-align: middle;
   }
 
+  .cell-nowrap {
+    white-space: nowrap;
+  }
+
   .code-noreg {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.82rem;
     color: #3730a3;
     background: #e0e7ff;
-    padding: 0.2rem 0.5rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 4px;
     font-weight: 800;
+    white-space: nowrap;
   }
 
   .code-pass {
@@ -714,8 +880,9 @@ import { SITE_TITLE } from '../consts';
     font-size: 0.82rem;
     color: #0f172a;
     background: #f1f5f9;
-    padding: 0.2rem 0.5rem;
+    padding: 0.22rem 0.55rem;
     border-radius: 4px;
+    white-space: nowrap;
   }
 
   .status-chip {
@@ -724,6 +891,7 @@ import { SITE_TITLE } from '../consts';
     border-radius: 6px;
     font-size: 0.76rem;
     font-weight: 900;
+    white-space: nowrap;
   }
 
   .chip-pass {
