@@ -665,10 +665,13 @@ import { SITE_TITLE } from '../consts';
             await postToGas({ action: 'saveProduct', product: productsState[id] });
             renderGroupedTables();
           } else {
-            alert('Gagal upload gambar ke Google Drive. Pastikan DRIVE_FOLDER_ID sudah diisi.');
+            alert('Gagal upload gambar ke Google Drive. Pastikan DRIVE_FOLDER_ID sudah diisi dengan benar.');
           }
         } catch {
           alert('Gagal memproses gambar.');
+        } finally {
+          target.value = '';
+          if (label) label.textContent = productsState[id]?.image ? 'Ganti' : 'Upload';
         }
       });
     });
@@ -747,6 +750,9 @@ import { SITE_TITLE } from '../consts';
   formAddProduct?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById('btn-submit-add-product') as HTMLButtonElement;
+    document.getElementById('add-error-msg')?.classList.add('hidden');
+    document.getElementById('add-feedback-msg')?.classList.add('hidden');
+
     const name = (document.getElementById('input-prod-name') as HTMLInputElement).value.trim();
     const category = (document.getElementById('input-prod-category') as HTMLSelectElement).value;
     const desc = (document.getElementById('input-prod-desc') as HTMLTextAreaElement).value.trim();
@@ -759,23 +765,23 @@ import { SITE_TITLE } from '../consts';
 
     const newId = `prod-${Date.now()}`;
     let imageUrl: string | undefined;
-    if (imageFile) {
-      imageUrl = (await uploadImageToDrive(imageFile, newId)) || undefined;
-    }
-
-    const newProduct: Product = {
-      id: newId,
-      name,
-      category,
-      desc,
-      price,
-      stock,
-      ...(imageUrl ? { image: imageUrl } : {}),
-      isCustom: true,
-      ...(category === 'Tiket UNIX' ? { ticketType: 'daily-sale', ticketTier: 'Premium' } : {}),
-    };
-
     try {
+      if (imageFile) {
+        imageUrl = (await uploadImageToDrive(imageFile, newId)) || undefined;
+      }
+
+      const newProduct: Product = {
+        id: newId,
+        name,
+        category,
+        desc,
+        price,
+        stock,
+        ...(imageUrl ? { image: imageUrl } : {}),
+        isCustom: true,
+        ...(category === 'Tiket UNIX' ? { ticketType: 'daily-sale', ticketTier: 'Premium' } : {}),
+      };
+
       const res = await postToGas({ action: 'saveProduct', product: newProduct });
       if (res?.ok) {
         productsState[newId] = newProduct;
@@ -967,7 +973,7 @@ import { SITE_TITLE } from '../consts';
     setTimeout(() => document.getElementById('promo-feedback-msg')?.classList.add('hidden'), 2500);
   });
 
-  // --- Pengaturan Pesan Pop-Up ---
+  // --- Pengaturan Pesan Pop-Up (tanpa menimpa adminPin) ---
   document.getElementById('form-popup-settings')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     settingsState.mascotEnabled = (document.getElementById('set-mascot-enabled') as HTMLInputElement).checked;
@@ -975,7 +981,16 @@ import { SITE_TITLE } from '../consts';
     settingsState.mascotDesc = (document.getElementById('set-mascot-desc') as HTMLTextAreaElement).value.trim();
     settingsState.successTitle = (document.getElementById('set-success-title') as HTMLInputElement).value.trim();
     settingsState.successDesc = (document.getElementById('set-success-desc') as HTMLTextAreaElement).value.trim();
-    await postToGas({ action: 'saveSettings', settings: settingsState });
+    await postToGas({
+      action: 'saveSettings',
+      settings: {
+        mascotEnabled: settingsState.mascotEnabled,
+        mascotTitle: settingsState.mascotTitle,
+        mascotDesc: settingsState.mascotDesc,
+        successTitle: settingsState.successTitle,
+        successDesc: settingsState.successDesc,
+      },
+    });
     document.getElementById('popup-feedback-msg')?.classList.remove('hidden');
     setTimeout(() => document.getElementById('popup-feedback-msg')?.classList.add('hidden'), 2500);
   });

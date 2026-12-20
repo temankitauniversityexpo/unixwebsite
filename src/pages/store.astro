@@ -677,8 +677,9 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       let premCount = 0;
       let premUnitPrice = 0;
       items.forEach((it) => {
-        if (it.product.ticketTier === 'VIP') vipCount += it.qty;
-        if (it.product.ticketTier === 'Premium') {
+        const tier = String(it.product.ticketTier || '').toLowerCase();
+        if (tier === 'vip') vipCount += it.qty;
+        if (tier === 'premium') {
           premCount += it.qty;
           premUnitPrice = it.product.price;
         }
@@ -691,7 +692,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         promoLabel = 'Promo Trio Party (Diskon 10% untuk 3 Tiket Premium)';
       }
       if (vipCount >= 2) {
-        const vipItem = items.find((it) => it.product.ticketTier === 'VIP');
+        const vipItem = items.find((it) => String(it.product.ticketTier || '').toLowerCase() === 'vip');
         const vipDiscount = (vipItem ? vipItem.product.price : 0) * 2 * 0.05;
         discount += vipDiscount;
         promoLabel += (promoLabel ? ' + ' : '') + 'Promo Duo Ambisius (Diskon 5% untuk 2 Tiket VIP)';
@@ -902,7 +903,9 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     hideModal();
 
     if (isTicket) {
-      const hasEarlyBird = items.some((it) => it.product.ticketType === 'early-bird');
+      const hasEarlyBird = items.some((it) =>
+        String(it.product.ticketType || '').toLowerCase().includes('early')
+      );
       window.open(
         hasEarlyBird
           ? 'https://docs.google.com/forms/d/e/1FAIpQLSeWpHwBAtkFn-ZlIclrqSXdLPJz73slH-ymAVGSqGINCwf_fg/viewform?pli=1'
