@@ -30,13 +30,13 @@ import doc8 from '../assets/doch.jpg';
 import doc9 from '../assets/doci.jpg';
 import doc10 from '../assets/docj.jpg';
 
-// Logo Kampus untuk Testimoni Video (format: Logo_Nama.jpg di folder src/assets/)
+// Logo Kampus PNG (tanpa bingkai lingkaran)
 import logoIPB from '../assets/testimoni/Logo_IPB.png';
 import logoUI from '../assets/testimoni/Logo_UI.png';
-import logoITB from "../assets/testimoni/Logo_ITB.png";
+import logoITB from '../assets/testimoni/Logo_ITB.png';
 import logoUnand from '../assets/testimoni/Logo_Unand.png';
 import logoUnpad from '../assets/testimoni/Logo_Unpad.png';
-import logoUndip from "../assets/testimoni/Logo_Undip.png";
+import logoUndip from '../assets/testimoni/Logo_Undip.png';
 
 // ==========================================
 // 2. DATA 6 PILIHAN PETAK CEPAT
@@ -127,17 +127,28 @@ const testimonialsText = [
 ];
 
 // ==========================================
-// 4. DATA VIDEO TESTIMONI
-// File video format Nama_Keterangan.mp4 di folder public/videos/
+// 4. HELPER & DATA VIDEO TESTIMONI YOUTUBE
+// Isi properti `youtube` dengan link YouTube atau ID video (11 karakter)
 // ==========================================
-const videoTestimonials = [
+function getYouTubeId(urlOrId: string): string {
+  const trimmed = (urlOrId || '').trim();
+  if (!trimmed) return '';
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+  const match = trimmed.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : '';
+}
+
+const rawVideoTestimonials = [
   {
     id: '1',
     name: 'Alentio Ghany Pahlevi',
     role: 'as Peserta Bedah Kampus',
     campus: 'Universitas Indonesia',
     logo: logoUI,
-    video: '/videos/Alentio_Testimoni.mp4',
+    youtube: 'GANTI_DENGAN_LINK_ATAU_ID_YOUTUBE_1',
   },
   {
     id: '2',
@@ -145,7 +156,7 @@ const videoTestimonials = [
     role: 'as Volunteer UNIX 2026',
     campus: 'Universitas Negeri Padang',
     logo: logoITB,
-    video: '/videos/Kina_Testimoni.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
   {
     id: '3',
@@ -153,7 +164,7 @@ const videoTestimonials = [
     role: 'as Peserta UNIX 2025',
     campus: 'IPB University',
     logo: logoIPB,
-    video: '/videos/Nayla_IPB.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
   {
     id: '4',
@@ -161,7 +172,7 @@ const videoTestimonials = [
     role: 'as Volunteer UNIX',
     campus: 'Universitas Andalas',
     logo: logoUnand,
-    video: '/videos/Jovan_Testimoni.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
   {
     id: '5',
@@ -169,7 +180,7 @@ const videoTestimonials = [
     role: 'as Volunteer Divisi Acara',
     campus: 'Universitas Padjadjaran',
     logo: logoUnpad,
-    video: '/videos/Rifqi_Testimoni.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
   {
     id: '6',
@@ -177,7 +188,7 @@ const videoTestimonials = [
     role: 'as Peserta Mentoring',
     campus: 'Institut Pertanian Bogor',
     logo: logoIPB,
-    video: '/videos/Musthafa_Testimoni.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
   {
     id: '7',
@@ -185,9 +196,18 @@ const videoTestimonials = [
     role: 'as Peserta Try Out',
     campus: 'Universitas Diponegoro',
     logo: logoUndip,
-    video: '/videos/Dinda_Testimoni.mp4',
+    youtube: 'https://youtu.be/2BzJ1SqPuv0',
   },
 ];
+
+const videoTestimonials = rawVideoTestimonials.map((item) => {
+  const youtubeId = getYouTubeId(item.youtube);
+  return {
+    ...item,
+    youtubeId,
+    thumbnailUrl: youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg` : '',
+  };
+});
 
 // ==========================================
 // 5. DATA TIMELINE ULAR (12 AGENDA)
@@ -445,7 +465,7 @@ const docPhotos = [
       </section>
 
       <!-- ==========================================
-           BAGIAN 5: TESTIMONI VIDEO
+           BAGIAN 5: TESTIMONI VIDEO (YOUTUBE)
            ========================================== -->
       <section class="section-video-testimonials">
         <div class="site-container">
@@ -468,20 +488,22 @@ const docPhotos = [
                   data-name={vid.name}
                   data-role={vid.role}
                   data-campus={vid.campus}
-                  data-video={vid.video}
+                  data-youtube-id={vid.youtubeId}
                 >
-                  <!-- Frame statis video diblur sebagai background (tidak bergerak) -->
-                  <video
-                    class="video-thumb-blur"
-                    src={`${vid.video}#t=0.5`}
-                    muted
-                    playsinline
-                    preload="metadata"
-                    aria-hidden="true"
-                  ></video>
+                  <!-- Thumbnail statis dari YouTube diblur sebagai background -->
+                  {vid.thumbnailUrl && (
+                    <img
+                      class="video-thumb-blur"
+                      src={vid.thumbnailUrl}
+                      alt=""
+                      loading="lazy"
+                      draggable="false"
+                      aria-hidden="true"
+                    />
+                  )}
                   <div class="video-thumb-overlay"></div>
 
-                  <!-- Logo kampus + nama kampus di atas background blur -->
+                  <!-- Logo kampus PNG polos (tanpa bingkai lingkaran) + nama kampus -->
                   <div class="campus-overlay-content">
                     <Image src={vid.logo} alt={`Logo ${vid.campus}`} class="campus-logo-img" />
                     <p class="campus-logo-name">{vid.campus}</p>
@@ -590,7 +612,7 @@ const docPhotos = [
     </main>
 
     <!-- ==========================================
-         MODAL POPUP TESTIMONI
+         MODAL POPUP TESTIMONI YOUTUBE
          ========================================== -->
     <div class="video-modal-backdrop" id="video-modal" aria-hidden="true">
       <div class="video-modal-dialog">
@@ -627,7 +649,7 @@ const docPhotos = [
 
 <script>
   // ==========================================
-  // LOGIK MODAL VIDEO TESTIMONI
+  // LOGIK MODAL VIDEO YOUTUBE + AUTO-CLOSE
   // ==========================================
   const modal = document.getElementById('video-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -635,6 +657,34 @@ const docPhotos = [
   const modalName = document.getElementById('modal-name');
   const modalCampus = document.getElementById('modal-campus');
   const scrollVideosWrapper = document.getElementById('scroll-videos');
+
+  let ytPlayer: any = null;
+  let ytApiPromise: Promise<void> | null = null;
+
+  function loadYouTubeApi(): Promise<void> {
+    const win = window as any;
+    if (win.YT && win.YT.Player) {
+      return Promise.resolve();
+    }
+    if (ytApiPromise) return ytApiPromise;
+
+    ytApiPromise = new Promise((resolve) => {
+      const prevCallback = win.onYouTubeIframeAPIReady;
+      win.onYouTubeIframeAPIReady = () => {
+        if (typeof prevCallback === 'function') prevCallback();
+        resolve();
+      };
+
+      const existingScript = document.querySelector('script[src="https://www.youtube.com/iframe_api"]');
+      if (!existingScript) {
+        const script = document.createElement('script');
+        script.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(script);
+      }
+    });
+
+    return ytApiPromise;
+  }
 
   let pointerDownX = 0;
   let isSwipingVideo = false;
@@ -651,7 +701,7 @@ const docPhotos = [
   });
 
   // Event delegation agar kartu hasil clone infinite-scroll tetap bisa diklik
-  scrollVideosWrapper?.addEventListener('click', (e) => {
+  scrollVideosWrapper?.addEventListener('click', async (e) => {
     if (isSwipingVideo) return;
 
     const target = e.target as HTMLElement | null;
@@ -661,48 +711,59 @@ const docPhotos = [
     const name = trigger.getAttribute('data-name') || 'Testimoni';
     const role = trigger.getAttribute('data-role') || '';
     const campus = trigger.getAttribute('data-campus') || '';
-    const videoSrc = trigger.getAttribute('data-video') || '';
+    const youtubeId = trigger.getAttribute('data-youtube-id') || '';
 
     if (modalName) modalName.textContent = name;
     if (modalCampus) modalCampus.textContent = role ? `${role} • ${campus}` : campus;
 
-    if (videoPlayerContainer) {
-      if (videoSrc) {
-        videoPlayerContainer.innerHTML = '';
-        const videoEl = document.createElement('video');
-        videoEl.src = videoSrc;
-        videoEl.controls = true;
-        videoEl.autoplay = true;
-        videoEl.playsInline = true;
-        videoEl.className = 'modal-video-element';
-
-        // Otomatis tutup popup setelah video selesai diputar
-        videoEl.addEventListener('ended', closeModal);
-
-        videoPlayerContainer.appendChild(videoEl);
-        videoEl.play().catch(() => {
-          // Jika browser memblokir autoplay bersuara, user tetap bisa menekan play
-        });
-      } else {
-        videoPlayerContainer.innerHTML = `
-          <div class="modal-no-video">
-            <h3 style="margin: 0 0 0.3rem 0; color: #ffffff; font-size: 1.2rem;">Video Belum Tersedia</h3>
-            <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">File video testimoni belum ditambahkan.</p>
-          </div>
-        `;
-      }
-    }
+    if (!videoPlayerContainer) return;
 
     modal?.classList.add('active');
     modal?.setAttribute('aria-hidden', 'false');
+
+    if (!youtubeId) {
+      videoPlayerContainer.innerHTML = `
+        <div class="modal-no-video">
+          <h3 style="margin: 0 0 0.3rem 0; color: #ffffff; font-size: 1.2rem;">Video Belum Tersedia</h3>
+          <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">Link atau ID YouTube untuk testimoni ini belum ditambahkan.</p>
+        </div>
+      `;
+      return;
+    }
+
+    videoPlayerContainer.innerHTML = '<div id="yt-popup-player" class="modal-video-element"></div>';
+
+    await loadYouTubeApi();
+
+    // Pastikan modal masih terbuka setelah API selesai dimuat
+    if (!modal?.classList.contains('active')) return;
+
+    const YT = (window as any).YT;
+    ytPlayer = new YT.Player('yt-popup-player', {
+      videoId: youtubeId,
+      width: '100%',
+      height: '100%',
+      playerVars: {
+        autoplay: 1,
+        rel: 0,
+        modestbranding: 1,
+        playsinline: 1,
+      },
+      events: {
+        onStateChange: (event: any) => {
+          // YT.PlayerState.ENDED === 0 -> otomatis tutup popup
+          if (event.data === YT.PlayerState.ENDED) {
+            closeModal();
+          }
+        },
+      },
+    });
   });
 
   function closeModal() {
-    const activeVideo = videoPlayerContainer?.querySelector('video');
-    if (activeVideo) {
-      activeVideo.pause();
-      activeVideo.removeAttribute('src');
-      activeVideo.load();
+    if (ytPlayer && typeof ytPlayer.destroy === 'function') {
+      ytPlayer.destroy();
+      ytPlayer = null;
     }
     modal?.classList.remove('active');
     modal?.setAttribute('aria-hidden', 'true');
@@ -1445,14 +1506,14 @@ const docPhotos = [
     gap: 0.55rem;
   }
 
+  /* Logo PNG polos tanpa bingkai lingkaran */
   .campus-logo-img {
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 2px solid #ffffff;
-    background-color: #ffffff;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    width: auto;
+    height: 68px;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
     transition: transform 0.25s ease;
   }
 
@@ -1676,7 +1737,7 @@ const docPhotos = [
   .video-modal-dialog {
     background: #0f172a;
     width: 100%;
-    max-width: 640px;
+    max-width: 720px;
     border-radius: 18px;
     overflow: hidden;
     position: relative;
@@ -1709,17 +1770,18 @@ const docPhotos = [
 
   .video-player-wrapper {
     width: 100%;
-    height: 360px;
+    aspect-ratio: 16 / 9;
     background: #000000;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
+  .video-player-wrapper :global(iframe),
   .modal-video-element {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    border: none;
     display: block;
     background: #000000;
   }
