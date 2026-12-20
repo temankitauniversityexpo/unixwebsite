@@ -96,8 +96,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
           <div id="catalog-container"></div>
 
           <div class="empty-catalog-state hidden" id="empty-catalog-state">
-            <p class="empty-catalog-title">Produk tidak ditemukan</p>
-            <p class="empty-catalog-desc">Coba gunakan kata kunci lain atau pilih kategori "Semua Produk".</p>
+            <p class="empty-catalog-title" id="empty-catalog-title">Produk tidak ditemukan</p>
+            <p class="empty-catalog-desc" id="empty-catalog-desc">Coba gunakan kata kunci lain atau pilih kategori "Semua Produk".</p>
           </div>
         </div>
       </section>
@@ -345,31 +345,9 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     successDesc: string;
   }
 
-  const GAS_URL = 'https://https://script.google.com/macros/s/AKfycbyxBVTBW1VzsLSThgUEvod5KStkAfvJ1dNvDKhAY3a0XOe7udzcXMWbQ64GG0Xf_xss/exec';
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyxBVTBW1VzsLSThgUEvod5KStkAfvJ1dNvDKhAY3a0XOe7udzcXMWbQ64GG0Xf_xss/exec';
   const DANUS_AUTH_KEY = 'unix_danus_pin_verified';
   const CATEGORY_ORDER = ['Tiket UNIX', 'Makanan & Snack', 'Minuman', 'Premium Akun'];
-
-  const defaultProducts: Product[] = [
-    { id: 't-eb-vip', name: 'Tiket Early Bird - VIP', category: 'Tiket UNIX', price: 55000, ticketType: 'early-bird', ticketTier: 'VIP', stock: 50, desc: 'Akses VIP barisan depan, Goodie Bag eksklusif, & Sertifikat' },
-    { id: 't-eb-prem', name: 'Tiket Early Bird - Premium', category: 'Tiket UNIX', price: 45000, ticketType: 'early-bird', ticketTier: 'Premium', stock: 100, desc: 'Akses reguler seluruh rangkaian expo & e-sertifikat' },
-    { id: 't-ds-vip', name: 'Tiket Daily Sale - VIP', category: 'Tiket UNIX', price: 70000, ticketType: 'daily-sale', ticketTier: 'VIP', stock: 50, desc: 'Akses VIP barisan depan, Goodie Bag eksklusif, & Sertifikat' },
-    { id: 't-ds-prem', name: 'Tiket Daily Sale - Premium', category: 'Tiket UNIX', price: 60000, ticketType: 'daily-sale', ticketTier: 'Premium', stock: 100, desc: 'Akses reguler seluruh rangkaian expo & e-sertifikat' },
-    { id: 'm-gabin', name: 'Gabin Es Krim', category: 'Makanan & Snack', price: 12000, stock: 30, desc: 'Kombinasi biskuit gabin gurih & renyah dengan isian es krim manis' },
-    { id: 'm-sand-daging', name: 'Sandwich Daging', category: 'Makanan & Snack', price: 12000, stock: 25, desc: 'Roti lapis tebal dengan isian daging sapi olahan premium & selada' },
-    { id: 'm-sand-sosis', name: 'Sandwich Sosis', category: 'Makanan & Snack', price: 10000, stock: 25, desc: 'Roti lapis empuk dipadu sosis bakar lezat dan saus spesial' },
-    { id: 'm-kebab-daging', name: 'Kebab Daging', category: 'Makanan & Snack', price: 12000, stock: 30, desc: 'Kulit tortilla lembut dengan gulungan daging sapi gurih dan saus mayo' },
-    { id: 'm-kebab-beef', name: 'Kebab Slice Beef', category: 'Makanan & Snack', price: 10000, stock: 20, desc: 'Kebab istimewa dengan irisan slice beef berlimpah dan bumbu rempah' },
-    { id: 'd-milk-ori', name: 'Susu Murni by Milkbro - Original', category: 'Minuman', price: 10000, stock: 40, desc: '100% Susu sapi murni segar tanpa pemanis buatan rasa original' },
-    { id: 'd-milk-straw', name: 'Susu Murni by Milkbro - Strawberry', category: 'Minuman', price: 10000, stock: 30, desc: 'Susu murni segar berpadu sari buah strawberry manis menyegarkan' },
-    { id: 'd-milk-melon', name: 'Susu Murni by Milkbro - Melon', category: 'Minuman', price: 10000, stock: 30, desc: 'Susu murni segar aroma buah melon harum dan creamy' },
-    { id: 'd-milk-choc', name: 'Susu Murni by Milkbro - Coklat', category: 'Minuman', price: 10000, stock: 40, desc: 'Susu murni rasa coklat pekat yang legit dan nikmat' },
-    { id: 'd-milk-vanilla', name: 'Susu Murni by Milkbro - Vanilla', category: 'Minuman', price: 10000, stock: 30, desc: 'Susu murni rasa vanilla klasik yang lembut dan lezat' },
-    { id: 'd-milk-mangga', name: 'Susu Murni by Milkbro - Mangga', category: 'Minuman', price: 10000, stock: 30, desc: 'Susu murni sari mangga tropis segar cocok diminum dingin' },
-    { id: 'pa-canva-life', name: 'Canva Pro Lifetime (Education)', category: 'Premium Akun', price: 20000, stock: 50, desc: 'Akses penuh fitur Canva Pro Lifetime via undangan team/education' },
-    { id: 'pa-canva-1m', name: 'Canva Pro 1 Bulan', category: 'Premium Akun', price: 8000, stock: 50, desc: 'Langganan Canva Pro aktif 30 hari penuh bergaransi' },
-    { id: 'pa-capcut-pvt', name: 'CapCut Pro 1 Bulan - Private', category: 'Premium Akun', price: 38000, stock: 30, desc: 'Akun private CapCut Pro 30 hari tanpa batasan login bersama' },
-    { id: 'pa-capcut-shr', name: 'CapCut Pro 1 Bulan - Sharing', category: 'Premium Akun', price: 25000, stock: 30, desc: 'Akun sharing CapCut Pro 30 hari hemat dan fungsional' },
-  ];
 
   const defaultSettings: StoreSettings = {
     adminPin: 'A1B2C3',
@@ -386,6 +364,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   let activeCategory = 'Semua Produk';
   let activeSearchQuery = '';
   let currentCart: Record<string, { product: Product; qty: number }> = {};
+  let fetchError = false;
 
   const escapeHtml = (str: string) =>
     String(str)
@@ -443,13 +422,14 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
   const syncFromSpreadsheet = async () => {
     const loadingEl = document.getElementById('catalog-loading');
+    fetchError = false;
     try {
       const res = await fetch(`${GAS_URL}?t=${Date.now()}`);
       const data = await res.json();
 
-      // Products
-      if (Array.isArray(data.products) && data.products.length > 0) {
-        productsState = {};
+      // Products murni dari Spreadsheet / admindanus
+      productsState = {};
+      if (Array.isArray(data.products)) {
         data.products.forEach((p: any) => {
           productsState[p.id] = {
             id: String(p.id),
@@ -464,9 +444,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
             isCustom: Boolean(p.isCustom),
           };
         });
-      } else {
-        productsState = {};
-        defaultProducts.forEach((p) => (productsState[p.id] = { ...p }));
       }
 
       // Promos
@@ -496,8 +473,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       }
     } catch (err) {
       console.error('Gagal mengambil data Spreadsheet:', err);
+      fetchError = true;
       productsState = {};
-      defaultProducts.forEach((p) => (productsState[p.id] = { ...p }));
     } finally {
       loadingEl?.classList.add('hidden');
       renderCatalogGrid();
@@ -605,6 +582,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   const renderCatalogGrid = () => {
     const container = document.getElementById('catalog-container');
     const emptyState = document.getElementById('empty-catalog-state');
+    const emptyTitle = document.getElementById('empty-catalog-title');
+    const emptyDesc = document.getElementById('empty-catalog-desc');
     if (!container) return;
 
     Object.keys(currentCart).forEach((cartId) => {
@@ -620,7 +599,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     });
     updateCartBar();
 
-    const filteredItems = Object.values(productsState).filter((p) => {
+    const allProducts = Object.values(productsState);
+    const filteredItems = allProducts.filter((p) => {
       const matchesCat = activeCategory === 'Semua Produk' || p.category === activeCategory;
       const matchesSearch = activeSearchQuery === '' || p.name.toLowerCase().includes(activeSearchQuery);
       return matchesCat && matchesSearch;
@@ -628,6 +608,16 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
     if (filteredItems.length === 0) {
       container.innerHTML = '';
+      if (fetchError) {
+        if (emptyTitle) emptyTitle.textContent = 'Gagal memuat katalog produk';
+        if (emptyDesc) emptyDesc.textContent = 'Periksa koneksi internet atau coba muat ulang halaman.';
+      } else if (allProducts.length === 0) {
+        if (emptyTitle) emptyTitle.textContent = 'Belum ada produk tersedia';
+        if (emptyDesc) emptyDesc.textContent = 'Produk akan muncul otomatis setelah ditambahkan melalui Admin Dana Usaha.';
+      } else {
+        if (emptyTitle) emptyTitle.textContent = 'Produk tidak ditemukan';
+        if (emptyDesc) emptyDesc.textContent = 'Coba gunakan kata kunci lain atau pilih kategori "Semua Produk".';
+      }
       emptyState?.classList.remove('hidden');
       return;
     }
