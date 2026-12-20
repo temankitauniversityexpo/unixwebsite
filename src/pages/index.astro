@@ -30,6 +30,18 @@ import doc8 from '../assets/doch.jpg';
 import doc9 from '../assets/doci.jpg';
 import doc10 from '../assets/docj.jpg';
 
+// 10 Foto Profil "Apa Kata Mereka" (format: pp1.png - pp10.png di src/assets/)
+import pp1 from '../assets/testimoni/pp1.png';
+import pp2 from '../assets/testimoni/pp2.png';
+import pp3 from '../assets/testimoni/pp3.png';
+import pp4 from '../assets/testimoni/pp4.png';
+import pp5 from '../assets/testimoni/pp5.png';
+import pp6 from '../assets/testimoni/pp6.png';
+import pp7 from '../assets/testimoni/pp7.png';
+import pp8 from '../assets/testimoni/pp8.png';
+import pp9 from '../assets/testimoni/pp9.png';
+import pp10 from '../assets/testimoni/pp10.png';
+
 // Logo Kampus PNG (tanpa bingkai lingkaran)
 import logoIPB from '../assets/testimoni/Logo_IPB.png';
 import logoUI from '../assets/testimoni/Logo_UI.png';
@@ -37,6 +49,7 @@ import logoITB from '../assets/testimoni/Logo_ITB.png';
 import logoUnand from '../assets/testimoni/Logo_Unand.png';
 import logoUnpad from '../assets/testimoni/Logo_Unpad.png';
 import logoUndip from '../assets/testimoni/Logo_Undip.png';
+import logoUINSTS from '../assets/testimoni/Logo_UINSTS.png';
 
 // ==========================================
 // 2. DATA 6 PILIHAN PETAK CEPAT
@@ -52,6 +65,7 @@ const quickBoxes = [
 
 // ==========================================
 // 3. DATA APA KATA MEREKA (10 ORANG BERBEDA)
+// themeBg / themeBorder / themeAccent menyesuaikan warna logo kampus
 // ==========================================
 const testimonialsText = [
   {
@@ -60,6 +74,11 @@ const testimonialsText = [
     role: 'Peserta TemanKita University Expo 2025',
     campus: 'UIN Sulthan Thaha Saifuddin',
     message: 'UNIX bukan sekadar ruang pertemuan, melainkan salah satu bentuk perjuangan untuk lebih mengenal kampus impian.',
+    photo: pp1,
+    logo: logoUINSTS,
+    themeBg: '#ecfdf5',
+    themeBorder: '#10b981',
+    themeAccent: '#047857',
   },
   {
     id: 2,
@@ -67,6 +86,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp2,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 3,
@@ -74,6 +98,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp3,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 4,
@@ -81,6 +110,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp4,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 5,
@@ -88,6 +122,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp5,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 6,
@@ -95,6 +134,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp6,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 7,
@@ -102,6 +146,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp7,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 8,
@@ -109,6 +158,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp8,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 9,
@@ -116,6 +170,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp9,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
   {
     id: 10,
@@ -123,6 +182,11 @@ const testimonialsText = [
     role: '...',
     campus: 'Coming Soon',
     message: '...',
+    photo: pp10,
+    logo: null,
+    themeBg: '#f8fafc',
+    themeBorder: '#cbd5e1',
+    themeAccent: '#12055f',
   },
 ];
 
@@ -393,13 +457,13 @@ const docPhotos = [
         <div class="infinite-scroll-wrapper" id="scroll-testimonials" data-speed="1.2">
           <div class="infinite-scroll-track">
             {testimonialsText.map((item) => (
-              <div class="bubble-card">
+              <div
+                class="bubble-card"
+                style={`--card-bg: ${item.themeBg}; --card-border: ${item.themeBorder}; --card-accent: ${item.themeAccent};`}
+              >
                 <div class="bubble-header">
-                  <!-- Avatar Anonim SVG -->
-                  <div class="bubble-avatar-anon">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                    </svg>
+                  <div class="bubble-avatar-wrap">
+                    <Image src={item.photo} alt={item.name} class="bubble-avatar-img" />
                   </div>
                   <div class="bubble-identity">
                     <h4 class="bubble-name">{item.name}</h4>
@@ -407,6 +471,16 @@ const docPhotos = [
                   </div>
                 </div>
                 <p class="bubble-quote">“{item.message}”</p>
+
+                {/* Logo kampus 1/4 di ujung kanan bawah */}
+                {item.logo && (
+                  <Image
+                    src={item.logo}
+                    alt={`Logo ${item.campus}`}
+                    class="bubble-corner-logo"
+                    aria-hidden="true"
+                  />
+                )}
               </div>
             ))}
           </div>
@@ -735,7 +809,6 @@ const docPhotos = [
 
     await loadYouTubeApi();
 
-    // Pastikan modal masih terbuka setelah API selesai dimuat
     if (!modal?.classList.contains('active')) return;
 
     const YT = (window as any).YT;
@@ -751,7 +824,6 @@ const docPhotos = [
       },
       events: {
         onStateChange: (event: any) => {
-          // YT.PlayerState.ENDED === 0 -> otomatis tutup popup
           if (event.data === YT.PlayerState.ENDED) {
             closeModal();
           }
@@ -1301,9 +1373,12 @@ const docPhotos = [
   }
 
   .bubble-card {
+    position: relative;
+    overflow: hidden;
     width: 320px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    min-height: 175px;
+    background: var(--card-bg, #ffffff);
+    border: 1.5px solid var(--card-border, #e2e8f0);
     border-radius: 16px;
     padding: 1.3rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
@@ -1311,31 +1386,33 @@ const docPhotos = [
     flex-direction: column;
     justify-content: space-between;
     flex-shrink: 0;
+    box-sizing: border-box;
   }
 
   .bubble-header {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     gap: 0.85rem;
     margin-bottom: 0.85rem;
   }
 
-  .bubble-avatar-anon {
-    width: 48px;
-    height: 48px;
+  .bubble-avatar-wrap {
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--card-accent, #12055f);
     background-color: #e2e8f0;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #12055f;
     flex-shrink: 0;
   }
 
-  .bubble-avatar-anon svg {
-    width: 28px;
-    height: 28px;
+  .bubble-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .bubble-identity {
@@ -1352,17 +1429,33 @@ const docPhotos = [
 
   .bubble-campus {
     font-size: 0.8rem;
-    color: #12055f;
+    color: var(--card-accent, #12055f);
     font-weight: 600;
     margin: 0.15rem 0 0 0;
   }
 
   .bubble-quote {
+    position: relative;
+    z-index: 2;
     font-size: 0.88rem;
-    color: #475569;
+    color: #334155;
     line-height: 1.55;
     margin: 0;
+    padding-right: 1.5rem;
     font-style: italic;
+  }
+
+  /* Logo kampus 1/4 di ujung kanan bawah */
+  .bubble-corner-logo {
+    position: absolute;
+    right: -36px;
+    bottom: -36px;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .fullwidth-why-section {
