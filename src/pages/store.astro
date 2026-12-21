@@ -33,7 +33,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
           <div class="squad-pass-header text-center">
             <p class="section-eyebrow">Penawaran Spesial Tiket</p>
             <h2 class="squad-title">Promo Diskon Squad Pass</h2>
-            <p class="squad-sub">Hemat pembelian bareng teman-temanmu (promo diterapkan otomatis sesuai promo aktif saat checkout).</p>
+            <p class="squad-sub">Hemat pembelian bareng teman-temanmu (promo diterapkan 1x sesuai jumlah, tidak berlaku kelipatan).</p>
           </div>
 
           <div class="squad-cards-grid" id="promo-cards-grid">
@@ -191,10 +191,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
               <span id="modal-subtotal-val">Rp 0</span>
             </div>
 
-            <div class="order-discount-notice hidden" id="modal-discount-box">
-              <span class="discount-notice-title" id="discount-title"></span>
-              <span class="discount-notice-amount" id="discount-amount"></span>
-            </div>
+            <div class="order-discount-notice hidden" id="modal-discount-box"></div>
 
             <div class="order-grand-total-row">
               <span>Total Tagihan:</span>
@@ -323,6 +320,12 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     description: string;
     theme: 'navy' | 'yellow';
     sortOrder: number;
+  }
+
+  interface AppliedPromo {
+    label: string;
+    discount: number;
+    isPercent: boolean;
   }
 
   interface StoreSettings {
@@ -668,13 +671,14 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     attachCardEventListeners();
   };
 
-  // Evaluasi aturan promo secara dinamis dari data promosState (Spreadsheet / admindanus)
-  // - Diskon % atau nominal Rp => memotong Total Tagihan
-  // - Promo "Gratis ..." (mis. Berlima Gratis Photobox) => bonus "Gratis" TANPA memotong harga
+  // Evaluasi aturan promo dari Spreadsheet / admindanus:
+  // - Hanya berlaku 1x sesuai jumlah minimalnya (TIDAK berlaku kelipatan)
+  // - Jika ada "%" => pengurangan harga pada jumlah minQty saja
+  // - Jika TIDAK ada "%" => TIDAK memotong harga, di kolom harga ditulis "Gratis"
   const evaluatePromoForItems = (
     promo: Promo,
     items: Array<{ product: Product; qty: number }>
-  ): { discount: number; isBonus: boolean; targetKey: string } => {
+  ): { qualified: boolean; discount: number; isPercent: boolean; minQty: number; targetKey: string } => {
     const title = String(promo.dealTitle || '').toLowerCase();
     const desc = String(promo.description || '').toLowerCase();
     const combined = `${title} ${desc}`;
@@ -710,7 +714,9 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       matchedItems = items.filter((it) => it.product.category === 'Premium Akun');
     }
 
-    if (matchedItems.length === 0) return { discount: 0, isBonus: false, targetKey };
+    if (matchedItems.length === 0) {
+      return { qualified: false, discount: 0, isPercent: false, minQty: 1, targetKey };
+    }
 
     const matchedQty = matchedItems.reduce((sum, it) => sum + it.qty, 0);
     const matchedSubtotal = matchedItems.reduce((sum, it) => sum + it.product.price * it.qty, 0);
@@ -733,31 +739,21 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       minQty = 5;
     }
 
-    if (matchedQty < minQty) return { discount: 0, isBonus: false, targetKey };
+    if (matchedQty < minQty) {
+      return { qualified: false, discount: 0, isPercent: false, minQty, targetKey };
+    }
 
-    // 1. Cek pola Diskon Persen (mis. "Diskon 10%")
+    // Jika ada "%" => pengurangan harga HANYA untuk minQty (tidak berlaku kelipatan)
     const percentMatch = title.match(/(\d+(?:[.,]\d+)?)\s*%/) || desc.match(/(\d+(?:[.,]\d+)?)\s*%/);
     if (percentMatch) {
       const pct = parseFloat(percentMatch[1].replace(',', '.'));
-      const baseAmount = desc.includes('1x') ? Math.min(matchedSubtotal, lowestUnitPrice * minQty) : matchedSubtotal;
+      const baseAmount = Math.min(matchedSubtotal, lowestUnitPrice * minQty);
       const discount = Math.round(baseAmount * (pct / 100));
-      return { discount, isBonus: false, targetKey };
+      return { qualified: discount > 0, discount, isPercent: true, minQty, targetKey };
     }
 
-    // 2. Cek pola Diskon Nominal Rupiah (mis. "Diskon Rp 10.000")
-    const rpMatch = title.match(/rp\.?\s*([\d.,]+)/i) || desc.match(/(?:potongan|diskon)\s*rp\.?\s*([\d.,]+)/i);
-    if (rpMatch) {
-      const amount = parseInt(rpMatch[1].replace(/[^\d]/g, ''), 10) || 0;
-      const discount = Math.min(matchedSubtotal, amount);
-      return { discount, isBonus: false, targetKey };
-    }
-
-    // 3. Cek pola Bonus / "Gratis ..." (mis. "Berlima Gratis Photobox") -> TIDAK memotong harga
-    if (combined.includes('gratis') || combined.includes('bonus') || combined.includes('free')) {
-      return { discount: 0, isBonus: true, targetKey };
-    }
-
-    return { discount: 0, isBonus: false, targetKey };
+    // Jika tidak ada "%" => bonus/benefit non-diskon (ditulis "Gratis", tanpa memotong harga)
+    return { qualified: true, discount: 0, isPercent: false, minQty, targetKey };
   };
 
   const calculateCartDetails = () => {
@@ -771,32 +767,42 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
     const isTicket = items.length > 0 && items[0].product.category === 'Tiket UNIX';
 
-    // Hitung diskon / bonus murni dari promosState (Spreadsheet / admindanus)
-    const bestByTarget: Record<string, { discount: number; isBonus: boolean; label: string }> = {};
+    // Pilih 1 promo terbaik (minQty tertinggi) per target agar tidak double/kelipatan
+    const bestByTarget: Record<string, AppliedPromo & { minQty: number }> = {};
     promosState.forEach((promo) => {
-      const { discount, isBonus, targetKey } = evaluatePromoForItems(promo, items);
-      if (discount > 0 || isBonus) {
-        const label = `${promo.tierLabel}${promo.dealTitle ? ` (${promo.dealTitle})` : ''}`;
-        const existing = bestByTarget[targetKey];
-        if (
-          !existing ||
-          discount > existing.discount ||
-          (discount === existing.discount && isBonus && !existing.isBonus)
-        ) {
-          bestByTarget[targetKey] = { discount, isBonus, label };
-        }
+      const { qualified, discount, isPercent, minQty, targetKey } = evaluatePromoForItems(promo, items);
+      if (!qualified) return;
+
+      const label = `${promo.tierLabel}${promo.dealTitle ? ` (${promo.dealTitle})` : ''}`;
+      const existing = bestByTarget[targetKey];
+      if (
+        !existing ||
+        minQty > existing.minQty ||
+        (minQty === existing.minQty && discount > existing.discount)
+      ) {
+        bestByTarget[targetKey] = { label, discount, isPercent, minQty };
       }
     });
 
-    const winners = Object.values(bestByTarget);
+    const appliedPromos: AppliedPromo[] = Object.values(bestByTarget).map(({ label, discount, isPercent }) => ({
+      label,
+      discount,
+      isPercent,
+    }));
+
     const discount = Math.min(
       subtotal,
-      winners.reduce((sum, w) => sum + w.discount, 0)
+      appliedPromos.reduce((sum, p) => sum + p.discount, 0)
     );
-    const hasPromo = winners.length > 0;
-    const promoLabel = winners.map((w) => w.label).join(' + ');
 
-    return { subtotal, discount, grandTotal: Math.max(0, subtotal - discount), totalQty, promoLabel, hasPromo, isTicket };
+    return {
+      subtotal,
+      discount,
+      grandTotal: Math.max(0, subtotal - discount),
+      totalQty,
+      appliedPromos,
+      isTicket,
+    };
   };
 
   const updateCartBar = () => {
@@ -890,7 +896,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   const btnProceedOrder = document.getElementById('btn-proceed-order') as HTMLButtonElement;
 
   document.getElementById('btn-trigger-order')?.addEventListener('click', () => {
-    const { totalQty, subtotal, discount, grandTotal, promoLabel, hasPromo } = calculateCartDetails();
+    const { totalQty, subtotal, grandTotal, appliedPromos } = calculateCartDetails();
     if (totalQty === 0) return;
 
     document.getElementById('checkout-form-error')?.classList.add('hidden');
@@ -901,15 +907,31 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         .join('');
     }
     document.getElementById('modal-subtotal-val')!.textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+
     const discBox = document.getElementById('modal-discount-box');
-    if (hasPromo) {
-      discBox?.classList.remove('hidden');
-      document.getElementById('discount-title')!.textContent = promoLabel;
-      document.getElementById('discount-amount')!.textContent =
-        discount > 0 ? `- Rp ${discount.toLocaleString('id-ID')}` : 'Gratis';
-    } else {
-      discBox?.classList.add('hidden');
+    if (discBox) {
+      if (appliedPromos.length > 0) {
+        discBox.innerHTML = appliedPromos
+          .map(
+            (p) => `
+              <div class="discount-notice-row">
+                <span class="discount-notice-title">${escapeHtml(p.label)}</span>
+                <span class="discount-notice-amount">${
+                  p.isPercent && p.discount > 0
+                    ? `- Rp ${p.discount.toLocaleString('id-ID')}`
+                    : 'Gratis'
+                }</span>
+              </div>
+            `
+          )
+          .join('');
+        discBox.classList.remove('hidden');
+      } else {
+        discBox.innerHTML = '';
+        discBox.classList.add('hidden');
+      }
     }
+
     document.getElementById('modal-grand-total')!.textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
 
     const qUnix = document.getElementById('modal-qris-unix');
@@ -957,7 +979,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       return;
     }
 
-    const { grandTotal, subtotal, discount, promoLabel, hasPromo, isTicket } = calculateCartDetails();
+    const { grandTotal, subtotal, appliedPromos, isTicket } = calculateCartDetails();
     const items = Object.values(currentCart);
     if (items.length === 0) return;
 
@@ -1016,12 +1038,15 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       items.forEach((it, idx) => {
         text += `${idx + 1}. ${encodeURIComponent(it.product.name)} (${it.qty}x) = Rp ${(it.product.price * it.qty).toLocaleString('id-ID')}%0A`;
       });
-      if (hasPromo) {
-        if (discount > 0) {
-          text += `• Subtotal: Rp ${subtotal.toLocaleString('id-ID')}%0A• Diskon: - Rp ${discount.toLocaleString('id-ID')} (${encodeURIComponent(promoLabel)})%0A`;
-        } else {
-          text += `• Bonus Promo: ${encodeURIComponent(promoLabel)} (Gratis)%0A`;
-        }
+      if (appliedPromos.length > 0) {
+        text += `• Subtotal: Rp ${subtotal.toLocaleString('id-ID')}%0A`;
+        appliedPromos.forEach((p) => {
+          if (p.isPercent && p.discount > 0) {
+            text += `• Diskon: - Rp ${p.discount.toLocaleString('id-ID')} (${encodeURIComponent(p.label)})%0A`;
+          } else {
+            text += `• Bonus Promo: ${encodeURIComponent(p.label)} (Gratis)%0A`;
+          }
+        });
       }
       text += `*Total Pembayaran: Rp ${grandTotal.toLocaleString('id-ID')}*%0A%0A${encodeURIComponent(payText)}%0AMohon konfirmasi pesanannya. Terima kasih!`;
       window.open(`https://wa.me/62895704906969?text=${text}`, '_blank');
@@ -1163,7 +1188,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   .order-items-list { display: flex; flex-direction: column; gap: 0.65rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 1rem; }
   .confirm-item-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
   .subtotal-row { display: flex; justify-content: space-between; font-size: 0.95rem; color: #64748b; font-weight: 700; }
-  .order-discount-notice { background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; color: #854d0e; }
+  .order-discount-notice { background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 0.75rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem; font-weight: 700; color: #854d0e; }
+  .discount-notice-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
   .order-grand-total-row { display: flex; align-items: center; justify-content: space-between; font-size: 1.1rem; color: #12055f; border-top: 1px solid #e2e8f0; padding-top: 0.75rem; }
   .order-grand-total-row strong { font-size: 1.35rem; font-weight: 950; }
   .checkout-form-container { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 1.2rem; }
