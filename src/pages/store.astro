@@ -33,24 +33,13 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
           <div class="squad-pass-header text-center">
             <p class="section-eyebrow">Penawaran Spesial Tiket</p>
             <h2 class="squad-title">Promo Diskon Squad Pass</h2>
-            <p class="squad-sub">Hemat pembelian tiket bareng teman-teman sekolahmu (potongan dihitung otomatis saat checkout).</p>
+            <p class="squad-sub">Hemat pembelian bareng teman-temanmu (potongan dihitung otomatis sesuai promo aktif saat checkout).</p>
           </div>
 
           <div class="squad-cards-grid" id="promo-cards-grid">
-            <div class="squad-card card-navy">
-              <span class="squad-tier-label text-gold">Duo Ambisius</span>
-              <h3 class="squad-deal text-white">Diskon 5%</h3>
-              <p class="squad-desc text-white">Beli minimal <strong>2 Tiket VIP</strong> langsung dapat potongan harga 5% (1x per transaksi).</p>
-            </div>
-            <div class="squad-card card-yellow">
-              <span class="squad-tier-label text-navy">Trio Party</span>
-              <h3 class="squad-deal text-navy">Diskon 10%</h3>
-              <p class="squad-desc text-navy">Beli minimal <strong>3 Tiket Premium</strong> otomatis dapat potongan 10% (1x per transaksi).</p>
-            </div>
-            <div class="squad-card card-navy">
-              <span class="squad-tier-label text-gold">Full Team</span>
-              <h3 class="squad-deal text-white">5 Gratis 1</h3>
-              <p class="squad-desc text-white">Beli minimal <strong>5 Tiket Premium</strong> gratis <strong>1 Tiket Premium</strong> ekstra.</p>
+            <div class="empty-catalog-state" style="grid-column: 1 / -1; padding: 2rem 1.5rem;">
+              <p class="empty-catalog-title">Memuat promo terbaru...</p>
+              <p class="empty-catalog-desc">Mengambil data promo aktif dari server.</p>
             </div>
           </div>
         </div>
@@ -408,7 +397,27 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
 
   const renderPromos = () => {
     const grid = document.getElementById('promo-cards-grid');
-    if (!grid || promosState.length === 0) return;
+    if (!grid) return;
+
+    if (fetchError) {
+      grid.innerHTML = `
+        <div class="empty-catalog-state" style="grid-column: 1 / -1; padding: 2rem 1.5rem;">
+          <p class="empty-catalog-title">Gagal memuat promo</p>
+          <p class="empty-catalog-desc">Periksa koneksi internet atau coba muat ulang halaman.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (promosState.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-catalog-state" style="grid-column: 1 / -1; padding: 2rem 1.5rem;">
+          <p class="empty-catalog-title">Belum ada promo aktif</p>
+          <p class="empty-catalog-desc">Promo akan muncul otomatis setelah ditambahkan melalui Admin Dana Usaha.</p>
+        </div>
+      `;
+      return;
+    }
 
     const sorted = [...promosState].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
     grid.innerHTML = sorted
@@ -452,8 +461,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
         });
       }
 
-      // Promos
-      if (Array.isArray(data.promos) && data.promos.length > 0) {
+      // Promos murni dari Spreadsheet / admindanus
+      if (Array.isArray(data.promos)) {
         promosState = data.promos.map((r: any) => ({
           id: String(r.id),
           tierLabel: String(r.tierLabel || ''),
@@ -462,7 +471,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
           theme: r.theme === 'yellow' ? 'yellow' : 'navy',
           sortOrder: Number(r.sortOrder) || 0,
         }));
-        renderPromos();
+      } else {
+        promosState = [];
       }
 
       // Settings
@@ -481,8 +491,10 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       console.error('Gagal mengambil data Spreadsheet:', err);
       fetchError = true;
       productsState = {};
+      promosState = [];
     } finally {
       loadingEl?.classList.add('hidden');
+      renderPromos();
       renderCatalogGrid();
     }
   };
@@ -656,11 +668,94 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     attachCardEventListeners();
   };
 
+  // Evaluasi aturan diskon secara dinamis dari data promosState (Spreadsheet / admindanus)
+  const evaluatePromoForItems = (
+    promo: Promo,
+    items: Array<{ product: Product; qty: number }>
+  ): { discount: number; targetKey: string } => {
+    const title = String(promo.dealTitle || '').toLowerCase();
+    const desc = String(promo.description || '').toLowerCase();
+    const combined = `${title} ${desc}`;
+
+    let targetKey = 'all';
+    let matchedItems = items;
+
+    if (desc.includes('vip') || title.includes('vip')) {
+      targetKey = 'vip';
+      matchedItems = items.filter(
+        (it) =>
+          String(it.product.ticketTier || '').toLowerCase() === 'vip' ||
+          it.product.name.toLowerCase().includes('vip')
+      );
+    } else if (desc.includes('premium') || title.includes('premium')) {
+      targetKey = 'premium';
+      matchedItems = items.filter(
+        (it) =>
+          String(it.product.ticketTier || '').toLowerCase() === 'premium' ||
+          it.product.name.toLowerCase().includes('premium')
+      );
+    } else if (desc.includes('tiket') || title.includes('tiket')) {
+      targetKey = 'tiket';
+      matchedItems = items.filter((it) => it.product.category === 'Tiket UNIX');
+    } else if (desc.includes('makanan') || desc.includes('snack')) {
+      targetKey = 'makanan';
+      matchedItems = items.filter((it) => it.product.category === 'Makanan & Snack');
+    } else if (desc.includes('minuman')) {
+      targetKey = 'minuman';
+      matchedItems = items.filter((it) => it.product.category === 'Minuman');
+    } else if (desc.includes('akun')) {
+      targetKey = 'akun';
+      matchedItems = items.filter((it) => it.product.category === 'Premium Akun');
+    }
+
+    if (matchedItems.length === 0) return { discount: 0, targetKey };
+
+    const matchedQty = matchedItems.reduce((sum, it) => sum + it.qty, 0);
+    const matchedSubtotal = matchedItems.reduce((sum, it) => sum + it.product.price * it.qty, 0);
+    const lowestUnitPrice = Math.min(...matchedItems.map((it) => it.product.price));
+
+    let minQty = 1;
+    const buyFreeMatch = combined.match(/(\d+)\s*gratis\s*(\d+)/i);
+    const minMatch = desc.match(/(?:minimal|min\.?|beli)\s*(\d+)/i);
+    if (minMatch) {
+      minQty = parseInt(minMatch[1], 10);
+    } else if (buyFreeMatch) {
+      minQty = parseInt(buyFreeMatch[1], 10);
+    }
+
+    if (matchedQty < minQty) return { discount: 0, targetKey };
+
+    // 1. Pola "X Gratis Y" / "Gratis Y"
+    const freeMatch = title.match(/gratis\s*(\d+)/i) || desc.match(/gratis\s*(\d+)/i);
+    if (freeMatch) {
+      const freeQty = parseInt(freeMatch[1], 10) || 1;
+      const discount = Math.min(matchedSubtotal, lowestUnitPrice * freeQty);
+      return { discount, targetKey };
+    }
+
+    // 2. Pola Diskon Persen (mis. "Diskon 10%")
+    const percentMatch = title.match(/(\d+(?:[.,]\d+)?)\s*%/) || desc.match(/(\d+(?:[.,]\d+)?)\s*%/);
+    if (percentMatch) {
+      const pct = parseFloat(percentMatch[1].replace(',', '.'));
+      const baseAmount = desc.includes('1x') ? Math.min(matchedSubtotal, lowestUnitPrice * minQty) : matchedSubtotal;
+      const discount = Math.round(baseAmount * (pct / 100));
+      return { discount, targetKey };
+    }
+
+    // 3. Pola Diskon Nominal Rupiah (mis. "Diskon Rp 10.000")
+    const rpMatch = title.match(/rp\.?\s*([\d.,]+)/i) || desc.match(/(?:potongan|diskon)\s*rp\.?\s*([\d.,]+)/i);
+    if (rpMatch) {
+      const amount = parseInt(rpMatch[1].replace(/[^\d]/g, ''), 10) || 0;
+      const discount = Math.min(matchedSubtotal, amount);
+      return { discount, targetKey };
+    }
+
+    return { discount: 0, targetKey };
+  };
+
   const calculateCartDetails = () => {
     let subtotal = 0;
     let totalQty = 0;
-    let discount = 0;
-    let promoLabel = '';
     const items = Object.values(currentCart);
     items.forEach((item) => {
       subtotal += item.product.price * item.qty;
@@ -668,32 +763,26 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     });
 
     const isTicket = items.length > 0 && items[0].product.category === 'Tiket UNIX';
-    if (isTicket) {
-      let vipCount = 0;
-      let premCount = 0;
-      let premUnitPrice = 0;
-      items.forEach((it) => {
-        const tier = String(it.product.ticketTier || '').toLowerCase();
-        if (tier === 'vip') vipCount += it.qty;
-        if (tier === 'premium') {
-          premCount += it.qty;
-          premUnitPrice = it.product.price;
+
+    // Hitung diskon murni dari promosState (Spreadsheet / admindanus)
+    const bestByTarget: Record<string, { discount: number; label: string }> = {};
+    promosState.forEach((promo) => {
+      const { discount, targetKey } = evaluatePromoForItems(promo, items);
+      if (discount > 0) {
+        const label = `${promo.tierLabel}${promo.dealTitle ? ` (${promo.dealTitle})` : ''}`;
+        if (!bestByTarget[targetKey] || discount > bestByTarget[targetKey].discount) {
+          bestByTarget[targetKey] = { discount, label };
         }
-      });
-      if (premCount >= 5) {
-        discount = premUnitPrice;
-        promoLabel = 'Promo Full Team (Gratis 1 Tiket Premium)';
-      } else if (premCount >= 3) {
-        discount = premUnitPrice * 3 * 0.1;
-        promoLabel = 'Promo Trio Party (Diskon 10% untuk 3 Tiket Premium)';
       }
-      if (vipCount >= 2) {
-        const vipItem = items.find((it) => String(it.product.ticketTier || '').toLowerCase() === 'vip');
-        const vipDiscount = (vipItem ? vipItem.product.price : 0) * 2 * 0.05;
-        discount += vipDiscount;
-        promoLabel += (promoLabel ? ' + ' : '') + 'Promo Duo Ambisius (Diskon 5% untuk 2 Tiket VIP)';
-      }
-    }
+    });
+
+    const winners = Object.values(bestByTarget);
+    const discount = Math.min(
+      subtotal,
+      winners.reduce((sum, w) => sum + w.discount, 0)
+    );
+    const promoLabel = winners.map((w) => w.label).join(' + ');
+
     return { subtotal, discount, grandTotal: Math.max(0, subtotal - discount), totalQty, promoLabel, isTicket };
   };
 
@@ -1054,7 +1143,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
   .modal-body-content { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
   .conflict-text { font-size: 0.95rem; line-height: 1.6; color: #334155; white-space: pre-line; margin: 0; }
   .order-items-list { display: flex; flex-direction: column; gap: 0.65rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 1rem; }
-  :global(.confirm-item-row) { display: flex; align-items: center; justify-content: space-between; font-size: 0.92rem; }
+  .confirm-item-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
   .subtotal-row { display: flex; justify-content: space-between; font-size: 0.95rem; color: #64748b; font-weight: 700; }
   .order-discount-notice { background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 0.75rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; color: #854d0e; }
   .order-grand-total-row { display: flex; align-items: center; justify-content: space-between; font-size: 1.1rem; color: #12055f; border-top: 1px solid #e2e8f0; padding-top: 0.75rem; }
