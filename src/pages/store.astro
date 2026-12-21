@@ -379,7 +379,12 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
     });
-    return res.json();
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`Respons server bukan JSON: ${text.slice(0, 120)}`);
+    }
   };
 
   const applySettingsToUI = () => {
@@ -425,7 +430,8 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     fetchError = false;
     try {
       const res = await fetch(`${GAS_URL}?t=${Date.now()}`);
-      const data = await res.json();
+      const text = await res.text();
+      const data = JSON.parse(text);
 
       // Products murni dari Spreadsheet / admindanus
       productsState = {};
@@ -549,7 +555,7 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
       <div class="product-card" id="card-${p.id}">
         <div class="product-thumb-container">
           ${p.image
-            ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="product-real-img" loading="lazy" />`
+            ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="product-real-img" loading="lazy" referrerpolicy="no-referrer" />`
             : `<div class="product-placeholder-box"><span class="placeholder-icon">📦</span><span class="placeholder-label">Gambar Menyusul</span></div>`
           }
           <div class="sold-out-overlay ${isOut ? '' : 'hidden'}">
@@ -877,7 +883,6 @@ const categories = ['Semua Produk', 'Tiket UNIX', 'Makanan & Snack', 'Minuman', 
     };
 
     try {
-      // Simpan pesanan & update stok ke Google Sheets secara real-time
       await postToGas({ action: 'addOrder', order: newOrder });
       for (const entry of items) {
         const updated = { ...entry.product, stock: Math.max(0, entry.product.stock - entry.qty) };

@@ -361,7 +361,6 @@ import { SITE_TITLE } from '../consts';
   const DANUS_AUTH_KEY = 'unix_danus_pin_verified';
   const CATEGORY_ORDER = ['Tiket UNIX', 'Makanan & Snack', 'Minuman', 'Premium Akun'];
 
-  // Proteksi Gerbang PIN
   if (sessionStorage.getItem(DANUS_AUTH_KEY) !== 'granted') {
     window.location.replace('/store');
   } else {
@@ -400,7 +399,12 @@ import { SITE_TITLE } from '../consts';
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
     });
-    return res.json();
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`Respons server bukan JSON (kemungkinan deployment belum di-update): ${text.slice(0, 120)}`);
+    }
   };
 
   const compressToBase64 = (file: File): Promise<{ base64Data: string; mimeType: string }> =>
@@ -423,28 +427,33 @@ import { SITE_TITLE } from '../consts';
           const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
           resolve({ base64Data: dataUrl.split(',')[1], mimeType: 'image/jpeg' });
         };
-        img.onerror = () => reject(new Error('Gagal memproses gambar'));
+        img.onerror = () => reject(new Error('Format gambar tidak didukung browser (gunakan JPG/PNG/WebP).'));
         img.src = ev.target?.result as string;
       };
-      reader.onerror = () => reject(new Error('Gagal membaca file'));
+      reader.onerror = () => reject(new Error('Gagal membaca file gambar dari perangkat.'));
       reader.readAsDataURL(file);
     });
 
-  const uploadImageToDrive = async (file: File, prefix: string): Promise<string | null> => {
+  const uploadImageToDrive = async (file: File, prefix: string, productId?: string): Promise<string> => {
     const { base64Data, mimeType } = await compressToBase64(file);
     const result = await postToGas({
       action: 'uploadImage',
       base64Data,
       mimeType,
       fileName: `${prefix}-${Date.now()}.jpg`,
+      ...(productId ? { productId } : {}),
     });
-    return result?.ok && result.imageUrl ? result.imageUrl : null;
+    if (!result?.ok || !result.imageUrl) {
+      throw new Error(result?.error || 'Server gagal mengembalikan URL gambar.');
+    }
+    return result.imageUrl;
   };
 
   const loadAllFromSpreadsheet = async () => {
     try {
       const res = await fetch(`${GAS_URL}?t=${Date.now()}`);
-      const data = await res.json();
+      const text = await res.text();
+      const data = JSON.parse(text);
 
       productsState = {};
       if (Array.isArray(data.products)) {
@@ -514,7 +523,7 @@ import { SITE_TITLE } from '../consts';
       <div class="img-cell-wrapper">
         <div class="img-thumb-frame ${hasImg ? 'has-photo' : 'no-photo'}">
           ${hasImg
-            ? `<img src="${escapeHtml(p.image!)}" alt="${escapeHtml(p.name)}" class="table-prod-thumb" />`
+            ? `<img src="${escapeHtml(p.image!)}" alt="${escapeHtml(p.name)}" class="table-prod-thumb" referrerpolicy="no-referrer" />`
             : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="thumb-svg-icon"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`}
         </div>
         <div class="img-cell-controls">
@@ -659,16 +668,12 @@ import { SITE_TITLE } from '../consts';
         if (label) label.textContent = 'Proses...';
 
         try {
-          const url = await uploadImageToDrive(target.files[0], id);
-          if (url) {
-            productsState[id].image = url;
-            await postToGas({ action: 'saveProduct', product: productsState[id] });
-            renderGroupedTables();
-          } else {
-            alert('Gagal upload gambar ke Google Drive. Pastikan DRIVE_FOLDER_ID sudah diisi dengan benar.');
-          }
-        } catch {
-          alert('Gagal memproses gambar.');
+          const url = await uploadImageToDrive(target.files[0], id, id);
+          productsState[id].image = url;
+          renderGroupedTables();
+        } catch (err: any) {
+          console.error('Upload error:', err);
+          alert('Gagal upload gambar: ' + (err?.message || err));
         } finally {
           target.value = '';
           if (label) label.textContent = productsState[id]?.image ? 'Ganti' : 'Upload';
@@ -750,7 +755,8 @@ import { SITE_TITLE } from '../consts';
   formAddProduct?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById('btn-submit-add-product') as HTMLButtonElement;
-    document.getElementById('add-error-msg')?.classList.add('hidden');
+    const errEl = document.getElementById('add-error-msg')!;
+    errEl.classList.add('hidden');
     document.getElementById('add-feedback-msg')?.classList.add('hidden');
 
     const name = (document.getElementById('input-prod-name') as HTMLInputElement).value.trim();
@@ -764,10 +770,10 @@ import { SITE_TITLE } from '../consts';
     submitBtn.textContent = 'Menyimpan...';
 
     const newId = `prod-${Date.now()}`;
-    let imageUrl: string | undefined;
     try {
+      let imageUrl: string | undefined;
       if (imageFile) {
-        imageUrl = (await uploadImageToDrive(imageFile, newId)) || undefined;
+        imageUrl = await uploadImageToDrive(imageFile, newId);
       }
 
       const newProduct: Product = {
@@ -790,10 +796,12 @@ import { SITE_TITLE } from '../consts';
         document.getElementById('add-feedback-msg')?.classList.remove('hidden');
         setTimeout(() => document.getElementById('add-feedback-msg')?.classList.add('hidden'), 3000);
       } else {
-        document.getElementById('add-error-msg')?.classList.remove('hidden');
+        errEl.textContent = res?.error || 'Gagal menyimpan produk.';
+        errEl.classList.remove('hidden');
       }
-    } catch {
-      document.getElementById('add-error-msg')?.classList.remove('hidden');
+    } catch (err: any) {
+      errEl.textContent = err?.message || 'Gagal menyimpan produk.';
+      errEl.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = '+ Tambahkan ke Store';
@@ -973,7 +981,7 @@ import { SITE_TITLE } from '../consts';
     setTimeout(() => document.getElementById('promo-feedback-msg')?.classList.add('hidden'), 2500);
   });
 
-  // --- Pengaturan Pesan Pop-Up (tanpa menimpa adminPin) ---
+  // --- Pengaturan Pesan Pop-Up ---
   document.getElementById('form-popup-settings')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     settingsState.mascotEnabled = (document.getElementById('set-mascot-enabled') as HTMLInputElement).checked;
